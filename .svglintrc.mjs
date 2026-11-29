@@ -383,15 +383,18 @@ function enforceNumericPrecision(reporter, _cheerio, ast) {
 function enforceIconMargin(reporter, _cheerio, _ast, { filepath }) {
   reporter.name = 'icon-margin';
   const margin = 2;
+  const scale = 16;
   const isFolderIcon =
     /^(?:folder_type_|default_(?:root_)?folder(?:_opened)?\.svg$)/.test(
       basename(filepath),
     );
   const rendered = new Resvg(readFileSync(filepath), {
+    fitTo: { mode: 'zoom', value: scale },
     font: { loadSystemFonts: false },
   }).render();
   const { height, pixels, width } = rendered;
   const edges = new Set();
+  const scaledMargin = margin * scale;
 
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -399,16 +402,16 @@ function enforceIconMargin(reporter, _cheerio, _ast, { filepath }) {
         continue;
       }
 
-      if (!isFolderIcon && x < margin) {
+      if (!isFolderIcon && x < scaledMargin) {
         edges.add('left');
       }
-      if (x >= width - margin) {
+      if (x >= width - scaledMargin) {
         edges.add('right');
       }
-      if (y < margin) {
+      if (y < scaledMargin) {
         edges.add('top');
       }
-      if (y >= height - margin) {
+      if (y >= height - scaledMargin) {
         edges.add('bottom');
       }
     }
