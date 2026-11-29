@@ -551,22 +551,32 @@ function enforceFolderIconOverlayPosition(
   const topMargin = bounds.y;
   const rightMargin = viewBoxSize - bounds.x - bounds.width;
   const bottomMargin = viewBoxSize - bounds.y - bounds.height;
-  const violations = [];
-  if (Math.abs(topMargin - folderOverlayMargins.top) > tolerance.top) {
-    violations.push(
-      `top (target: ${folderOverlayMargins.top}{+${tolerance.top}}px, actual: ${topMargin.toFixed(2)}px)`,
+  const margins = [
+    {
+      edge: 'top',
+      actual: topMargin,
+      min: folderOverlayMargins.top,
+      max: folderOverlayMargins.top + tolerance.top,
+    },
+    {
+      edge: 'right',
+      actual: rightMargin,
+      min: folderOverlayMargins.right,
+      max: folderOverlayMargins.right + tolerance.right,
+    },
+    {
+      edge: 'bottom',
+      actual: bottomMargin,
+      min: folderOverlayMargins.bottom,
+      max: folderOverlayMargins.bottom + tolerance.bottom,
+    },
+  ];
+  const violations = margins
+    .filter(({ actual, min, max }) => actual < min || actual > max)
+    .map(
+      ({ edge, actual, min, max }) =>
+        `${edge} (allowed: ${min}~${max}px, actual: ${actual.toFixed(2)}px)`,
     );
-  }
-  if (Math.abs(rightMargin - folderOverlayMargins.right) > tolerance.right) {
-    violations.push(
-      `right (target: ${folderOverlayMargins.right}{+${tolerance.right}}px, actual: ${rightMargin.toFixed(2)}px)`,
-    );
-  }
-  if (Math.abs(bottomMargin - folderOverlayMargins.bottom) > tolerance.bottom) {
-    violations.push(
-      `bottom (target: ${folderOverlayMargins.bottom}{+${tolerance.bottom}}px, actual: ${bottomMargin.toFixed(2)}px)`,
-    );
-  }
   if (violations.length) {
     reporter.error(`Overlay icon position violation: ${violations.join(', ')}`);
   }
