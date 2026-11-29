@@ -23,6 +23,9 @@ const folderIconPattern =
   /^(?:folder_type_.+|default_(?:root_)?folder(?:_opened)?)\.svg$/;
 const viewBoxSize = 32;
 
+let lastRenderedOverlayGeometry;
+let lastRenderedOverlayBounds;
+
 function artworks(document) {
   return document(graphics).filter(
     (_, node) => !document(node).parents(nonArtwork).length,
@@ -70,7 +73,7 @@ function folderOverlay(filepath, source = readFileSync(filepath, 'utf8')) {
 function folderPair(filepath) {
   const name = basename(filepath);
   if (!folderIconPattern.test(name)) {
-    return;
+    return [];
   }
   const closedName = name.replace(/_opened\.svg$/, '.svg');
   const openedName = closedName.replace(/\.svg$/, '_opened.svg');
@@ -83,7 +86,7 @@ function folderPair(filepath) {
       sources.push(readFileSync(path, 'utf8'));
     } catch (error) {
       if (error.code === 'ENOENT' && resolve(path) !== resolve(filepath)) {
-        return;
+        return [];
       }
       throw error;
     }
@@ -92,6 +95,10 @@ function folderPair(filepath) {
 }
 
 function renderedOverlayBounds(geometry) {
+  if (geometry === lastRenderedOverlayGeometry) {
+    return lastRenderedOverlayBounds;
+  }
+
   const { width, height, pixels } = new Resvg(geometry, {
     fitTo: { mode: 'width', value: viewBoxSize * folderOverlayScale },
     font: { loadSystemFonts: false },
@@ -111,14 +118,19 @@ function renderedOverlayBounds(geometry) {
     }
   }
   if (right < 0) {
+    lastRenderedOverlayGeometry = geometry;
+    lastRenderedOverlayBounds = undefined;
     return;
   }
-  return {
+
+  lastRenderedOverlayGeometry = geometry;
+  lastRenderedOverlayBounds = {
     x: left / folderOverlayScale,
     y: top / folderOverlayScale,
     width: (right - left + 1) / folderOverlayScale,
     height: (bottom - top + 1) / folderOverlayScale,
   };
+  return lastRenderedOverlayBounds;
 }
 
 function disallowComments(reporter, _cheerio, ast) {
@@ -415,7 +427,7 @@ function enforceFolderShape(reporter, _cheerio, _ast, { filepath }) {
     return;
   }
 
-  const opened = filepath.includes('opened');
+  const opened = basename(filepath).includes('opened');
   const document = load(readFileSync(filepath, 'utf8'), { xmlMode: true });
   const template = load(defaultFolder(opened), { xmlMode: true });
   const expected = artworks(template).toArray();
@@ -474,7 +486,7 @@ function enforceFolderMargins(reporter, _cheerio, _ast, { filepath }) {
 function enforceFolderIconOverlay(reporter, _cheerio, _ast, { filepath }) {
   reporter.name = 'folder-icon-overlay';
   const pair = folderPair(filepath);
-  if (!pair || pair.some(icon => !icon)) {
+  if (pair.length !== 2) {
     return;
   }
   const [closed, opened] = pair;
@@ -552,7 +564,7 @@ function enforceFolderIconOverlayPosition(
   }
   if (Math.abs(bottomMargin - folderOverlayMargins.bottom) > tolerance.bottom) {
     violations.push(
-      `bottom (target: ${folderOverlayMargins.bottom}{+${tolerance.bottom}}px), actual: ${bottomMargin.toFixed(2)}px)`,
+      `bottom (target: ${folderOverlayMargins.bottom}{+${tolerance.bottom}}px, actual: ${bottomMargin.toFixed(2)}px)`,
     );
   }
   if (violations.length) {
