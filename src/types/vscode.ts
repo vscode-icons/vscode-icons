@@ -7,19 +7,12 @@ interface VSCodeCommandExtension {
 
 export type VSCode = Pick<
   typeof vscode,
-  | 'commands'
-  | 'env'
-  | 'version'
-  | 'window'
-  | 'workspace'
-  | 'Uri'
-  | 'CancellationTokenSource'
+  'commands' | 'env' | 'version' | 'window' | 'workspace' | 'Uri'
 >;
 
 export type {
   ConfigurationTarget,
   CancellationToken as VSCodeCancellationToken,
-  CancellationTokenSource as VSCodeCancellationTokenSource,
   ConfigurationChangeEvent as VSCodeConfigurationChangeEvent,
   Disposable as VSCodeDisposable,
   Event as VSCodeEvent,

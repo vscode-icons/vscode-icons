@@ -1,7 +1,6 @@
 import type {
   ConfigManagerContract,
   ProjectAutoDetectionManagerContract,
-  VSCodeCancellationTokenSource,
   VSCodeManagerContract,
   VSIcons,
 } from '../../src/types';
@@ -29,9 +28,6 @@ describe('ProjectAutoDetectionManagerContract: tests', function () {
     let logErrorStub: sinon.SinonStub;
     let padManager: ProjectAutoDetectionManagerContract;
     let vsicons: VSIcons;
-    let cancellation: VSCodeCancellationTokenSource;
-    let cancelStub: sinon.SinonStub;
-    let disposeStub: sinon.SinonStub;
 
     beforeEach(() => {
       sandbox = sinon.createSandbox();
@@ -44,20 +40,6 @@ describe('ProjectAutoDetectionManagerContract: tests', function () {
 
       vscodeManagerStub =
         sandbox.createStubInstance<VSCodeManagerContract>(VSCodeManager);
-
-      cancelStub = sandbox.stub();
-      disposeStub = sandbox.stub();
-      cancellation = {
-        token: {
-          get isCancellationRequested() {
-            return cancelStub.called;
-          },
-          onCancellationRequested: sandbox.stub(),
-        },
-        cancel: cancelStub,
-        dispose: disposeStub,
-      };
-      vscodeManagerStub.createCancellationTokenSource.returns(cancellation);
 
       findFilesStub = sandbox.stub();
       workspaceReadFileStub = sandbox.stub();
@@ -92,67 +74,39 @@ describe('ProjectAutoDetectionManagerContract: tests', function () {
     });
 
     it(`logs an Error when searching for a 'package.json' fails`, async function () {
-      const clock = sandbox.useFakeTimers();
       const error = new Error('failure');
       findFilesStub.rejects(error);
 
       await padManager.detectProjects([enums.Projects.angular]);
 
       expect(logErrorStub.calledOnceWith(error)).to.be.true;
-      await clock.tickAsync(5000);
-      expect(cancelStub.called).to.be.false;
-      expect(disposeStub.calledOnce).to.be.true;
     });
 
-    it('cancels a slow search without changing project presets', async function () {
-      const clock = sandbox.useFakeTimers();
-      findFilesStub.callsFake(
-        () => new Promise(resolve => cancelStub.callsFake(() => resolve([]))),
-      );
-      const iconsDisabledStub = sandbox
-        .stub(ManifestReader, 'iconsDisabled')
-        .resolves(false);
-
-      const detection = padManager.detectProjects([enums.Projects.angular]);
-      expect(findFilesStub.firstCall.args[3]).to.equal(cancellation.token);
-      await clock.tickAsync(4999);
-      expect(cancelStub.called).to.be.false;
-      await clock.tickAsync(1);
-
-      expect(await detection).to.deep.equal([]);
-      expect(cancelStub.calledOnce).to.be.true;
-      expect(iconsDisabledStub.called).to.be.false;
-      expect(disposeStub.calledOnce).to.be.true;
-    });
-
-    it('does not report an expected search cancellation as an error', async function () {
-      const clock = sandbox.useFakeTimers();
-      findFilesStub.callsFake(
-        () =>
-          new Promise((_, reject) => {
-            cancelStub.callsFake(() => reject(new Error('Canceled')));
-          }),
-      );
-
-      const detection = padManager.detectProjects([enums.Projects.angular]);
-      await clock.tickAsync(5000);
-
-      expect(await detection).to.deep.equal([]);
-      expect(logErrorStub.called).to.be.false;
-      expect(disposeStub.calledOnce).to.be.true;
-    });
-
-    it('clears the timeout after a completed search', async function () {
-      const clock = sandbox.useFakeTimers();
+    it('limits project file searches to the workspace root and four subdirectory levels', async function () {
       findFilesStub.resolves([]);
       sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
 
-      const result = await padManager.detectProjects([enums.Projects.angular]);
-      await clock.tickAsync(5000);
+      await padManager.detectProjects([enums.Projects.angular]);
 
-      expect(result).to.deep.equal([{ apply: false }]);
-      expect(cancelStub.called).to.be.false;
-      expect(disposeStub.calledOnce).to.be.true;
+      const includePattern = findFilesStub.firstCall.args[0] as string;
+      const patterns: string[] = includePattern.slice(1, -1).split(',');
+      expect(patterns).to.include.members([
+        'package.json',
+        '*/package.json',
+        '*/*/package.json',
+        '*/*/*/package.json',
+        '*/*/*/*/package.json',
+        'angular.json',
+        '*/*/*/*/angular.json',
+        'nest-cli.json',
+        '*/*/*/*/nest-cli.json',
+      ]);
+      expect(
+        patterns.every(
+          pattern => !pattern.includes('**') && pattern.split('/').length <= 5,
+        ),
+      ).to.be.true;
+      expect(findFilesStub.firstCall.args[1]).to.equal('**/node_modules/**');
     });
 
     it(`logs an Error when reading a 'package.json' fails`, async function () {

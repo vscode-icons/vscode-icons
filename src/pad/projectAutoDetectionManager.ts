@@ -32,8 +32,6 @@ export class ProjectAutoDetectionManager
       return [];
     }
 
-    let cancellation: types.VSCodeCancellationTokenSource;
-    let timeout: ReturnType<typeof setTimeout>;
     try {
       if (this.configManager.vsicons.projectDetection.disableDetect) {
         return [];
@@ -49,32 +47,23 @@ export class ProjectAutoDetectionManager
       const projectConfigFiles: string[] = projectsToSearch.flatMap(
         (project: enums.Projects): string[] => this.getConfigFilesOf(project),
       );
-      const filesToInclude: string = [
-        'package.json',
-        ...projectConfigFiles,
-      ].join(',');
-      cancellation = this.vscodeManager.createCancellationTokenSource();
-      timeout = setTimeout((): void => cancellation.cancel(), 5000);
+      const filesToInclude: string[] = ['package.json', ...projectConfigFiles];
+      const includePattern = `{${Array.from({ length: 5 })
+        .flatMap((_, depth: number): string[] =>
+          filesToInclude.map(
+            (file: string): string => `${'*/'.repeat(depth)}${file}`,
+          ),
+        )
+        .join(',')}}`;
       const results: types.VSCodeUri[] =
         await this.vscodeManager.workspace.findFiles(
-          `**/{${filesToInclude}}`,
+          includePattern,
           '**/node_modules/**',
-          undefined,
-          cancellation.token,
         );
-      clearTimeout(timeout);
-      if (cancellation.token.isCancellationRequested) {
-        return [];
-      }
       return await this.detect(results, projects);
     } catch (error: unknown) {
-      if (!cancellation?.token.isCancellationRequested) {
-        ErrorHandler.logError(error);
-      }
+      ErrorHandler.logError(error);
       return [];
-    } finally {
-      clearTimeout(timeout);
-      cancellation?.dispose();
     }
   }
 
