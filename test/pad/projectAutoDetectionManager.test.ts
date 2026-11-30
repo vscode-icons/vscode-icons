@@ -82,6 +82,33 @@ describe('ProjectAutoDetectionManagerContract: tests', function () {
       expect(logErrorStub.calledOnceWith(error)).to.be.true;
     });
 
+    it('limits project file searches to the workspace root and four subdirectory levels', async function () {
+      findFilesStub.resolves([]);
+      sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
+
+      await padManager.detectProjects([enums.Projects.angular]);
+
+      const includePattern = findFilesStub.firstCall.args[0] as string;
+      const patterns: string[] = includePattern.slice(1, -1).split(',');
+      expect(patterns).to.include.members([
+        'package.json',
+        '*/package.json',
+        '*/*/package.json',
+        '*/*/*/package.json',
+        '*/*/*/*/package.json',
+        'angular.json',
+        '*/*/*/*/angular.json',
+        'nest-cli.json',
+        '*/*/*/*/nest-cli.json',
+      ]);
+      expect(
+        patterns.every(
+          pattern => !pattern.includes('**') && pattern.split('/').length <= 5,
+        ),
+      ).to.be.true;
+      expect(findFilesStub.firstCall.args[1]).to.equal('**/node_modules/**');
+    });
+
     it(`logs an Error when reading a 'package.json' fails`, async function () {
       vsicons.projectDetection.disableDetect = false;
       const error = new Error('ENOENT');
