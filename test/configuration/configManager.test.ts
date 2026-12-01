@@ -1,10 +1,13 @@
-import type { IConfigManager, IVSCodeManager, IVSIcons } from '../../src/types';
+import type {
+  ConfigManagerContract,
+  VSCodeManagerContract,
+  VSIcons,
+} from '../../src/types';
 
 import os from 'os';
 import path from 'path';
 
 import { expect } from 'chai';
-import { cloneDeep } from 'lodash';
 import * as sinon from 'sinon';
 
 import { ErrorHandler } from '../../src/common/errorHandler';
@@ -16,10 +19,10 @@ import { Utils } from '../../src/utils';
 import { VSCodeManager } from '../../src/vscode/vscodeManager';
 import { vsicons } from '../fixtures/vsicons';
 
-describe('ConfigManager: tests', function () {
+describe('ConfigManagerContract: tests', function () {
   context('ensures that', function () {
     let sandbox: sinon.SinonSandbox;
-    let vscodeManagerStub: sinon.SinonStubbedInstance<IVSCodeManager>;
+    let vscodeManagerStub: sinon.SinonStubbedInstance<VSCodeManagerContract>;
     let readdirAsyncStub: sinon.SinonStub;
     let envStub: sinon.SinonStub;
     let updateFileStub: sinon.SinonStub;
@@ -30,14 +33,17 @@ describe('ConfigManager: tests', function () {
     let inspectStub: sinon.SinonStub;
     let updateStub: sinon.SinonStub;
     let pathUnixJoinStub: sinon.SinonStub;
-    let vsiconsClone: IVSIcons;
-    let configManager: IConfigManager;
+    let vsiconsClone: VSIcons;
+    let configManager: ConfigManagerContract;
     let splitter: (content: string) => string[];
 
     beforeEach(function () {
       sandbox = sinon.createSandbox();
-
-      readdirAsyncStub = sandbox.stub(fsAsync, 'readdirAsync');
+      readdirAsyncStub = (() => {
+        const stub = sandbox.stub();
+        sandbox.stub(fsAsync, 'readdirAsync').get(() => stub);
+        return stub;
+      })();
       envStub = sandbox.stub(process, 'env');
       logErrorStub = sandbox.stub(ErrorHandler, 'logError');
       updateFileStub = sandbox.stub(Utils, 'updateFile');
@@ -53,7 +59,7 @@ describe('ConfigManager: tests', function () {
       });
 
       vscodeManagerStub =
-        sandbox.createStubInstance<IVSCodeManager>(VSCodeManager);
+        sandbox.createStubInstance<VSCodeManagerContract>(VSCodeManager);
 
       getStub = sandbox.stub();
       inspectStub = sandbox.stub().returns({
@@ -61,9 +67,9 @@ describe('ConfigManager: tests', function () {
         workspaceValue: undefined,
       });
       updateStub = sandbox.stub().resolves();
-      vsiconsClone = cloneDeep(vsicons);
+      vsiconsClone = structuredClone(vsicons);
       getConfigurationStub = sandbox.stub().returns({
-        vsicons: vsiconsClone,
+        ...vsiconsClone,
         get: getStub,
         inspect: inspectStub,
         update: updateStub,
@@ -1053,47 +1059,15 @@ describe('ConfigManager: tests', function () {
     });
 
     context(`function 'updateVSIconsConfigState'`, function () {
-      let supportsThemesReloadStub: sinon.SinonStub;
+      it(`updates the initial configuration state`, function () {
+        // @ts-ignore
+        const initConfig = configManager.initVSIconsConfig as VSIcons;
+        vsiconsClone.presets.angular = true;
 
-      beforeEach(function () {
-        supportsThemesReloadStub = sandbox.stub(
-          vscodeManagerStub,
-          'supportsThemesReload',
-        );
-      });
+        configManager.updateVSIconsConfigState();
 
-      context(`when editor supports themes reload`, function () {
-        beforeEach(function () {
-          supportsThemesReloadStub.value(true);
-        });
-
-        it(`updates the initial configuration state`, function () {
-          // @ts-ignore
-          const initConfig = configManager.initVSIconsConfig as IVSIcons;
-          vsiconsClone.presets.angular = true;
-
-          configManager.updateVSIconsConfigState();
-
-          // @ts-ignore
-          expect(configManager.initVSIconsConfig).to.not.be.eql(initConfig);
-        });
-      });
-
-      context(`when editor does NOT support themes reload`, function () {
-        beforeEach(function () {
-          supportsThemesReloadStub.value(false);
-        });
-
-        it(`does NOT update the initial configuration state`, function () {
-          // @ts-ignore
-          const initConfig = configManager.initVSIconsConfig as IVSIcons;
-          vsiconsClone.presets.angular = true;
-
-          configManager.updateVSIconsConfigState();
-
-          // @ts-ignore
-          expect(configManager.initVSIconsConfig).to.be.eql(initConfig);
-        });
+        // @ts-ignore
+        expect(configManager.initVSIconsConfig).to.not.be.eql(initConfig);
       });
     });
 
@@ -1215,6 +1189,7 @@ describe('ConfigManager: tests', function () {
 
     context(`function 'getIconTheme'`, function () {
       it(`returns the icon theme setting`, function () {
+        getStub.resetHistory();
         getStub.returns(constants.vsicons.name);
 
         expect(configManager.getIconTheme()).to.equal(constants.vsicons.name);
@@ -1223,6 +1198,7 @@ describe('ConfigManager: tests', function () {
       });
 
       it(`returns 'undefined' if the icon theme setting does NOT exists`, function () {
+        getStub.resetHistory();
         getStub.returns(undefined);
 
         expect(configManager.getIconTheme()).to.be.undefined;
@@ -1270,7 +1246,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.dontShowNewVersionMessageSetting,
             true,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1282,7 +1258,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.dontShowNewVersionMessageSetting,
             false,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1298,7 +1274,7 @@ describe('ConfigManager: tests', function () {
             updateStub.calledOnceWith(
               constants.vsicons.dontShowConfigManuallyChangedMessageSetting,
               true,
-              enums.ConfigurationTarget.Global,
+              enums.VSCodeConfigurationTarget.Global,
             ),
           ).to.be.true;
         });
@@ -1310,7 +1286,7 @@ describe('ConfigManager: tests', function () {
             updateStub.calledOnceWith(
               constants.vsicons.dontShowConfigManuallyChangedMessageSetting,
               false,
-              enums.ConfigurationTarget.Global,
+              enums.VSCodeConfigurationTarget.Global,
             ),
           ).to.be.true;
         });
@@ -1325,7 +1301,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.projectDetectionAutoReloadSetting,
             true,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1337,7 +1313,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.projectDetectionAutoReloadSetting,
             false,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1351,7 +1327,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.projectDetectionDisableDetectSetting,
             true,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1363,7 +1339,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.projectDetectionDisableDetectSetting,
             false,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1377,7 +1353,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vscode.iconThemeSetting,
             constants.extension.name,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1390,7 +1366,7 @@ describe('ConfigManager: tests', function () {
         await configManager.updatePreset(
           enums.PresetNames[enums.PresetNames.tsOfficial],
           true,
-          enums.ConfigurationTarget.Global,
+          enums.VSCodeConfigurationTarget.Global,
         );
 
         expect(
@@ -1408,7 +1384,7 @@ describe('ConfigManager: tests', function () {
               enums.PresetNames[enums.PresetNames.tsOfficial]
             }`,
             true,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1419,7 +1395,7 @@ describe('ConfigManager: tests', function () {
         await configManager.updatePreset(
           enums.PresetNames[enums.PresetNames.jsOfficial],
           false,
-          enums.ConfigurationTarget.Global,
+          enums.VSCodeConfigurationTarget.Global,
         );
 
         expect(
@@ -1437,7 +1413,7 @@ describe('ConfigManager: tests', function () {
               enums.PresetNames[enums.PresetNames.jsOfficial]
             }`,
             undefined,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1448,7 +1424,7 @@ describe('ConfigManager: tests', function () {
         await configManager.updatePreset(
           enums.PresetNames[enums.PresetNames.angular],
           false,
-          enums.ConfigurationTarget.Workspace,
+          enums.VSCodeConfigurationTarget.Workspace,
         );
 
         expect(
@@ -1466,7 +1442,7 @@ describe('ConfigManager: tests', function () {
               enums.PresetNames[enums.PresetNames.angular]
             }`,
             undefined,
-            enums.ConfigurationTarget.Workspace,
+            enums.VSCodeConfigurationTarget.Workspace,
           ),
         ).to.be.true;
       });
