@@ -1,6 +1,6 @@
-import type { IIconAssociation } from './common';
+import type { IconAssociation } from './common';
 
-export const schema: IIconSchema = {
+export const vscodeSchema: VSCodeIconSchema = {
   $schema: 'vscode://schemas/icon-theme',
   iconDefinitions: {
     _file: { iconPath: '' },
@@ -39,39 +39,40 @@ export const schema: IIconSchema = {
   hidesExplorerArrows: false,
 };
 
-export interface IIconSchema extends IIconMapping {
-  iconDefinitions: IIconDefinition;
-  light: IIconMapping;
-  highContrast?: IIconMapping;
+export interface VSCodeIconSchema extends VSCodeIconMapping {
+  $schema?: string;
+  iconDefinitions: VSCodeIconDefinition;
+  light: VSCodeIconMapping;
+  highContrast?: VSCodeIconMapping;
   hidesExplorerArrows?: boolean;
 }
 
-export interface IIconMapping extends Record<string, unknown> {
+export interface VSCodeIconMapping {
   rootFolder: string;
   rootFolderExpanded: string;
   file: string;
   folder: string;
   folderExpanded: string;
-  folderNames: IIconAssociation;
-  folderNamesExpanded: IIconAssociation;
-  fileExtensions: IIconAssociation;
-  fileNames: IIconAssociation;
-  languageIds: IIconAssociation;
+  folderNames: IconAssociation;
+  folderNamesExpanded: IconAssociation;
+  fileExtensions: IconAssociation;
+  fileNames: IconAssociation;
+  languageIds: IconAssociation;
 }
 
-export interface IIconDefinition {
-  _file: IIconPath;
-  _folder: IIconPath;
-  _folder_open: IIconPath;
-  _file_light: IIconPath;
-  _folder_light: IIconPath;
-  _folder_light_open: IIconPath;
-  _root_folder: IIconPath;
-  _root_folder_open: IIconPath;
-  _root_folder_light: IIconPath;
-  _root_folder_light_open: IIconPath;
+export interface VSCodeIconDefinition {
+  _file: VSCodeIconPath;
+  _folder: VSCodeIconPath;
+  _folder_open: VSCodeIconPath;
+  _file_light: VSCodeIconPath;
+  _folder_light: VSCodeIconPath;
+  _folder_light_open: VSCodeIconPath;
+  _root_folder: VSCodeIconPath;
+  _root_folder_open: VSCodeIconPath;
+  _root_folder_light: VSCodeIconPath;
+  _root_folder_light_open: VSCodeIconPath;
 }
 
-export interface IIconPath {
+export interface VSCodeIconPath {
   iconPath: string;
 }
