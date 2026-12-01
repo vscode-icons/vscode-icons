@@ -5803,7 +5803,7 @@ export const extensions: FileCollection = {
         'UNLICENCE',
         'LICENSES/Unlicense',
       ],
-      extensionsGlob: ['md', 'txt'],
+      extensionsGlob: ['md', 'rst', 'txt'],
       filename: true,
     },
     {
