@@ -209,7 +209,10 @@ function disallowElement(elementName) {
   return function (reporter, _cheerio, ast) {
     reporter.name = `no-${elementName}-element`;
     walk(ast, node => {
-      if (node.type === 'tag' && node.name === elementName) {
+      if (
+        (node.type === 'tag' || node.type === elementName) &&
+        node.name === elementName
+      ) {
         reporter.error(`SVG <${elementName}> elements are not allowed`);
       }
     });
