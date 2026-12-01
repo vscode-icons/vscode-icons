@@ -1,22 +1,17 @@
 import type * as types from '../types';
-import type {
-  IPackageManifest,
-  IVSCodeIconTheme,
-  IVSCodeManifest,
-} from '../types/package';
+import type { PackageManifest } from '../types/package';
 
 import { coerce, gte, parse } from 'semver';
 
 import packageJson from '../../../package.json';
 import { Utils } from '../utils';
 
-export class VSCodeManager implements types.IVSCodeManager {
+export class VSCodeManager implements types.VSCodeManagerContract {
   private appUserDirPath: string;
-  private supportsThemeReloadVersion = '1.34.0';
 
   constructor(
-    private vscode: types.IVSCode,
-    private extensionContext: types.IVSCodeExtensionContext,
+    private vscode: types.VSCode,
+    private extensionContext: types.VSCodeExtensionContext,
   ) {
     if (!vscode) {
       throw new ReferenceError(`'vscode' not set to an instance`);
@@ -26,15 +21,15 @@ export class VSCodeManager implements types.IVSCodeManager {
     }
   }
 
-  public get context(): types.IVSCodeExtensionContext {
+  public get context(): types.VSCodeExtensionContext {
     return this.extensionContext;
   }
 
-  public get env(): types.IVSCodeEnv {
+  public get env(): types.VSCodeEnv {
     return this.vscode.env;
   }
 
-  public get commands(): types.IVSCodeCommands {
+  public get commands(): types.VSCodeCommands {
     return this.vscode.commands;
   }
 
@@ -42,27 +37,16 @@ export class VSCodeManager implements types.IVSCodeManager {
     return this.vscode.version;
   }
 
-  public get window(): types.IVSCodeWindow {
+  public get window(): types.VSCodeWindow {
     return this.vscode.window;
   }
 
-  public get workspace(): types.IVSCodeWorkspace {
+  public get workspace(): types.VSCodeWorkspace {
     return this.vscode.workspace;
   }
 
-  public get supportsThemesReload(): boolean {
-    const manifest: IVSCodeManifest = packageJson as IVSCodeManifest;
-    const watchable: boolean =
-      manifest &&
-      manifest.contributes &&
-      manifest.contributes.iconThemes.some(
-        (theme: IVSCodeIconTheme): boolean => theme._watch,
-      );
-    return gte(this.version, this.supportsThemeReloadVersion) && watchable;
-  }
-
   public get isSupportedVersion(): boolean {
-    const manifest: IPackageManifest = packageJson as IPackageManifest;
+    const manifest: PackageManifest = packageJson as PackageManifest;
     const minVersion = (
       (manifest && manifest.engines && coerce(manifest.engines.vscode)) ||
       parse('1.0.0')
@@ -116,5 +100,9 @@ export class VSCodeManager implements types.IVSCodeManager {
       'User',
     );
     return this.appUserDirPath;
+  }
+
+  public openExternal(url: string): Thenable<boolean> {
+    return this.vscode.env.openExternal(this.vscode.Uri.parse(url));
   }
 }
