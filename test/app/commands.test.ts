@@ -248,7 +248,7 @@ describe('ExtensionManagerContract: commands tests', function () {
             enums.PresetNames.angular,
             enums.CommandNames.ngPreset,
             false,
-            enums.ConfigurationTarget.Workspace,
+            enums.VSCodeConfigurationTarget.Workspace,
           ),
         ).to.be.true;
       });
@@ -267,7 +267,7 @@ describe('ExtensionManagerContract: commands tests', function () {
             enums.PresetNames.nestjs,
             enums.CommandNames.nestPreset,
             false,
-            enums.ConfigurationTarget.Workspace,
+            enums.VSCodeConfigurationTarget.Workspace,
           ),
         ).to.be.true;
       });
@@ -286,7 +286,7 @@ describe('ExtensionManagerContract: commands tests', function () {
             enums.PresetNames.jsOfficial,
             enums.CommandNames.jsPreset,
             false,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -305,7 +305,45 @@ describe('ExtensionManagerContract: commands tests', function () {
             enums.PresetNames.tsOfficial,
             enums.CommandNames.tsPreset,
             false,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
+          ),
+        ).to.be.true;
+      });
+    });
+
+    context(`the toggle reactjs preset command`, function () {
+      it(`toggles the reactjs preset`, function () {
+        const toggleReactJsPresetCommand =
+          // @ts-ignore
+          extensionManager.toggleReactJsPresetCommand as () => void;
+
+        toggleReactJsPresetCommand.call(extensionManager);
+
+        expect(
+          togglePresetStub.calledOnceWithExactly(
+            enums.PresetNames.reactjsOfficial,
+            enums.CommandNames.reactjsPreset,
+            false,
+            enums.VSCodeConfigurationTarget.Global,
+          ),
+        ).to.be.true;
+      });
+    });
+
+    context(`the toggle reactts preset command`, function () {
+      it(`toggles the reactts preset`, function () {
+        const toggleReactTsPresetCommand =
+          // @ts-ignore
+          extensionManager.toggleReactTsPresetCommand as () => void;
+
+        toggleReactTsPresetCommand.call(extensionManager);
+
+        expect(
+          togglePresetStub.calledOnceWithExactly(
+            enums.PresetNames.reacttsOfficial,
+            enums.CommandNames.reacttsPreset,
+            false,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -324,7 +362,7 @@ describe('ExtensionManagerContract: commands tests', function () {
             enums.PresetNames.jsonOfficial,
             enums.CommandNames.jsonPreset,
             false,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -343,7 +381,7 @@ describe('ExtensionManagerContract: commands tests', function () {
             enums.PresetNames.yamlOfficial,
             enums.CommandNames.yamlPreset,
             false,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -362,7 +400,7 @@ describe('ExtensionManagerContract: commands tests', function () {
             enums.PresetNames.hideFolders,
             enums.CommandNames.hideFoldersPreset,
             true,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -381,7 +419,7 @@ describe('ExtensionManagerContract: commands tests', function () {
             enums.PresetNames.foldersAllDefaultIcon,
             enums.CommandNames.foldersAllDefaultIconPreset,
             true,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -400,7 +438,7 @@ describe('ExtensionManagerContract: commands tests', function () {
             enums.PresetNames.hideExplorerArrows,
             enums.CommandNames.hideExplorerArrowsPreset,
             true,
-            enums.ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
