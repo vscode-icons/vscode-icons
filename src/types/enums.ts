@@ -1,3 +1,11 @@
+import type { ConfigurationTarget } from './vscode';
+
+export const VSCodeConfigurationTarget = {
+  Global: 1 as ConfigurationTarget,
+  Workspace: 2 as ConfigurationTarget,
+  WorkspaceFolder: 3 as ConfigurationTarget,
+};
+
 export enum CommandNames {
   activateIcons,
   regenerateIcons,
@@ -7,17 +15,13 @@ export enum CommandNames {
   nestPreset,
   jsPreset,
   tsPreset,
+  reactjsPreset,
+  reacttsPreset,
   jsonPreset,
   hideFoldersPreset,
   foldersAllDefaultIconPreset,
   hideExplorerArrowsPreset,
   yamlPreset,
-}
-
-export enum ConfigurationTarget {
-  Global = 1,
-  Workspace = 2,
-  WorkspaceFolder = 3,
 }
 
 export enum ExtensionStatus {
@@ -38,6 +42,10 @@ export enum IconNames {
   jsOfficial = 'js_official',
   ts = 'typescript',
   tsOfficial = 'typescript_official',
+  reactjs = 'reactjs',
+  reactjsOfficial = 'reactjs_official',
+  reactts = 'reactts',
+  reacttsOfficial = 'reactts_official',
   tsConfig = 'tsconfig',
   tsConfigOfficial = 'tsconfig_official',
   tsDef = 'typescriptdef',
@@ -70,6 +78,10 @@ export enum LangResourceKeys {
   jsPresetDisabled,
   tsPresetEnabled,
   tsPresetDisabled,
+  reactjsPresetEnabled,
+  reactjsPresetDisabled,
+  reacttsPresetEnabled,
+  reacttsPresetDisabled,
   jsonPresetEnabled,
   jsonPresetDisabled,
   yamlPresetEnabled,
@@ -99,6 +111,8 @@ export enum PresetNames {
   nestjs,
   jsOfficial,
   tsOfficial,
+  reactjsOfficial,
+  reacttsOfficial,
   jsonOfficial,
   hideFolders,
   foldersAllDefaultIcon,
