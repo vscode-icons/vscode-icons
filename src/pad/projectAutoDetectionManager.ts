@@ -47,13 +47,17 @@ export class ProjectAutoDetectionManager
       const projectConfigFiles: string[] = projectsToSearch.flatMap(
         (project: enums.Projects): string[] => this.getConfigFilesOf(project),
       );
-      const filesToInclude: string = [
-        'package.json',
-        ...projectConfigFiles,
-      ].join(',');
+      const filesToInclude: string[] = ['package.json', ...projectConfigFiles];
+      const includePattern = `{${Array.from({ length: 5 })
+        .flatMap((_, depth: number): string[] =>
+          filesToInclude.map(
+            (file: string): string => `${'*/'.repeat(depth)}${file}`,
+          ),
+        )
+        .join(',')}}`;
       const results: types.VSCodeUri[] =
         await this.vscodeManager.workspace.findFiles(
-          `**/{${filesToInclude}}`,
+          includePattern,
           '**/node_modules/**',
         );
       return await this.detect(results, projects);

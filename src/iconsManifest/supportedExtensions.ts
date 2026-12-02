@@ -595,10 +595,6 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
-      icon: 'bundler',
-      extensions: ['gemfile', 'gemfile.lock'],
-    },
-    {
       icon: 'bunfig',
       filenamesGlob: ['.bunfig', 'bunfig'],
       extensionsGlob: ['toml'],
@@ -1842,8 +1838,11 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'fossa',
-      extensions: ['.fossaignore'],
+      extensions: ['.fossaignore', 'fossa-deps.json'],
+      filenamesGlob: ['.fossa', 'fossa-deps'],
+      extensionsGlob: ['yml', 'yaml'],
       filename: true,
+      light: true,
     },
     {
       icon: 'fossil',
@@ -2004,6 +2003,12 @@ export const extensions: FileCollection = {
       disabled: true,
     },
     {
+      icon: 'githubactions',
+      filenamesGlob: ['action'],
+      extensionsGlob: ['yml', 'yaml'],
+      filename: true,
+    },
+    {
       icon: 'gitlab',
       extensions: ['.gitlab-ci.yml'],
       filename: true,
@@ -2133,6 +2138,7 @@ export const extensions: FileCollection = {
       extensions: ['greenkeeper.json'],
       filename: true,
     },
+    { icon: 'greptile', extensions: ['greptile.json'], filename: true },
     {
       icon: 'gridsome',
       filenamesGlob: ['gridsome.config', 'gridsome.server', 'gridsome.client'],
@@ -2673,6 +2679,7 @@ export const extensions: FileCollection = {
       ],
       filename: true,
     },
+    { icon: 'ko', extensions: ['.ko.yaml'], filename: true },
     {
       icon: 'kodiak',
       extensions: ['.kodiak.toml'],
@@ -2840,6 +2847,29 @@ export const extensions: FileCollection = {
         'license-gpl',
         'LICENSE-AGPL',
         'license-agpl',
+        'LICENSES/0BSD',
+        'LICENSES/AGPL-3.0-only',
+        'LICENSES/AGPL-3.0-or-later',
+        'LICENSES/Apache-2.0',
+        'LICENSES/BSD-2-Clause',
+        'LICENSES/BSD-3-Clause',
+        'LICENSES/BSL-1.0',
+        'LICENSES/CC-BY-4.0',
+        'LICENSES/CC-BY-SA-4.0',
+        'LICENSES/CC0-1.0',
+        'LICENSES/EPL-2.0',
+        'LICENSES/GPL-2.0-only',
+        'LICENSES/GPL-2.0-or-later',
+        'LICENSES/GPL-3.0-only',
+        'LICENSES/GPL-3.0-or-later',
+        'LICENSES/ISC',
+        'LICENSES/LGPL-2.1-only',
+        'LICENSES/LGPL-2.1-or-later',
+        'LICENSES/LGPL-3.0-only',
+        'LICENSES/LGPL-3.0-or-later',
+        'LICENSES/MIT',
+        'LICENSES/MPL-2.0',
+        'LICENSES/Zlib',
       ],
       extensionsGlob: ['md', 'rst', 'txt'],
       filename: true,
@@ -3257,6 +3287,7 @@ export const extensions: FileCollection = {
       languages: [languages.cypher],
       light: true,
     },
+    { icon: 'neon', extensions: ['neon.ts', '.neon'], filename: true },
     {
       icon: 'nest_adapter_js',
       extensions: ['adapter.js'],
@@ -3877,6 +3908,12 @@ export const extensions: FileCollection = {
       icon: 'openHAB',
       languages: [languages.openHAB],
       light: true,
+    },
+    {
+      icon: 'openapi',
+      filenamesGlob: ['openapi'],
+      extensionsGlob: ['json', 'yaml'],
+      filename: true,
     },
     { icon: 'opencl', extensions: ['cl', 'opencl'] },
     {
@@ -4941,6 +4978,12 @@ export const extensions: FileCollection = {
       light: true,
     },
     {
+      icon: 'rustfmt',
+      filenamesGlob: ['rustfmt', '.rustfmt'],
+      extensionsGlob: ['toml'],
+      filename: true,
+    },
+    {
       icon: 's-lang',
       extensions: ['.slshrc', '.isisrc', '.jedrc'],
       extensionsGlob: ['sl'],
@@ -5031,6 +5074,13 @@ export const extensions: FileCollection = {
       extensionsGlob: ['js', 'cjs', 'ts', 'mjs'],
       filename: true,
       light: true,
+    },
+    {
+      icon: 'semgrep',
+      extensions: ['.semgrepignore'],
+      filenamesGlob: ['.semgrep'],
+      extensionsGlob: ['yaml', 'yml'],
+      filename: true,
     },
     {
       icon: 'sentry',
@@ -5218,6 +5268,12 @@ export const extensions: FileCollection = {
       languages: [languages.sparql],
     },
     {
+      icon: 'spectral',
+      filenamesGlob: ['.spectral', 'spectral'],
+      extensionsGlob: ['yml', 'yaml', 'json', 'js', 'mjs'],
+      filename: true,
+    },
+    {
       icon: 'spin',
       extensions: ['spin.toml'],
       filename: true,
@@ -5348,6 +5404,9 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'swagger',
+      filenamesGlob: ['swagger'],
+      extensionsGlob: ['json', 'yaml'],
+      filename: true,
       languages: [languages.swagger],
     },
     {
@@ -5552,6 +5611,14 @@ export const extensions: FileCollection = {
     {
       icon: 'tmux',
       extensions: ['.tmux.conf'],
+      filename: true,
+      light: true,
+    },
+    {
+      icon: 'todo',
+      extensions: ['todo', 'TODO'],
+      filenamesGlob: ['todo', 'TODO'],
+      extensionsGlob: ['md', 'txt'],
       filename: true,
       light: true,
     },
@@ -5784,8 +5851,14 @@ export const extensions: FileCollection = {
     {
       icon: 'unlicense',
       extensions: ['unlicense', 'unlicence', 'UNLICENSE', 'UNLICENCE'],
-      filenamesGlob: ['unlicense', 'unlicence', 'UNLICENSE', 'UNLICENCE'],
-      extensionsGlob: ['md', 'txt'],
+      filenamesGlob: [
+        'unlicense',
+        'unlicence',
+        'UNLICENSE',
+        'UNLICENCE',
+        'LICENSES/Unlicense',
+      ],
+      extensionsGlob: ['md', 'rst', 'txt'],
       filename: true,
     },
     {

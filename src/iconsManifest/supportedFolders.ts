@@ -351,6 +351,10 @@ export const extensions: FolderCollection = {
       extensions: ['.git', 'submodules', '.submodules'],
     },
     { icon: 'github', extensions: ['.github'] },
+    {
+      icon: 'githubactions',
+      extensions: ['workflows', 'workflow-templates', 'actions'],
+    },
     { icon: 'gitlab', extensions: ['.gitlab'] },
     { icon: 'godot', extensions: ['godot', '.godot'] },
     {
@@ -359,6 +363,7 @@ export const extensions: FolderCollection = {
       light: true,
     },
     { icon: 'graphql', extensions: ['graphql'] },
+    { icon: 'greptile', extensions: ['.greptile'] },
     { icon: 'grok', extensions: ['.grok'] },
     { icon: 'grunt', extensions: ['grunt'] },
     {
@@ -577,6 +582,7 @@ export const extensions: FolderCollection = {
       extensions: ['mysqldb', 'mysql'],
       light: true,
     },
+    { icon: 'neon', extensions: ['neon'] },
     {
       icon: 'netlify',
       extensions: ['netlify'],
@@ -688,6 +694,7 @@ export const extensions: FolderCollection = {
       icon: 'seedkit',
       extensions: ['seedkit', '.seedkit'],
     },
+    { icon: 'semgrep', extensions: ['.semgrep'] },
     { icon: 'server', extensions: ['server', 'backend', '.backend'] },
     {
       icon: 'services',
