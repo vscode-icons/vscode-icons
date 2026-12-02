@@ -5597,6 +5597,14 @@ export const extensions: FileCollection = {
       filename: true,
       light: true,
     },
+    {
+      icon: 'todo',
+      extensions: ['todo', 'TODO'],
+      filenamesGlob: ['todo', 'TODO'],
+      extensionsGlob: ['md', 'txt'],
+      filename: true,
+      light: true,
+    },
     { icon: 'todo', extensions: ['todo'], light: true },
     {
       icon: 'toit',
