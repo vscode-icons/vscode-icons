@@ -179,7 +179,6 @@ export const extensions: FolderCollection = {
     {
       icon: 'css2',
       extensions: ['css', '_css'],
-
       disabled: true,
     },
     { icon: 'cubit', extensions: ['cubits', 'cubit'] },
@@ -352,6 +351,10 @@ export const extensions: FolderCollection = {
       extensions: ['.git', 'submodules', '.submodules'],
     },
     { icon: 'github', extensions: ['.github'] },
+    {
+      icon: 'githubactions',
+      extensions: ['workflows', 'workflow-templates', 'actions'],
+    },
     { icon: 'gitlab', extensions: ['.gitlab'] },
     { icon: 'godot', extensions: ['godot', '.godot'] },
     {
@@ -360,6 +363,7 @@ export const extensions: FolderCollection = {
       light: true,
     },
     { icon: 'graphql', extensions: ['graphql'] },
+    { icon: 'greptile', extensions: ['.greptile'] },
     { icon: 'grok', extensions: ['.grok'] },
     { icon: 'grunt', extensions: ['grunt'] },
     {
@@ -443,7 +447,6 @@ export const extensions: FolderCollection = {
     {
       icon: 'json_official',
       extensions: ['json'],
-
       disabled: true,
     },
     { icon: 'junie', extensions: ['.junie'] },
@@ -579,6 +582,7 @@ export const extensions: FolderCollection = {
       extensions: ['mysqldb', 'mysql'],
       light: true,
     },
+    { icon: 'neon', extensions: ['neon'] },
     {
       icon: 'netlify',
       extensions: ['netlify'],
@@ -690,6 +694,7 @@ export const extensions: FolderCollection = {
       icon: 'seedkit',
       extensions: ['seedkit', '.seedkit'],
     },
+    { icon: 'semgrep', extensions: ['.semgrep'] },
     { icon: 'server', extensions: ['server', 'backend', '.backend'] },
     {
       icon: 'services',
@@ -815,7 +820,6 @@ export const extensions: FolderCollection = {
     {
       icon: 'typings2',
       extensions: ['typings', 'types', '@types'],
-
       disabled: true,
     },
     {
@@ -860,7 +864,6 @@ export const extensions: FolderCollection = {
     {
       icon: 'vs2',
       extensions: ['.vs'],
-
       disabled: true,
     },
     {
@@ -870,13 +873,11 @@ export const extensions: FolderCollection = {
     {
       icon: 'vscode2',
       extensions: ['.vscode', 'vscode'],
-
       disabled: true,
     },
     {
       icon: 'vscode3',
       extensions: ['.vscode', 'vscode'],
-
       disabled: true,
     },
     {
@@ -886,13 +887,11 @@ export const extensions: FolderCollection = {
     {
       icon: 'vscode_test2',
       extensions: ['.vscode-test'],
-
       disabled: true,
     },
     {
       icon: 'vscode_test3',
       extensions: ['.vscode-test'],
-
       disabled: true,
     },
     {
