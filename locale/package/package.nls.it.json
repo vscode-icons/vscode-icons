@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "Se 'true', tutte le icone delle cartelle saranno nascoste.",
   "configuration.presets.foldersAllDefaultIcon.description": "Se 'true', tutte le cartelle avranno l'icona predefinita.",
   "configuration.presets.hideExplorerArrows.description": "Se impostato su true, l'estensione nasconderà le frecce delle cartelle nell 'Explorer.",
-  "configuration.customIconFolderPath.description": "Il percorso fisico alla cartella padre, dove la cartella delle icone personalizzate risiede sulla macchina locale.",
+  "configuration.customIconFolderPath.description": "Il percorso fisico alla cartella padre in cui si trova la cartella delle icone personalizzate sulla macchina locale. Usare una stringa per un singolo percorso o un oggetto specifico del sistema operativo con i percorsi linux, macos (o osx) e windows.",
   "configuration.associations.files.description": "Queste associazioni personalizzate sovrascriveranno le associazioni delle icone per file predefinite.",
   "configuration.associations.folders.description": "Queste associazioni personalizzate sovrascriveranno le associazioni delle icone per cartelle predefinite.",
   "configuration.associations.fileDefault.file.description": "Questa impostazione ti permette di cambiare l'icona predefinita per i file nei temi scuri.",
