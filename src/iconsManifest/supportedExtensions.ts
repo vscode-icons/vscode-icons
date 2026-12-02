@@ -3287,6 +3287,7 @@ export const extensions: FileCollection = {
       languages: [languages.cypher],
       light: true,
     },
+    { icon: 'neon', extensions: ['neon.ts', '.neon'], filename: true },
     {
       icon: 'nest_adapter_js',
       extensions: ['adapter.js'],
