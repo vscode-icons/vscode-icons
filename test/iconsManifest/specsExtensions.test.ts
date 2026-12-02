@@ -3,10 +3,12 @@ import type { FileExtension } from '../../src/types';
 import { join } from 'path';
 
 import { expect } from 'chai';
+import * as sinon from 'sinon';
 
 import { existsAsync } from '../../src/common/fsAsync';
 import { ConfigManager } from '../../src/configuration/configManager';
 import { constants } from '../../src/constants';
+import { ManifestBuilder } from '../../src/iconsManifest';
 import { extensions as files } from '../../src/iconsManifest/supportedExtensions';
 import * as enums from '../../src/types/enums';
 import { Utils } from '../../src/utils';
@@ -57,6 +59,23 @@ describe('Specifications of supported extensions: tests', function () {
       nestIcons.forEach((file: FileExtension) => {
         expect(file.disabled).to.be.true;
       });
+    });
+
+    it('maps TODO files to the todo icon', async function () {
+      const getRelativePathStub = sinon
+        .stub(Utils, 'getRelativePath')
+        .resolves('icons');
+      const { vscode } = await ManifestBuilder.buildManifest(files, {
+        default: { folder: { icon: 'folder', format: 'svg' } },
+        supported: [],
+      }).finally(() => getRelativePathStub.restore());
+      const todo = `${constants.iconsManifest.definitionFilePrefix}todo`;
+
+      expect(vscode.fileExtensions.todo).to.equal(todo);
+      ['TODO', 'todo', 'TODO.md', 'todo.md', 'TODO.txt', 'todo.txt'].forEach(
+        (filename: string) =>
+          expect(vscode.fileNames[filename], filename).to.equal(todo),
+      );
     });
 
     context('each supported', function () {
