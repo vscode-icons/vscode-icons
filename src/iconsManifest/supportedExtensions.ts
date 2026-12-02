@@ -2000,6 +2000,12 @@ export const extensions: FileCollection = {
       disabled: true,
     },
     {
+      icon: 'githubactions',
+      filenamesGlob: ['action'],
+      extensionsGlob: ['yml', 'yaml'],
+      filename: true,
+    },
+    {
       icon: 'gitlab',
       extensions: ['.gitlab-ci.yml'],
       filename: true,
@@ -2129,6 +2135,7 @@ export const extensions: FileCollection = {
       extensions: ['greenkeeper.json'],
       filename: true,
     },
+    { icon: 'greptile', extensions: ['greptile.json'], filename: true },
     {
       icon: 'gridsome',
       filenamesGlob: ['gridsome.config', 'gridsome.server', 'gridsome.client'],
@@ -2669,6 +2676,7 @@ export const extensions: FileCollection = {
       ],
       filename: true,
     },
+    { icon: 'ko', extensions: ['.ko.yaml'], filename: true },
     {
       icon: 'kodiak',
       extensions: ['.kodiak.toml'],
@@ -3897,6 +3905,12 @@ export const extensions: FileCollection = {
       languages: [languages.openHAB],
       light: true,
     },
+    {
+      icon: 'openapi',
+      filenamesGlob: ['openapi'],
+      extensionsGlob: ['json', 'yaml'],
+      filename: true,
+    },
     { icon: 'opencl', extensions: ['cl', 'opencl'] },
     {
       icon: 'opencode',
@@ -5051,6 +5065,13 @@ export const extensions: FileCollection = {
       light: true,
     },
     {
+      icon: 'semgrep',
+      extensions: ['.semgrepignore'],
+      filenamesGlob: ['.semgrep'],
+      extensionsGlob: ['yaml', 'yml'],
+      filename: true,
+    },
+    {
       icon: 'sentry',
       extensions: ['.sentryclirc'],
       filename: true,
@@ -5372,6 +5393,9 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'swagger',
+      filenamesGlob: ['swagger'],
+      extensionsGlob: ['json', 'yaml'],
+      filename: true,
       languages: [languages.swagger],
     },
     {
@@ -5576,6 +5600,14 @@ export const extensions: FileCollection = {
     {
       icon: 'tmux',
       extensions: ['.tmux.conf'],
+      filename: true,
+      light: true,
+    },
+    {
+      icon: 'todo',
+      extensions: ['todo', 'TODO'],
+      filenamesGlob: ['todo', 'TODO'],
+      extensionsGlob: ['md', 'txt'],
       filename: true,
       light: true,
     },
