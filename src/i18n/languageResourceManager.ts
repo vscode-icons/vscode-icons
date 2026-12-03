@@ -49,7 +49,7 @@ export class LanguageResourceManager
         }
 
         resourceKey.split('').forEach((char: string): void => {
-          if (char.match(/[#^*|\\/{}+=]/g)) {
+          if (char.match(/[#^*|{}+=]/g)) {
             throw new Error(`${char} is not valid`);
           }
           msg += char;

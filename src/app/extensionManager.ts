@@ -6,6 +6,7 @@ import { dirname, resolve } from 'path';
 
 import packageJson from '../../../package.json';
 import { ErrorHandler } from '../common/errorHandler';
+import { existsAsync } from '../common/fsAsync';
 import { ConfigManager } from '../configuration/configManager';
 import { constants } from '../constants';
 import { ManifestReader } from '../iconsManifest';
@@ -81,6 +82,9 @@ export class ExtensionManager implements types.ExtensionManagerContract {
     if (this.settingsManager.isNewVersion) {
       await this.settingsManager.updateStatus();
     }
+
+    // Warn about new custom icons directory
+    await this.warnCustomIconsDirectory();
   }
   //#endregion
 
@@ -591,6 +595,23 @@ export class ExtensionManager implements types.ExtensionManagerContract {
     }
     if (this.configManager.vsicons.projectDetection.disableDetect) {
       return this.configManager.updateDisableDetection(false);
+    }
+  }
+
+  private async warnCustomIconsDirectory(): Promise<void> {
+    const legacyPath = this.vscodeManager.getAppUserDirPath();
+    const customIconsDirPathLegacy = Utils.pathUnixJoin(
+      legacyPath,
+      constants.extension.customIconFolderName,
+    );
+    if (await existsAsync(customIconsDirPathLegacy)) {
+      const message =
+        'Custom icons default directory is now: ' +
+        `'${this.vscodeManager.context.globalStorageUri.fsPath}/${
+          constants.extension.customIconFolderName
+        }'. Old directory will stop working after January 2028. ` +
+        'Please move your custom icons to the new directory.';
+      await this.notificationManager.notifyWarning(message);
     }
   }
 
