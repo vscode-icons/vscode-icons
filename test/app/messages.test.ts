@@ -1,7 +1,6 @@
 import type * as types from '../../src/types';
 
 import { expect } from 'chai';
-import { cloneDeep } from 'lodash';
 import * as sinon from 'sinon';
 
 import { ExtensionManager } from '../../src/app/extensionManager';
@@ -17,27 +16,27 @@ import { Utils } from '../../src/utils';
 import { VSCodeManager } from '../../src/vscode/vscodeManager';
 import { vsicons } from '../fixtures/vsicons';
 
-describe('ExtensionManager: messages tests', function () {
+describe('ExtensionManagerContract: messages tests', function () {
   context('ensures that', function () {
     let sandbox: sinon.SinonSandbox;
-    let vscodeManagerStub: sinon.SinonStubbedInstance<types.IVSCodeManager>;
-    let configManagerStub: sinon.SinonStubbedInstance<types.IConfigManager>;
-    let settingsManagerStub: sinon.SinonStubbedInstance<types.ISettingsManager>;
-    let notifyManagerStub: sinon.SinonStubbedInstance<types.INotificationManager>;
-    let iconsGeneratorStub: sinon.SinonStubbedInstance<types.IIconsGenerator>;
-    let padMngStub: sinon.SinonStubbedInstance<types.IProjectAutoDetectionManager>;
+    let vscodeManagerStub: sinon.SinonStubbedInstance<types.VSCodeManagerContract>;
+    let configManagerStub: sinon.SinonStubbedInstance<types.ConfigManagerContract>;
+    let settingsManagerStub: sinon.SinonStubbedInstance<types.SettingsManagerContract>;
+    let notifyManagerStub: sinon.SinonStubbedInstance<types.NotificationManagerContract>;
+    let iconsGeneratorStub: sinon.SinonStubbedInstance<types.IconsGeneratorContract>;
+    let padMngStub: sinon.SinonStubbedInstance<types.ProjectAutoDetectionManagerContract>;
     let isNewVersionStub: sinon.SinonStub;
     let logErrorStub: sinon.SinonStub;
 
-    let extensionManager: types.IExtensionManager;
-    let vsiconsClone: types.IVSIcons;
-    let state: types.IState;
+    let extensionManager: types.ExtensionManagerContract;
+    let vsiconsClone: types.VSIcons;
+    let state: types.State;
 
     beforeEach(function () {
       sandbox = sinon.createSandbox();
 
       vscodeManagerStub =
-        sandbox.createStubInstance<types.IVSCodeManager>(VSCodeManager);
+        sandbox.createStubInstance<types.VSCodeManagerContract>(VSCodeManager);
       sandbox.stub(vscodeManagerStub, 'context').get(() => ({
         subscriptions: [],
       }));
@@ -46,26 +45,30 @@ describe('ExtensionManager: messages tests', function () {
       }));
 
       configManagerStub =
-        sandbox.createStubInstance<types.IConfigManager>(ConfigManager);
-      vsiconsClone = cloneDeep(vsicons);
+        sandbox.createStubInstance<types.ConfigManagerContract>(ConfigManager);
+      vsiconsClone = structuredClone(vsicons);
       sandbox.stub(configManagerStub, 'vsicons').get(() => vsiconsClone);
 
       settingsManagerStub =
-        sandbox.createStubInstance<types.ISettingsManager>(SettingsManager);
+        sandbox.createStubInstance<types.SettingsManagerContract>(
+          SettingsManager,
+        );
       isNewVersionStub = sandbox
         .stub(settingsManagerStub, 'isNewVersion')
         .get(() => false);
 
       notifyManagerStub =
-        sandbox.createStubInstance<types.INotificationManager>(
+        sandbox.createStubInstance<types.NotificationManagerContract>(
           NotificationManager,
         );
 
       iconsGeneratorStub =
-        sandbox.createStubInstance<types.IIconsGenerator>(IconsGenerator);
+        sandbox.createStubInstance<types.IconsGeneratorContract>(
+          IconsGenerator,
+        );
 
       padMngStub =
-        sandbox.createStubInstance<types.IProjectAutoDetectionManager>(
+        sandbox.createStubInstance<types.ProjectAutoDetectionManagerContract>(
           ProjectAutoDetectionManager,
         );
 
@@ -306,7 +309,6 @@ describe('ExtensionManager: messages tests', function () {
 
       context(`selecting`, function () {
         let activationCommandStub: sinon.SinonStub;
-        let openStub: sinon.SinonStub;
 
         beforeEach(function () {
           activationCommandStub = sandbox.stub(
@@ -314,7 +316,6 @@ describe('ExtensionManager: messages tests', function () {
             // @ts-ignore
             'activationCommand',
           );
-          openStub = sandbox.stub(Utils, 'open');
         });
 
         context(`an unsupported option`, function () {
@@ -327,12 +328,12 @@ describe('ExtensionManager: messages tests', function () {
               notifyManagerStub.notifyInfo.calledOnceWithExactly(
                 enums.LangResourceKeys.welcome,
                 enums.LangResourceKeys.activate,
-                enums.LangResourceKeys.aboutOfficialApi,
                 enums.LangResourceKeys.seeReadme,
+                enums.LangResourceKeys.aboutOfficialApi,
               ),
             ).to.be.true;
             expect(activationCommandStub.called).to.be.false;
-            expect(openStub.called).to.be.false;
+            expect(vscodeManagerStub.openExternal.called).to.be.false;
           });
         });
 
@@ -348,8 +349,8 @@ describe('ExtensionManager: messages tests', function () {
               notifyManagerStub.notifyInfo.calledOnceWithExactly(
                 enums.LangResourceKeys.welcome,
                 enums.LangResourceKeys.activate,
-                enums.LangResourceKeys.aboutOfficialApi,
                 enums.LangResourceKeys.seeReadme,
+                enums.LangResourceKeys.aboutOfficialApi,
               ),
             ).to.be.true;
             expect(activationCommandStub.calledOnceWithExactly()).to.be.true;
@@ -369,13 +370,16 @@ describe('ExtensionManager: messages tests', function () {
               notifyManagerStub.notifyInfo.calledWithExactly(
                 enums.LangResourceKeys.welcome,
                 enums.LangResourceKeys.activate,
-                enums.LangResourceKeys.aboutOfficialApi,
                 enums.LangResourceKeys.seeReadme,
+                enums.LangResourceKeys.aboutOfficialApi,
               ),
             ).to.be.true;
             expect(notifyManagerStub.notifyInfo.calledTwice).to.be.true;
-            expect(openStub.calledOnceWithExactly(constants.urlOfficialApi)).to
-              .be.true;
+            expect(
+              vscodeManagerStub.openExternal.calledOnceWithExactly(
+                constants.urlOfficialApi,
+              ),
+            ).to.be.true;
           });
         });
 
@@ -392,13 +396,16 @@ describe('ExtensionManager: messages tests', function () {
               notifyManagerStub.notifyInfo.calledWithExactly(
                 enums.LangResourceKeys.welcome,
                 enums.LangResourceKeys.activate,
-                enums.LangResourceKeys.aboutOfficialApi,
                 enums.LangResourceKeys.seeReadme,
+                enums.LangResourceKeys.aboutOfficialApi,
               ),
             ).to.be.true;
             expect(notifyManagerStub.notifyInfo.calledTwice).to.be.true;
-            expect(openStub.calledOnceWithExactly(constants.urlReadme)).to.be
-              .true;
+            expect(
+              vscodeManagerStub.openExternal.calledOnceWithExactly(
+                constants.urlReadme,
+              ),
+            ).to.be.true;
           });
         });
       });
@@ -423,12 +430,6 @@ describe('ExtensionManager: messages tests', function () {
       });
 
       context(`selecting`, function () {
-        let openStub: sinon.SinonStub;
-
-        beforeEach(function () {
-          openStub = sandbox.stub(Utils, 'open');
-        });
-
         context(`an unsupported option`, function () {
           it(`does nothing`, async function () {
             notifyManagerStub.notifyInfo.resolves();
@@ -443,7 +444,7 @@ describe('ExtensionManager: messages tests', function () {
                 enums.LangResourceKeys.dontShowThis,
               ),
             ).to.be.true;
-            expect(openStub.called).to.be.false;
+            expect(vscodeManagerStub.openExternal.called).to.be.false;
             expect(configManagerStub.updateDontShowNewVersionMessage.called).to
               .be.false;
           });
@@ -465,8 +466,11 @@ describe('ExtensionManager: messages tests', function () {
                 enums.LangResourceKeys.dontShowThis,
               ),
             ).to.be.true;
-            expect(openStub.calledOnceWithExactly(constants.urlReleaseNote)).to
-              .be.true;
+            expect(
+              vscodeManagerStub.openExternal.calledOnceWithExactly(
+                constants.urlReleaseNote,
+              ),
+            ).to.be.true;
           });
         });
 
@@ -497,15 +501,10 @@ describe('ExtensionManager: messages tests', function () {
     });
 
     context(`showing the customization message`, function () {
-      let supportsThemesReloadStub: sinon.SinonStub;
       let handleActionStub: sinon.SinonStub;
       let showCustomizationMessage: (...arg: unknown[]) => Promise<void>;
 
       beforeEach(function () {
-        supportsThemesReloadStub = sandbox.stub(
-          vscodeManagerStub,
-          'supportsThemesReload',
-        );
         handleActionStub = sandbox.stub(
           extensionManager,
           // @ts-ignore
@@ -518,13 +517,12 @@ describe('ExtensionManager: messages tests', function () {
           ) => Promise<void>;
       });
 
-      context(`when editor theme reload is NOT supported`, function () {
+      context(`when no reload option is provided`, function () {
         it(`calls the action handler`, async function () {
           const message = 'test';
           const items = ['item'];
           const cb = sinon.fake();
           const cbArgs = [];
-          supportsThemesReloadStub.get(() => false);
           notifyManagerStub.notifyInfo.resolves('btn');
 
           await showCustomizationMessage.call(
@@ -546,14 +544,12 @@ describe('ExtensionManager: messages tests', function () {
         });
       });
 
-      context(`when editor theme reload is supported`, function () {
+      context(`when a reload option is provided`, function () {
         it(`calls the action handler`, async function () {
           const message = 'test';
           const items = [enums.LangResourceKeys.reload];
           const cb = sinon.fake();
           const cbArgs = [];
-          supportsThemesReloadStub.get(() => true);
-
           await showCustomizationMessage.call(
             extensionManager,
             message,
@@ -579,8 +575,6 @@ describe('ExtensionManager: messages tests', function () {
           const items = ['item'];
           const error = new Error();
           notifyManagerStub.notifyInfo.rejects(error);
-          supportsThemesReloadStub.get(() => false);
-
           await showCustomizationMessage.call(extensionManager, message, items);
 
           expect(
@@ -598,8 +592,6 @@ describe('ExtensionManager: messages tests', function () {
           const items = [enums.LangResourceKeys.reload];
           const error = new Error();
           handleActionStub.throws(error);
-          supportsThemesReloadStub.get(() => true);
-
           await showCustomizationMessage.call(extensionManager, message, items);
 
           expect(notifyManagerStub.notifyInfo.called).to.be.false;

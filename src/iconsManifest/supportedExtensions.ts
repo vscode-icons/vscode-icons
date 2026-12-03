@@ -1,8 +1,8 @@
-import type { IFileCollection } from '../types';
+import type { FileCollection } from '../types';
 
 import { languages } from './languages';
 
-export const extensions: IFileCollection = {
+export const extensions: FileCollection = {
   default: {
     file: { icon: 'file' },
   },
@@ -48,7 +48,6 @@ export const extensions: IFileCollection = {
         'maq',
         'mdw',
       ],
-
       disabled: true,
     },
     {
@@ -58,26 +57,22 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'actionscript2',
-      extensions: [],
-      light: true,
+      extensions: ['part'],
       languages: [languages.actionscript],
-
+      light: true,
       disabled: true,
     },
     {
       icon: 'ada',
-      extensions: [],
       languages: [languages.ada],
       light: true,
     },
     {
       icon: 'advpl',
-      extensions: [],
       languages: [languages.advpl],
     },
     {
       icon: 'affectscript',
-      extensions: [],
       languages: [languages.affectscript],
     },
     {
@@ -98,7 +93,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'agda',
-      extensions: [],
       languages: [languages.agda],
       light: true,
     },
@@ -117,7 +111,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'al',
-      extensions: [],
       languages: [languages.al],
     },
     {
@@ -126,10 +119,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'alchemy',
-      extensions: [],
       filenamesGlob: ['alchemy.run'],
       extensionsGlob: ['js', 'mjs', 'ts', 'mts'],
       filename: true,
+      light: true,
     },
     {
       icon: 'allcontributors',
@@ -138,83 +131,78 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'alloy',
-      extensions: [],
       languages: [languages.alloy],
     },
     {
       icon: 'allure',
-      extensions: [
-        'allurerc.js',
-        'allurerc.mjs',
-        'allurerc.cjs',
-        'allurerc.json',
-        'allurerc.yaml',
-        'allurerc.yml',
-      ],
+      filenamesGlob: ['allurerc'],
+      extensionsGlob: ['js', 'mjs', 'cjs', 'json', 'yaml', 'yml'],
       filename: true,
     },
     {
+      icon: 'android',
+      extensions: ['apk', 'apks'],
+    },
+    {
       icon: 'angular',
-      extensions: [
-        '.angular-cli.json',
-        'angular-cli.json',
-        'angular.json',
-        '.angular.json',
-        '.angular-config.json',
-        'ngsw.json',
-        'ngsw-config.json',
+      filenamesGlob: [
+        '.angular-cli',
+        'angular-cli',
+        'angular',
+        '.angular',
+        '.angular-config',
+        'ngsw',
+        'ngsw-config',
       ],
+      extensionsGlob: ['json'],
       filename: true,
     },
     {
       icon: 'ansible',
-      extensions: [],
       languages: [languages.ansible],
     },
     {
       icon: 'antlers_html',
-      extensions: ['antlers.html'],
-      filename: true,
+      extensions: ['antlers.html', 'antlers.php', 'antlers.xml'],
     },
     {
       icon: 'antlr',
-      extensions: [],
       languages: [languages.antlr],
     },
     {
       icon: 'anyscript',
-      extensions: [],
       languages: [languages.anyscript],
     },
     {
       icon: 'apache',
-      extensions: [],
       languages: [languages.apache],
     },
     {
       icon: 'apex',
-      extensions: [],
       languages: [languages.apex],
     },
     {
       icon: 'api_extractor',
-      extensions: ['api-extractor.json', 'api-extractor-base.json'],
+      filenamesGlob: ['api-extractor', 'api-extractor-base'],
+      extensionsGlob: ['json'],
       filename: true,
     },
     {
       icon: 'apib',
-      extensions: [],
       languages: [languages.apib],
     },
     {
+      icon: 'apib2',
+      languages: [languages.apib],
+      disabled: true,
+    },
+    {
       icon: 'apl',
-      extensions: [],
       languages: [languages.apl],
       light: true,
     },
     {
       icon: 'applescript',
-      extensions: [],
       languages: [languages.applescript],
     },
     {
@@ -223,18 +211,19 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'appsemble',
-      extensions: ['.appsemblerc.yaml', 'app-definition.yaml'],
+      filenamesGlob: ['.appsemblerc', 'app-definition'],
+      extensionsGlob: ['yaml'],
       filename: true,
     },
     {
       icon: 'appveyor',
-      extensions: ['appveyor.yml', '.appveyor.yml'],
+      filenamesGlob: ['appveyor', '.appveyor'],
+      extensionsGlob: ['yml'],
       filename: true,
     },
     { icon: 'arduino', extensions: ['ino', 'pde'] },
     {
       icon: 'asciidoc',
-      extensions: [],
       languages: [languages.asciidoc],
     },
     {
@@ -243,7 +232,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'asp',
-      extensions: [],
       languages: [languages.asp],
     },
     {
@@ -270,15 +258,13 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'astroconfig',
-      filename: true,
       filenamesGlob: ['astro.config'],
-      extensions: [],
       extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'cts', 'mts'],
+      filename: true,
       light: true,
     },
     {
       icon: 'asyncapi',
-      extensions: [],
       filenamesGlob: ['asyncapi'],
       extensionsGlob: ['json', 'yaml'],
       filename: true,
@@ -289,7 +275,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'ats',
-      extensions: [],
       languages: [languages.ats],
     },
     {
@@ -299,7 +284,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'aube',
-      extensions: ['aube-lock.yaml', 'aube-workspace.yaml'],
+      filenamesGlob: ['aube-lock', 'aube-workspace'],
+      extensionsGlob: ['yaml'],
       filename: true,
     },
     {
@@ -344,17 +330,14 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'autohotkey',
-      extensions: [],
       languages: [languages.autohotkey],
     },
     {
       icon: 'autohotkey2',
-      extensions: [],
       languages: [languages.autohotkey2],
     },
     {
       icon: 'autoit',
-      extensions: [],
       languages: [languages.autoit],
     },
     {
@@ -363,38 +346,37 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'avro',
-      extensions: [],
       languages: [languages.avro],
     },
     {
       icon: 'awk',
       extensions: ['awk'],
     },
-    { icon: 'aws', extensions: [] },
+    { icon: 'aws', disabled: true },
     {
       icon: 'azure',
-      extensions: [],
       languages: [languages.azcli],
     },
     {
       icon: 'azurepipelines',
-      extensions: ['azure-pipelines.yml', '.vsts-ci.yml'],
+      filenamesGlob: ['azure-pipelines', '.vsts-ci'],
+      extensionsGlob: ['yml'],
       filename: true,
       languages: [languages.azurepipelines],
     },
     {
       icon: 'azureresourcemanager',
-      extensions: [
-        'azuredeploy.json',
-        'azuredeploy.parameters.json',
-        'azuredeploy.parameters.us.json',
-        'createUiDefinition.json',
+      filenamesGlob: [
+        'azuredeploy',
+        'azuredeploy.parameters',
+        'azuredeploy.parameters.us',
+        'createUiDefinition',
       ],
+      extensionsGlob: ['json'],
       filename: true,
     },
     {
       icon: 'azurestreamanalytics',
-      extensions: [],
       languages: [languages.azurestreamanalytics],
     },
     {
@@ -402,17 +384,16 @@ export const extensions: IFileCollection = {
       extensions: ['.babelrc', '.babelignore'],
       filenamesGlob: ['.babelrc', 'babel.config'],
       extensionsGlob: ['js', 'cjs', 'mjs', 'json'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'babel2',
       extensions: ['.babelrc', '.babelignore'],
       filenamesGlob: ['.babelrc', 'babel.config'],
       extensionsGlob: ['js', 'cjs', 'mjs', 'json'],
-      light: true,
       filename: true,
-
+      light: true,
       disabled: true,
     },
     {
@@ -421,17 +402,14 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'ballerina',
-      extensions: [],
       languages: [languages.ballerina],
     },
     {
       icon: 'bat',
-      extensions: [],
       languages: [languages.bat],
     },
     {
       icon: 'bats',
-      extensions: [],
       languages: [languages.bats],
     },
     {
@@ -457,25 +435,28 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'befunge',
-      extensions: [],
       languages: [languages.befunge],
     },
     {
       icon: 'behat',
-      extensions: ['behat.yaml.dist', 'behat.yml.dist'],
       filenamesGlob: ['behat', 'behat.dist'],
       extensionsGlob: ['yaml', 'yml', 'php'],
       filename: true,
       light: true,
     },
     {
+      icon: 'behat',
+      filenamesGlob: ['behat.yaml', 'behat.yml'],
+      extensionsGlob: ['dist'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'bicep',
-      extensions: [],
       languages: [languages.bicep],
     },
     {
       icon: 'biml',
-      extensions: [],
       languages: [languages.biml],
     },
     {
@@ -510,7 +491,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'biome',
-      extensions: ['biome.json', 'biome.jsonc', '.biome.json', '.biome.jsonc'],
+      filenamesGlob: ['biome', '.biome'],
+      extensionsGlob: ['json', 'jsonc'],
       filename: true,
       languages: [languages.biomesyntaxtree],
     },
@@ -526,7 +508,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'blade',
-      extensions: [],
       languages: [languages.blade],
     },
     {
@@ -540,12 +521,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'bolt',
-      extensions: [],
       languages: [languages.bolt],
     },
     {
       icon: 'bosque',
-      extensions: [],
       languages: [languages.bosque],
     },
     {
@@ -554,8 +533,15 @@ export const extensions: IFileCollection = {
       filename: true,
     },
     {
+      icon: 'bower2',
+      extensions: ['.bowerrc', 'bower.json'],
+      filename: true,
+      disabled: true,
+    },
+    {
       icon: 'brakeman',
-      extensions: ['brakeman.yml', 'brakeman.ignore'],
+      filenamesGlob: ['brakeman'],
+      extensionsGlob: ['yml', 'ignore'],
       filename: true,
     },
     {
@@ -571,7 +557,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'bruno',
-      extensions: [],
       languages: [languages.bruno],
     },
     {
@@ -581,28 +566,16 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'buf',
-      extensions: [
-        'buf.yaml',
-        'buf.yml',
-        'buf.gen.yml',
-        'buf.gen.yaml',
-        'buf.work.yaml',
-        'buf.work.yml',
-      ],
-      languages: [languages.buf],
+      filenamesGlob: ['buf', 'buf.gen', 'buf.work'],
+      extensionsGlob: ['yaml', 'yml'],
       filename: true,
+      languages: [languages.buf],
     },
     {
       icon: 'bun',
-      extensions: [
-        '.bun-version',
-        '.bunfig.toml',
-        'bunfig.toml',
-        'bun.lockb',
-        'bun.lock',
-      ],
-      languages: [languages.bunlockb],
+      extensions: ['.bun-version', 'bun.lockb', 'bun.lock'],
       filename: true,
+      languages: [languages.bunlockb],
     },
     {
       icon: 'bundlemon',
@@ -622,88 +595,78 @@ export const extensions: IFileCollection = {
       filename: true,
     },
     {
-      icon: 'bundler',
-      extensions: ['gemfile', 'gemfile.lock'],
-    },
-    {
       icon: 'bunfig',
-      extensions: ['bunfig.toml'],
+      filenamesGlob: ['.bunfig', 'bunfig'],
+      extensionsGlob: ['toml'],
       filename: true,
     },
     {
       icon: 'c',
-      extensions: [],
       languages: [languages.c],
     },
     {
       icon: 'c2',
-      extensions: [],
       languages: [languages.c],
-
       disabled: true,
     },
     {
       icon: 'c3',
-      extensions: [],
       languages: [languages.c3],
     },
     {
       icon: 'c_al',
-      extensions: [],
       languages: [languages.c_al],
     },
     {
       icon: 'cabal',
-      extensions: [],
       languages: [languages.cabal],
+      light: true,
     },
     {
       icon: 'caddy',
-      extensions: [],
       languages: [languages.caddyfile],
     },
     {
       icon: 'cadence',
-      extensions: [],
       languages: [languages.cadence],
     },
     {
       icon: 'cairo',
-      extensions: [],
       languages: [languages.cairo],
     },
     { icon: 'cake', extensions: ['cake'] },
-    { icon: 'cakephp', extensions: [] },
+    { icon: 'cakephp', extensions: ['ctp'] },
     {
       icon: 'cangjie',
-      extensions: [],
       languages: [languages.cangjie],
     },
     {
       icon: 'capacitor',
-      extensions: [],
+      filenamesGlob: ['capacitor.config'],
       extensionsGlob: ['json', 'ts'],
       filename: true,
-      filenamesGlob: ['capacitor.config'],
     },
     {
       icon: 'capnp',
-      extensions: [],
       languages: [languages.capnproto],
     },
     {
       icon: 'cargo',
-      extensions: ['Cargo.toml', 'Cargo.lock'],
+      filenamesGlob: ['Cargo'],
+      extensionsGlob: ['toml', 'lock'],
       filename: true,
     },
     {
       icon: 'casc',
-      extensions: [],
       languages: [languages.casc],
     },
     {
+      icon: 'cassandra',
+      languages: [languages.cql],
+      light: true,
+    },
+    {
       icon: 'cddl',
-      extensions: [],
       languages: [languages.cddl],
     },
     {
@@ -729,7 +692,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'ceylon',
-      extensions: [],
       languages: [languages.ceylon],
     },
     {
@@ -741,31 +703,24 @@ export const extensions: IFileCollection = {
       icon: 'cf2',
       extensions: ['lucee'],
       languages: [languages.coldfusion],
-
       disabled: true,
     },
     {
       icon: 'cfc',
-      extensions: [],
       languages: [languages.cfc],
     },
     {
       icon: 'cfc2',
-      extensions: [],
       languages: [languages.cfc],
-
       disabled: true,
     },
     {
       icon: 'cfm',
-      extensions: [],
       languages: [languages.cfm],
     },
     {
       icon: 'cfm2',
-      extensions: [],
       languages: [languages.cfm],
-
       disabled: true,
     },
     {
@@ -777,7 +732,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'changie',
-      extensions: ['.changie.yaml', '.changie.yml'],
+      filenamesGlob: ['.changie'],
+      extensionsGlob: ['yaml', 'yml'],
       filename: true,
     },
     {
@@ -786,7 +742,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'checkov',
-      extensions: ['.checkov.yaml', '.checkov.yml'],
+      filenamesGlob: ['.checkov'],
+      extensionsGlob: ['yaml', 'yml'],
       filename: true,
       light: true,
     },
@@ -803,18 +760,16 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'chef_cookbook',
-      extensions: [],
       languages: [languages.cookbook],
     },
     {
       icon: 'circleci',
       extensions: ['circle.yml'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'circom',
-      extensions: [],
       languages: [languages.circom],
     },
     {
@@ -840,41 +795,42 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'cloudflare',
-      extensions: ['wrangler.json', 'wrangler.jsonc', 'wrangler.toml'],
+      filenamesGlob: ['wrangler'],
+      extensionsGlob: ['json', 'jsonc', 'toml'],
       filename: true,
     },
     {
       icon: 'cloudfoundry',
       extensions: ['.cfignore'],
-      light: true,
       filename: true,
       languages: [languages.cloudfoundrymanifest],
+      light: true,
     },
     {
       icon: 'cmake',
-      extensions: [],
       languages: [languages.cmake, languages.cmakecache],
     },
     {
       icon: 'cobol',
-      extensions: [],
       languages: [languages.cobol],
     },
     {
       icon: 'codacy',
-      extensions: ['.codacy.yml', '.codacy.yaml'],
-      light: true,
+      filenamesGlob: ['.codacy'],
+      extensionsGlob: ['yml', 'yaml'],
       filename: true,
+      light: true,
     },
     {
       icon: 'codeclimate',
       extensions: ['.codeclimate.yml'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'codecov',
-      extensions: ['codecov.yml', '.codecov.yml'],
+      filenamesGlob: ['codecov', '.codecov'],
+      extensionsGlob: ['yml'],
       filename: true,
     },
     {
@@ -884,19 +840,13 @@ export const extensions: IFileCollection = {
       extensionsGlob: ['js', 'ts', 'json', 'yaml', 'yml'],
       filename: true,
     },
+    { icon: 'codekit', extensions: ['kit'] },
     {
       icon: 'codekit',
-      extensions: [
-        'config.codekit',
-        'config.codekit2',
-        'config.codekit3',
-        '.config.codekit',
-        '.config.codekit2',
-        '.config.codekit3',
-      ],
+      filenamesGlob: ['config', '.config'],
+      extensionsGlob: ['codekit', 'codekit2', 'codekit3'],
       filename: true,
     },
-    { icon: 'codekit', extensions: ['kit'] },
     {
       icon: 'codemagic',
       extensions: ['codemagic.yaml'],
@@ -910,7 +860,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'codeql',
-      extensions: [],
       languages: [languages.codeql],
     },
     {
@@ -925,7 +874,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'coffeescript',
-      extensions: [],
       languages: [languages.coffeescript],
     },
     {
@@ -940,26 +888,27 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'commitlint',
-      extensions: [
-        'commitlint.config.js',
-        'commitlint.config.cjs',
-        'commitlint.config.mjs',
-        'commitlint.config.ts',
-        'commitlint.config.cts',
-      ],
       filenamesGlob: ['.commitlintrc'],
       extensionsGlob: ['json', 'yaml', 'yml', 'js', 'cjs', 'mjs', 'ts', 'cts'],
       filename: true,
     },
-    { icon: 'compass', extensions: [] },
+    {
+      icon: 'commitlint',
+      filenamesGlob: ['commitlint.config'],
+      extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'cts'],
+      filename: true,
+    },
+    { icon: 'compass', disabled: true },
     {
       icon: 'composer',
-      extensions: ['composer.json', 'composer.lock'],
+      filenamesGlob: ['composer'],
+      extensionsGlob: ['json', 'lock'],
       filename: true,
     },
     {
       icon: 'conan',
-      extensions: ['conanfile.txt', 'conanfile.py'],
+      filenamesGlob: ['conanfile'],
+      extensionsGlob: ['txt', 'py'],
       filename: true,
     },
     {
@@ -970,8 +919,8 @@ export const extensions: IFileCollection = {
     {
       icon: 'config',
       extensions: ['.tool-versions'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'config',
@@ -981,7 +930,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'confluence',
-      extensions: [],
       languages: [languages.confluence],
     },
     {
@@ -1018,21 +966,16 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'cpp',
-      extensions: [],
       languages: [languages.cpp],
     },
     {
       icon: 'cpp2',
-      extensions: [],
       languages: [languages.cpp],
-
       disabled: true,
     },
     {
       icon: 'cpp3',
-      extensions: [],
       languages: [languages.cpp],
-
       disabled: true,
     },
     {
@@ -1053,12 +996,13 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'crowdin',
-      extensions: ['crowdin.yml'],
+      filenamesGlob: ['crowdin'],
+      extensionsGlob: ['yml', 'yaml'],
       filename: true,
+      light: true,
     },
     {
       icon: 'crystal',
-      extensions: [],
       languages: [languages.crystal],
       light: true,
     },
@@ -1071,19 +1015,16 @@ export const extensions: IFileCollection = {
       icon: 'csharp2',
       extensions: ['csx'],
       languages: [languages.csharp],
-
       disabled: true,
     },
     {
       icon: 'cspell',
-      extensions: [],
       filenamesGlob: ['cspell', '.cspell'],
       extensionsGlob: ['json', 'jsonc', 'yaml', 'yml'],
       filename: true,
     },
     {
       icon: 'cspell',
-      extensions: [],
       filenamesGlob: ['cspell.config', '.cspell.config'],
       extensionsGlob: [
         'json',
@@ -1103,20 +1044,16 @@ export const extensions: IFileCollection = {
     { icon: 'csproj', extensions: ['csproj'] },
     {
       icon: 'css',
-      extensions: [],
       languages: [languages.css],
     },
     {
       icon: 'css2',
-      extensions: [],
       languages: [languages.css],
-
       disabled: true,
     },
     {
       icon: 'css2map',
       extensions: ['css.map'],
-
       disabled: true,
     },
     {
@@ -1137,17 +1074,20 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'cucumber',
-      extensions: [],
       languages: [languages.cucumber],
     },
     {
+      icon: 'cucumberconfig',
+      filenamesGlob: ['cucumber'],
+      extensionsGlob: ['js', 'cjs', 'mjs', 'json', 'yaml', 'yml'],
+      filename: true,
+    },
+    {
       icon: 'cuda',
-      extensions: [],
       languages: [languages.cuda],
     },
     {
       icon: 'cue',
-      extensions: [],
       languages: [languages.cue],
       light: true,
     },
@@ -1189,12 +1129,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'cython',
-      extensions: [],
       languages: [languages.cython],
     },
     {
       icon: 'dal',
-      extensions: [],
       languages: [languages.dal],
     },
     {
@@ -1204,23 +1142,21 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'dartlang',
-      extensions: [],
       languages: [languages.dart],
     },
     {
       icon: 'dartlang_generated',
       extensions: ['g.dart', 'freezed.dart'],
-      languages: [],
     },
     {
       icon: 'dartlang_ignore',
       extensions: ['.pubignore'],
       filename: true,
-      languages: [],
     },
     {
       icon: 'databricks',
-      extensions: ['databricks.yml', 'databricks.yaml'],
+      filenamesGlob: ['databricks'],
+      extensionsGlob: ['yml', 'yaml'],
       filename: true,
     },
     {
@@ -1236,12 +1172,10 @@ export const extensions: IFileCollection = {
         'static-analysis.datadog.yaml',
       ],
       filename: true,
-      languages: [],
     },
     { icon: 'db', extensions: ['db'], light: true },
     {
       icon: 'dbml',
-      extensions: [],
       languages: [languages.dbml],
     },
     {
@@ -1251,14 +1185,14 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'dbt_bouncer',
-      extensions: ['dbt-bouncer.yml', 'dbt-bouncer.yaml', 'dbt-bouncer.toml'],
+      filenamesGlob: ['dbt-bouncer'],
+      extensionsGlob: ['yml', 'yaml', 'toml'],
       filename: true,
     },
     {
       icon: 'debian',
       extensions: ['aptfile'],
       filename: true,
-      languages: [],
     },
     {
       icon: 'debian',
@@ -1273,12 +1207,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'delphi',
-      extensions: [],
       languages: [languages.pascal],
     },
     {
       icon: 'deno',
-      extensions: [],
       filenamesGlob: ['deno'],
       extensionsGlob: ['json', 'jsonc', 'lock'],
       filename: true,
@@ -1292,7 +1224,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'dependabot',
-      extensions: ['dependabot.yml', 'dependabot.yaml'],
+      filenamesGlob: ['dependabot'],
+      extensionsGlob: ['yml', 'yaml'],
       filename: true,
     },
     {
@@ -1313,53 +1246,52 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'devcontainer',
-      extensions: [
-        'devcontainer.json',
-        'devcontainer-lock.json',
-        '.devcontainer.json',
-        '.devcontainer-lock.json',
+      filenamesGlob: [
+        'devcontainer',
+        'devcontainer-lock',
+        '.devcontainer',
+        '.devcontainer-lock',
       ],
+      extensionsGlob: ['json'],
       filename: true,
     },
     {
       icon: 'devenv',
-      extensions: ['devenv.lock', 'devenv.nix', 'devenv.yaml'],
+      filenamesGlob: ['devenv'],
+      extensionsGlob: ['lock', 'nix', 'yaml'],
       filename: true,
       light: true,
     },
     {
       icon: 'devprune',
-      extensions: ['.devprune.json', 'ignore.devprune.json'],
-      filename: true,
-    },
-    {
-      icon: 'devvit',
-      filename: true,
-      filenamesGlob: ['devvit', 'devvit.dev', 'devvit.prod', 'devvit.test'],
-      extensions: [],
+      filenamesGlob: ['.devprune', 'ignore.devprune'],
       extensionsGlob: ['json'],
+      filename: true,
     },
     {
       icon: 'devvit',
+      filenamesGlob: ['devvit', 'devvit.dev', 'devvit.prod', 'devvit.test'],
+      extensionsGlob: ['json'],
       filename: true,
+    },
+    {
+      icon: 'devvit',
       filenamesGlob: [
         'devvit.config',
         'devvit.config.dev',
         'devvit.config.prod',
         'devvit.config.test',
       ],
-      extensions: [],
       extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'mts'],
+      filename: true,
     },
     {
       icon: 'dhall',
-      extensions: [],
-      light: true,
       languages: [languages.dhall],
+      light: true,
     },
     {
       icon: 'diff',
-      extensions: [],
       languages: [languages.diff],
     },
     {
@@ -1374,7 +1306,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'dlang',
-      extensions: [],
       languages: [languages.dlang],
     },
     {
@@ -1418,7 +1349,6 @@ export const extensions: IFileCollection = {
         languages.dockercompose,
         languages.dockerfile,
       ],
-
       disabled: true,
     },
     {
@@ -1430,7 +1360,6 @@ export const extensions: IFileCollection = {
       icon: 'dockertest2',
       extensions: ['docker-compose.test.yml'],
       filename: true,
-
       disabled: true,
     },
     {
@@ -1440,7 +1369,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'docusaurus',
-      extensions: [],
       filenamesGlob: ['docusaurus.config'],
       extensionsGlob: ['ts', 'mts', 'cts', 'js', 'mjs', 'cjs'],
       filename: true,
@@ -1459,28 +1387,26 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'doppler',
-      extensions: ['doppler.yaml', 'doppler-template.yaml'],
+      filenamesGlob: ['doppler', 'doppler-template'],
+      extensionsGlob: ['yaml'],
       filename: true,
     },
     {
       icon: 'dotenv',
-      extensions: [],
       languages: [languages.dotenv],
     },
     {
       icon: 'dotjs',
-      extensions: [],
       languages: [languages.dotjs],
     },
     {
       icon: 'doxyfile',
       extensions: ['Doxyfile'],
-      languages: [languages.doxyfile],
       filename: true,
+      languages: [languages.doxyfile],
     },
     {
       icon: 'doxygen',
-      extensions: [],
       languages: [languages.doxygen],
     },
     {
@@ -1492,7 +1418,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'drizzle_orm',
-      extensions: [],
       filenamesGlob: ['drizzle.config'],
       extensionsGlob: ['json', 'js', 'ts'],
       filename: true,
@@ -1501,12 +1426,11 @@ export const extensions: IFileCollection = {
     {
       icon: 'drone',
       extensions: ['.drone.yml', '.drone.yml.sig'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'drools',
-      extensions: [],
       languages: [languages.drools],
     },
     {
@@ -1522,23 +1446,19 @@ export const extensions: IFileCollection = {
     {
       icon: 'dune',
       extensions: ['dune', 'dune-project', 'dune-workspace'],
-      filenamesGlob: [],
       filename: true,
     },
     {
       icon: 'dustjs',
-      extensions: [],
       languages: [languages.dustjs],
     },
     {
       icon: 'dvc',
       extensions: ['.dvc', '.dvcignore', 'dvc.yaml', 'dvc.lock'],
-      languages: [],
       filename: true,
     },
     {
       icon: 'dylan',
-      extensions: [],
       languages: [languages.dylanlang],
     },
     {
@@ -1550,19 +1470,16 @@ export const extensions: IFileCollection = {
     {
       icon: 'eas-metadata',
       extensions: ['store.config.json'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'edge',
-      extensions: [],
       languages: [languages.edge],
     },
     {
       icon: 'edge2',
-      extensions: [],
       languages: [languages.edge],
-
       disabled: true,
     },
     {
@@ -1583,13 +1500,17 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'elastic',
-      extensions: [],
       languages: [languages.elastic],
     },
-    { icon: 'elasticbeanstalk', extensions: [] },
+    {
+      icon: 'elasticbeanstalk',
+      extensions: ['.ebignore', 'Dockerrun.aws.json'],
+      filename: true,
+    },
     {
       icon: 'electron',
-      extensions: ['forge.config.js', 'forge.config.ts'],
+      filenamesGlob: ['forge.config'],
+      extensionsGlob: ['js', 'ts'],
       filename: true,
     },
     {
@@ -1607,6 +1528,7 @@ export const extensions: IFileCollection = {
     {
       icon: 'eleventy2',
       extensions: [
+        '.eleventyignore',
         '.eleventy.js',
         'eleventy.config.js',
         'eleventy.config.cjs',
@@ -1614,12 +1536,10 @@ export const extensions: IFileCollection = {
       ],
       filename: true,
       light: true,
-
       disabled: true,
     },
     {
       icon: 'elixir',
-      extensions: [],
       languages: [languages.elixir],
     },
     {
@@ -1633,7 +1553,6 @@ export const extensions: IFileCollection = {
       extensions: ['elm-package.json'],
       filename: true,
       languages: [languages.elm],
-
       disabled: true,
     },
     { icon: 'emacs', extensions: ['el', 'elc'] },
@@ -1647,7 +1566,6 @@ export const extensions: IFileCollection = {
     { icon: 'epub', extensions: ['epub'] },
     {
       icon: 'erb',
-      extensions: [],
       languages: [languages.erb],
     },
     {
@@ -1661,14 +1579,12 @@ export const extensions: IFileCollection = {
       extensions: ['emakefile', '.emakerfile'],
       filename: true,
       languages: [languages.erlang],
-
       disabled: true,
     },
     {
       icon: 'esbuild',
-      extensions: [],
       filenamesGlob: ['esbuild', 'esbuild.config'],
-      extensionsGlob: ['js', 'mjs', 'cjs', 'ts'],
+      extensionsGlob: ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'],
       filename: true,
     },
     {
@@ -1726,14 +1642,11 @@ export const extensions: IFileCollection = {
         'yml',
       ],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'esphome',
-      extensions: [],
       languages: [languages.esphome],
-
       light: true,
     },
     {
@@ -1747,14 +1660,13 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'excel',
-      extensions: ['xls', 'xlsx', 'xlsm', 'ods', 'fods', 'xlsb'],
+      extensions: ['xls', 'xlsx', 'xlsm', 'xlsb'],
       languages: [languages.excel],
     },
     {
       icon: 'excel2',
-      extensions: ['xls', 'xlsx', 'xlsm', 'ods', 'fods', 'xlsb'],
+      extensions: ['xls', 'xlsx', 'xlsm', 'xlsb'],
       languages: [languages.excel],
-
       disabled: true,
     },
     {
@@ -1771,12 +1683,11 @@ export const extensions: IFileCollection = {
         'eas.json',
         '.easignore',
       ],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'falcon',
-      extensions: [],
       languages: [languages.falcon],
     },
     {
@@ -1809,8 +1720,8 @@ export const extensions: IFileCollection = {
     {
       icon: 'fauna',
       extensions: ['.faunarc'],
-      languages: [languages.fauna],
       filename: true,
+      languages: [languages.fauna],
     },
     {
       icon: 'favicon',
@@ -1826,20 +1737,20 @@ export const extensions: IFileCollection = {
     {
       icon: 'firebasehosting',
       extensions: ['firebase.json'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'firebasestorage',
       extensions: ['storage.rules'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'firestore',
       extensions: ['firestore.rules', 'firestore.indexes.json'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'fitbit',
@@ -1852,7 +1763,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'flareact',
-      extensions: [],
       filenamesGlob: ['flareact.config'],
       extensionsGlob: ['js'],
       filename: true,
@@ -1863,7 +1773,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'flatbuffers',
-      extensions: [],
       languages: [languages.flatbuffers],
     },
     {
@@ -1885,7 +1794,6 @@ export const extensions: IFileCollection = {
     { icon: 'flowgorithm', extensions: ['fprg'] },
     {
       icon: 'flue',
-      extensions: [],
       filenamesGlob: ['flue.config'],
       extensionsGlob: ['js', 'mjs', 'cjs', 'ts', 'cts', 'mts'],
       filename: true,
@@ -1911,7 +1819,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'fnox',
-      extensions: [],
       filenamesGlob: ['fnox', '.fnox', 'fnox.local', '.fnox.local'],
       extensionsGlob: ['toml'],
       filename: true,
@@ -1923,20 +1830,21 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'formkit',
-      extensions: [],
       filenamesGlob: ['formkit.config', 'formkit.theme'],
       extensionsGlob: ['js', 'mjs', 'cjs', 'ts'],
       filename: true,
     },
     {
       icon: 'fortran',
-      extensions: [],
       languages: [languages.fortran],
     },
     {
       icon: 'fossa',
-      extensions: ['.fossaignore'],
+      extensions: ['.fossaignore', 'fossa-deps.json'],
+      filenamesGlob: ['.fossa', 'fossa-deps'],
+      extensionsGlob: ['yml', 'yaml'],
       filename: true,
+      light: true,
     },
     {
       icon: 'fossil',
@@ -1945,12 +1853,12 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'freemarker',
-      extensions: [],
       languages: [languages.freemarker],
     },
     {
       icon: 'fresh',
-      extensions: ['fresh.gen.ts', 'fresh.config.ts'],
+      filenamesGlob: ['fresh.gen', 'fresh.config'],
+      extensionsGlob: ['ts'],
       filename: true,
     },
     {
@@ -1964,13 +1872,16 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'fsharp',
-      extensions: [],
       languages: [languages.fsharp],
+    },
+    {
+      icon: 'fsharp2',
+      languages: [languages.fsharp],
+      disabled: true,
     },
     { icon: 'fsproj', extensions: ['fsproj'] },
     {
       icon: 'fthtml',
-      extensions: [],
       languages: [languages.fthtml],
     },
     {
@@ -1985,14 +1896,11 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'galen',
-      extensions: [],
       languages: [languages.galen],
     },
     {
       icon: 'galen2',
-      extensions: [],
       languages: [languages.galen],
-
       disabled: true,
     },
     {
@@ -2008,19 +1916,16 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'gamemaker81',
-      extensions: [],
       languages: [languages.gamemaker81],
     },
     {
       icon: 'gatsby',
-      extensions: [],
       filenamesGlob: ['gatsby-browser', 'gatsby-ssr'],
       extensionsGlob: ['js', 'ts', 'tsx'],
       filename: true,
     },
     {
       icon: 'gatsby',
-      extensions: [],
       filenamesGlob: ['gatsby-config', 'gatsby-node'],
       extensionsGlob: ['js', 'ts', 'mjs'],
       filename: true,
@@ -2032,12 +1937,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'gcode',
-      extensions: [],
       languages: [languages.gcode],
     },
     {
       icon: 'gdscript',
-      extensions: [],
       languages: [languages.gdscript],
     },
     {
@@ -2046,17 +1949,21 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'gemini',
-      extensions: ['gemini.md', 'GEMINI.md'],
+      filenamesGlob: ['gemini', 'GEMINI'],
+      extensionsGlob: ['md'],
       filename: true,
     },
     {
       icon: 'genstat',
-      extensions: [],
       languages: [languages.genstat],
     },
     {
       icon: 'geojson',
       extensions: ['geojson'],
+    },
+    {
+      icon: 'ghidra',
+      extensions: ['gar', 'gdt', 'gpr', 'gzf'],
     },
     {
       icon: 'gimp',
@@ -2080,13 +1987,36 @@ export const extensions: IFileCollection = {
       languages: [languages.git],
     },
     {
+      icon: 'git2',
+      extensions: [
+        '.git',
+        '.gitattributes',
+        '.gitconfig',
+        '.gitignore',
+        '.gitmessage',
+        '.gitmodules',
+        '.gitkeep',
+        '.git-blame-ignore-revs',
+        '.mailmap',
+        '.issuetracker',
+      ],
+      filename: true,
+      languages: [languages.git],
+      disabled: true,
+    },
+    {
+      icon: 'githubactions',
+      filenamesGlob: ['action'],
+      extensionsGlob: ['yml', 'yaml'],
+      filename: true,
+    },
+    {
       icon: 'gitlab',
       extensions: ['.gitlab-ci.yml'],
       filename: true,
     },
     {
       icon: 'gitpod',
-      extensions: [],
       filenamesGlob: ['.gitpod', 'gitpod'],
       extensionsGlob: ['yaml', 'yml'],
       filename: true,
@@ -2108,7 +2038,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'glimmer',
-      extensions: [],
       languages: [languages.glimmer],
     },
     {
@@ -2118,7 +2047,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'glsl',
-      extensions: [],
       languages: [languages.glsl],
     },
     {
@@ -2127,7 +2055,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'glyphs',
-      extensions: [],
       languages: [languages.glyphs],
     },
     {
@@ -2137,19 +2064,17 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'gnuplot',
-      extensions: [],
       languages: [languages.gnuplot],
     },
     {
       icon: 'go',
-      extensions: [],
       languages: [languages.go],
     },
     {
       icon: 'go_package',
-      extensions: ['go.sum', 'go.mod'],
+      filenamesGlob: ['go'],
+      extensionsGlob: ['sum', 'mod'],
       filename: true,
-
       languages: [languages.gomod],
     },
     {
@@ -2160,7 +2085,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'goctl',
-      extensions: [],
       languages: [languages.goctl],
     },
     {
@@ -2169,12 +2093,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'golangci',
-      extensions: [
-        '.golangci.yml',
-        '.golangci.yaml',
-        '.golangci.toml',
-        '.golangci.json',
-      ],
+      filenamesGlob: ['.golangci'],
+      extensionsGlob: ['yml', 'yaml', 'toml', 'json'],
       filename: true,
     },
     {
@@ -2184,14 +2104,13 @@ export const extensions: IFileCollection = {
     {
       icon: 'gradle',
       extensions: ['gradle'],
-
       languages: [languages.gradle],
       light: true,
     },
     {
       icon: 'gradle2',
       extensions: ['gradle'],
-
+      languages: [languages.gradle],
       disabled: true,
     },
     {
@@ -2214,7 +2133,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'graphviz',
-      extensions: [],
       languages: [languages.graphviz],
     },
     {
@@ -2222,75 +2140,64 @@ export const extensions: IFileCollection = {
       extensions: ['greenkeeper.json'],
       filename: true,
     },
+    { icon: 'greptile', extensions: ['greptile.json'], filename: true },
     {
       icon: 'gridsome',
-      extensions: [],
       filenamesGlob: ['gridsome.config', 'gridsome.server', 'gridsome.client'],
       extensionsGlob: ['js', 'ts'],
       filename: true,
     },
     {
       icon: 'grit',
-      extensions: [],
       languages: [languages.grit],
     },
     {
       icon: 'grok',
-      extensions: ['grok.md', 'GROK.md'],
+      filenamesGlob: ['grok', 'GROK'],
+      extensionsGlob: ['md'],
       filename: true,
       light: true,
     },
     {
       icon: 'groovy',
-      extensions: [],
       languages: [languages.groovy],
     },
     {
       icon: 'groovy2',
-      extensions: [],
       languages: [languages.groovy],
-
       disabled: true,
     },
     {
       icon: 'grunt',
-      extensions: [],
       filenamesGlob: ['gruntfile', 'gruntfile.babel'],
       extensionsGlob: ['js', 'cjs', 'coffee', 'ts'],
       filename: true,
     },
     {
       icon: 'gulp',
-      extensions: [],
       filenamesGlob: ['gulpfile', 'gulpfile.esm', 'gulpfile.babel'],
       extensionsGlob: ['js', 'coffee', 'ts', 'mjs'],
       filename: true,
     },
     {
       icon: 'haml',
-      extensions: [],
       languages: [languages.haml],
     },
     {
       icon: 'handlebars',
-      extensions: [],
       languages: [languages.handlebars],
     },
     {
       icon: 'handlebars2',
-      extensions: [],
       languages: [languages.handlebars],
-
       disabled: true,
     },
     {
       icon: 'harbour',
-      extensions: [],
       languages: [languages.harbour],
     },
     {
       icon: 'hardhat',
-      extensions: [],
       filenamesGlob: ['hardhat.config'],
       extensionsGlob: ['cjs', 'js', 'ts'],
       filename: true,
@@ -2303,14 +2210,11 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'haskell',
-      extensions: [],
       languages: [languages.haskell, languages.literatehaskell],
     },
     {
       icon: 'haskell2',
-      extensions: [],
       languages: [languages.haskell, languages.literatehaskell],
-
       disabled: true,
     },
     {
@@ -2332,7 +2236,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'helm',
-      extensions: ['chart.lock', 'chart.yaml'],
+      filenamesGlob: ['chart'],
+      extensionsGlob: ['lock', 'yaml'],
       filename: true,
       languages: [languages.helm],
     },
@@ -2350,29 +2255,21 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'histoire',
-      extensions: [
-        'histoire.config.ts',
-        'histoire.config.js',
-        '.histoire.ts',
-        '.histoire.js',
-      ],
+      filenamesGlob: ['histoire.config', '.histoire'],
+      extensionsGlob: ['ts', 'js'],
       filename: true,
     },
     {
       icon: 'hjson',
-      extensions: [],
       languages: [languages.hjson],
-
       light: true,
     },
     {
       icon: 'hlsl',
-      extensions: [],
       languages: [languages.hlsl],
     },
     {
       icon: 'homeassistant',
-      extensions: [],
       languages: [languages.homeassistant],
     },
     {
@@ -2382,12 +2279,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'host',
-      extensions: [],
       languages: [languages.hosts],
     },
     {
       icon: 'html',
-      extensions: [],
       languages: [languages.html],
     },
     {
@@ -2397,19 +2292,17 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'htmlvalidate',
-      filename: true,
-      filenamesGlob: ['.htmlvalidate'],
       extensions: ['.htmlvalidateignore'],
+      filenamesGlob: ['.htmlvalidate'],
       extensionsGlob: ['js', 'cjs', 'json'],
+      filename: true,
     },
     {
       icon: 'http',
-      extensions: [],
       languages: [languages.http],
     },
     {
       icon: 'huff',
-      extensions: [],
       languages: [languages.huff],
       light: true,
     },
@@ -2425,24 +2318,38 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'hunspell',
-      extensions: [],
       languages: [languages.hunspell],
     },
     {
       icon: 'hurl',
-      extensions: [],
       languages: [languages.hurl],
     },
     {
       icon: 'husky',
-      extensions: ['.huskyrc', 'husky.config.js'],
+      extensions: [
+        '.huskyrc',
+        'husky.config.js',
+        '.husky/applypatch-msg',
+        '.husky/commit-msg',
+        '.husky/post-applypatch',
+        '.husky/post-checkout',
+        '.husky/post-commit',
+        '.husky/post-merge',
+        '.husky/post-rewrite',
+        '.husky/pre-applypatch',
+        '.husky/pre-auto-gc',
+        '.husky/pre-commit',
+        '.husky/pre-merge-commit',
+        '.husky/pre-push',
+        '.husky/pre-rebase',
+        '.husky/prepare-commit-msg',
+      ],
       filenamesGlob: ['.huskyrc'],
       extensionsGlob: ['js', 'json', 'yaml', 'yml'],
       filename: true,
     },
     {
       icon: 'hy',
-      extensions: [],
       languages: [languages.hy],
     },
     {
@@ -2451,12 +2358,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'hypr',
-      extensions: [],
       languages: [languages.hypr],
     },
     {
       icon: 'icl',
-      extensions: [],
       languages: [languages.icl],
     },
     { icon: 'idris', extensions: ['idr', 'lidr'] },
@@ -2497,34 +2402,28 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'informix',
-      extensions: [],
       languages: [languages.informix],
     },
     {
       icon: 'ini',
-      extensions: [],
       languages: [languages.ini],
       light: true,
     },
     {
       icon: 'ink',
-      extensions: [],
       languages: [languages.ink],
     },
     {
       icon: 'innosetup',
-      extensions: [],
       languages: [languages.innosetup],
     },
     {
       icon: 'io',
-      extensions: [],
       languages: [languages.io],
       light: true,
     },
     {
       icon: 'iodine',
-      extensions: [],
       languages: [languages.iodine],
     },
     {
@@ -2539,7 +2438,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'janet',
-      extensions: [],
       languages: [languages.janet],
     },
     { icon: 'jar', extensions: ['jar'] },
@@ -2550,7 +2448,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'java',
-      extensions: [],
       languages: [languages.java],
     },
     { icon: 'jbuilder', extensions: ['jbuilder'] },
@@ -2562,7 +2459,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'jenkins',
-      extensions: [],
       languages: [languages.jenkins],
     },
     {
@@ -2588,7 +2484,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'jest_snapshot',
-      extensions: [],
       languages: [languages.jestsnapshot],
     },
     {
@@ -2597,12 +2492,12 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'jinja',
-      extensions: [],
       languages: [languages.jinja],
     },
     {
       icon: 'jitpack',
-      extensions: ['jitpack.yml', '.jitpack.yml'],
+      filenamesGlob: ['jitpack', '.jitpack'],
+      extensionsGlob: ['yml'],
       filename: true,
       light: true,
     },
@@ -2613,15 +2508,12 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'js',
-      extensions: [],
       languages: [languages.javascript],
       light: true,
     },
     {
       icon: 'js_official',
-      extensions: [],
       languages: [languages.javascript],
-
       disabled: true,
     },
     {
@@ -2637,8 +2529,8 @@ export const extensions: IFileCollection = {
     {
       icon: 'jsconfig',
       extensions: ['jsconfig.json'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'jscpd',
@@ -2677,7 +2569,6 @@ export const extensions: IFileCollection = {
         languages.jsonc,
         languages.jsonl,
       ],
-
       disabled: true,
     },
     {
@@ -2695,8 +2586,13 @@ export const extensions: IFileCollection = {
         languages.jsonc,
         languages.jsonl,
       ],
-
       disabled: true,
+    },
+    {
+      icon: 'json_schema',
+      extensions: ['schema.json'],
+      filename: true,
+      light: true,
     },
     {
       icon: 'json_schema',
@@ -2710,13 +2606,13 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'jsonnet',
-      extensions: [],
       languages: [languages.jsonnet],
     },
     { icon: 'jsp', extensions: ['jsp'] },
     {
       icon: 'jsr',
-      extensions: ['jsr.json', 'jsr.jsonc'],
+      filenamesGlob: ['jsr'],
+      extensionsGlob: ['json', 'jsonc'],
       filename: true,
     },
     { icon: 'jss', extensions: ['jss'] },
@@ -2726,54 +2622,58 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'julia',
-      extensions: [],
       languages: [languages.julia],
     },
     {
       icon: 'julia2',
-      extensions: [],
       languages: [languages.julia],
-
       disabled: true,
     },
     { icon: 'jupyter', extensions: ['ipynb'] },
     {
       icon: 'just',
-      extensions: [],
       languages: [languages.just],
     },
     {
       icon: 'k',
-      extensions: [],
       languages: [languages.k],
     },
     {
       icon: 'karma',
-      extensions: [],
       filenamesGlob: ['karma.conf'],
       extensionsGlob: ['js', 'coffee', 'ts'],
       filename: true,
     },
+    {
+      icon: 'kdl',
+      languages: [languages.kdl],
+    },
     { icon: 'key', extensions: ['key', 'pem'] },
     {
+      icon: 'keystatic',
+      filenamesGlob: ['keystatic.config'],
+      extensionsGlob: ['mjs', 'js', 'mts', 'ts', 'jsx', 'tsx', 'json'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'kitchenci',
-      extensions: ['.kitchen.yml', 'kitchen.yml'],
+      filenamesGlob: ['.kitchen', 'kitchen'],
+      extensionsGlob: ['yml'],
       filename: true,
     },
     {
       icon: 'kite',
       extensions: ['.kiteignore'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'kivy',
-      extensions: [],
       languages: [languages.kivy],
     },
     {
       icon: 'knex',
-      extensions: [],
       filenamesGlob: ['knexfile'],
       extensionsGlob: ['js', 'ts', 'coffee', 'ls', 'eg'],
       filename: true,
@@ -2792,6 +2692,7 @@ export const extensions: IFileCollection = {
       ],
       filename: true,
     },
+    { icon: 'ko', extensions: ['.ko.yaml'], filename: true },
     {
       icon: 'kodiak',
       extensions: ['.kodiak.toml'],
@@ -2799,7 +2700,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'kos',
-      extensions: [],
       languages: [languages.kos],
     },
     {
@@ -2813,12 +2713,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'kusto',
-      extensions: [],
       languages: [languages.kusto],
     },
     {
       icon: 'kysely',
-      extensions: [],
       filenamesGlob: ['kysely.config'],
       extensionsGlob: ['ts', 'mts', 'cts', 'js', 'mjs', 'cjs'],
       filename: true,
@@ -2834,29 +2732,27 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'lark',
-      extensions: [],
       languages: [languages.lark],
       light: true,
     },
     {
       icon: 'latino',
-      extensions: [],
       languages: [languages.latino],
-    },
-    {
-      icon: 'layout',
-      extensions: ['layout.html', 'layout.htm'],
-      filename: true,
     },
     {
       icon: 'layout',
       extensions: ['master', 'layout.html', 'layout.htm'],
     },
     {
+      icon: 'layout',
+      filenamesGlob: ['layout'],
+      extensionsGlob: ['html', 'htm'],
+      filename: true,
+    },
+    {
       icon: 'lean',
-      extensions: [],
-      light: true,
       languages: [languages.lean],
+      light: true,
     },
     {
       icon: 'leanconfig',
@@ -2866,12 +2762,11 @@ export const extensions: IFileCollection = {
         'lake-manifest.json',
         'lean-toolchain',
       ],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'lefthook',
-      extensions: [],
       filenamesGlob: [
         'lefthook',
         'lefthook-local',
@@ -2888,17 +2783,15 @@ export const extensions: IFileCollection = {
     {
       icon: 'lerna',
       extensions: ['lerna.json'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'less',
-      extensions: [],
       languages: [languages.less],
     },
     {
       icon: 'lex',
-      extensions: [],
       languages: [languages.lex],
     },
     {
@@ -2924,7 +2817,7 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'libreoffice_math',
-      extensions: ['odf', 'otf'],
+      extensions: ['odf'],
     },
     {
       icon: 'libreoffice_writer',
@@ -2967,6 +2860,29 @@ export const extensions: IFileCollection = {
         'license-gpl',
         'LICENSE-AGPL',
         'license-agpl',
+        'LICENSES/0BSD',
+        'LICENSES/AGPL-3.0-only',
+        'LICENSES/AGPL-3.0-or-later',
+        'LICENSES/Apache-2.0',
+        'LICENSES/BSD-2-Clause',
+        'LICENSES/BSD-3-Clause',
+        'LICENSES/BSL-1.0',
+        'LICENSES/CC-BY-4.0',
+        'LICENSES/CC-BY-SA-4.0',
+        'LICENSES/CC0-1.0',
+        'LICENSES/EPL-2.0',
+        'LICENSES/GPL-2.0-only',
+        'LICENSES/GPL-2.0-or-later',
+        'LICENSES/GPL-3.0-only',
+        'LICENSES/GPL-3.0-or-later',
+        'LICENSES/ISC',
+        'LICENSES/LGPL-2.1-only',
+        'LICENSES/LGPL-2.1-or-later',
+        'LICENSES/LGPL-3.0-only',
+        'LICENSES/LGPL-3.0-or-later',
+        'LICENSES/MIT',
+        'LICENSES/MPL-2.0',
+        'LICENSES/Zlib',
       ],
       extensionsGlob: ['md', 'rst', 'txt'],
       filename: true,
@@ -2978,14 +2894,18 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'lighthouse',
-      extensions: ['budget.json', 'budgets.json'],
       filenamesGlob: ['.lighthouserc'],
       extensionsGlob: ['cjs', 'js', 'json', 'yaml', 'yml'],
       filename: true,
     },
     {
+      icon: 'lighthouse',
+      filenamesGlob: ['budget', 'budgets'],
+      extensionsGlob: ['json'],
+      filename: true,
+    },
+    {
       icon: 'lilypond',
-      extensions: [],
       languages: [languages.lilypond],
     },
     { icon: 'lime', extensions: ['hxp'] },
@@ -3018,17 +2938,16 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'liquid',
-      extensions: [],
       languages: [languages.liquid],
     },
     {
       icon: 'lisp',
-      extensions: [],
       languages: [languages.lisp],
     },
     {
       icon: 'livekit',
-      extensions: ['livekit.yaml', 'livekit.toml'],
+      filenamesGlob: ['livekit'],
+      extensionsGlob: ['yaml', 'toml'],
       filename: true,
       light: true,
     },
@@ -3036,7 +2955,6 @@ export const extensions: IFileCollection = {
     { icon: 'lnk', extensions: ['lnk'] },
     {
       icon: 'locale',
-      extensions: [],
       languages: [languages.strings],
     },
     {
@@ -3047,17 +2965,14 @@ export const extensions: IFileCollection = {
     { icon: 'log', extensions: ['log', 'tlg'] },
     {
       icon: 'lolcode',
-      extensions: [],
       languages: [languages.lolcode],
     },
     {
       icon: 'lsl',
-      extensions: [],
       languages: [languages.lsl],
     },
     {
       icon: 'lua',
-      extensions: [],
       languages: [languages.lua],
     },
     {
@@ -3104,10 +3019,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'markdownlint',
-      filename: true,
       extensions: ['.markdownlintrc'],
       filenamesGlob: ['.markdownlint', '.markdownlint-cli2'],
       extensionsGlob: ['json', 'jsonc', 'yml', 'yaml', 'cjs'],
+      filename: true,
     },
     {
       icon: 'markdownlint_ignore',
@@ -3116,7 +3031,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'marko',
-      extensions: [],
       languages: [languages.marko],
     },
     { icon: 'markojs', extensions: ['marko.js'] },
@@ -3130,7 +3044,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'master-co',
-      extensions: [],
       filenamesGlob: ['master', 'master.css'],
       extensionsGlob: ['js', 'ts', 'mjs', 'json'],
       filename: true,
@@ -3163,33 +3076,30 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'maxscript',
-      extensions: [],
       languages: [languages.maxscript],
     },
     {
       icon: 'maya',
-      extensions: [],
       languages: [languages.mel],
     },
     {
       icon: 'mcp',
-      extensions: ['.mcp.json', 'mcp.json'],
-      light: true,
+      filenamesGlob: ['.mcp', 'mcp'],
+      extensionsGlob: ['json'],
       filename: true,
+      light: true,
     },
     {
       icon: 'mdx',
-      extensions: [],
       languages: [languages.mdx],
       light: true,
     },
     {
       icon: 'mdx-components',
-      extensions: [],
       filenamesGlob: ['mdx-components'],
       extensionsGlob: ['cjs', 'cts', 'js', 'jsx', 'mjs', 'mts', 'ts', 'tsx'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'mdxlint',
@@ -3200,7 +3110,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'mediawiki',
-      extensions: [],
       languages: [languages.mediawiki],
     },
     {
@@ -3210,17 +3119,14 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'mermaid',
-      extensions: [],
       languages: [languages.mermaid],
     },
     {
       icon: 'meson',
-      extensions: [],
       languages: [languages.meson],
     },
     {
       icon: 'metal',
-      extensions: [],
       languages: [languages.metal],
     },
     {
@@ -3231,14 +3137,12 @@ export const extensions: IFileCollection = {
     {
       icon: 'metro',
       filenamesGlob: ['metro', 'metro.config'],
-      extensions: [],
       extensionsGlob: ['json', 'js', 'cjs', 'mjs', 'ts', 'cts', 'mts'],
       filename: true,
     },
     {
       icon: 'mikro_orm',
       filenamesGlob: ['mikro-orm.config'],
-      extensions: [],
       extensionsGlob: ['js', 'ts'],
       filename: true,
       light: true,
@@ -3250,24 +3154,20 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'mise',
-      extensions: [],
       filenamesGlob: ['mise', '.mise', 'mise.local', '.mise.local'],
       extensionsGlob: ['toml'],
       filename: true,
     },
     {
       icon: 'mivascript',
-      extensions: [],
       languages: [languages.mv],
     },
     {
       icon: 'mjml',
-      extensions: [],
       languages: [languages.mjml],
     },
     {
       icon: 'mlang',
-      extensions: [],
       languages: [languages.mlang],
       light: true,
     },
@@ -3287,7 +3187,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'modernjs',
-      extensions: [],
       filenamesGlob: ['modern.config', 'modern.runtime', 'modern.server'],
       extensionsGlob: ['js', 'mjs', 'ts'],
       filename: true,
@@ -3299,12 +3198,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'mojolicious',
-      extensions: [],
       languages: [languages.mojolicious],
     },
     {
       icon: 'moleculer',
-      extensions: [],
       filenamesGlob: ['moleculer.config'],
       extensionsGlob: ['js', 'json', 'ts'],
       filename: true,
@@ -3315,13 +3212,11 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'mongo',
-      extensions: [],
       languages: [languages.mongo],
       light: true,
     },
     {
       icon: 'moniq',
-      extensions: [],
       filenamesGlob: ['moniq.config'],
       extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'cts', 'mts'],
       filename: true,
@@ -3338,7 +3233,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'mson',
-      extensions: [],
       languages: [languages.mson],
     },
     {
@@ -3348,33 +3242,29 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'mustache',
-      extensions: [],
       languages: [languages.mustache],
       light: true,
     },
     {
       icon: 'mvt',
-      extensions: [],
       languages: [languages.mvt],
     },
     {
       icon: 'mvtcss',
-      extensions: [],
       languages: [languages.mvtcss],
     },
     {
       icon: 'mvtjs',
-      extensions: [],
       languages: [languages.mvtjs],
     },
     {
       icon: 'mxml',
-      extensions: [],
       languages: [languages.mxml],
     },
     {
       icon: 'mypy',
-      extensions: ['mypy.ini', '.mypy.ini'],
+      filenamesGlob: ['mypy', '.mypy'],
+      extensionsGlob: ['ini'],
       filename: true,
       light: true,
     },
@@ -3403,155 +3293,128 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'nearly',
-      extensions: [],
       languages: [languages.nearley],
     },
     {
       icon: 'neo4j',
-      extensions: [],
       languages: [languages.cypher],
       light: true,
     },
+    { icon: 'neon', extensions: ['neon.ts', '.neon'], filename: true },
     {
       icon: 'nest_adapter_js',
       extensions: ['adapter.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_adapter_ts',
       extensions: ['adapter.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_controller_js',
       extensions: ['controller.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_controller_ts',
       extensions: ['controller.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_decorator_js',
       extensions: ['decorator.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_decorator_ts',
       extensions: ['decorator.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_filter_js',
       extensions: ['filter.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_filter_ts',
       extensions: ['filter.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_gateway_js',
       extensions: ['gateway.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_gateway_ts',
       extensions: ['gateway.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_guard_js',
       extensions: ['guard.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_guard_ts',
       extensions: ['guard.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_interceptor_js',
       extensions: ['interceptor.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_interceptor_ts',
       extensions: ['interceptor.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_middleware_js',
       extensions: ['middleware.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_middleware_ts',
       extensions: ['middleware.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_module_js',
       extensions: ['module.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_module_ts',
       extensions: ['module.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_pipe_js',
       extensions: ['pipe.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_pipe_ts',
       extensions: ['pipe.ts'],
-
       disabled: true,
     },
     {
       icon: 'nest_service_js',
       extensions: ['service.js'],
-
       disabled: true,
     },
     {
       icon: 'nest_service_ts',
       extensions: ['service.ts'],
-
       disabled: true,
     },
     {
       icon: 'nestjs',
-      extensions: [
-        '.nest-cli.json',
-        'nest-cli.json',
-        'nestconfig.json',
-        '.nestconfig.json',
-      ],
+      filenamesGlob: ['.nest-cli', 'nest-cli', 'nestconfig', '.nestconfig'],
+      extensionsGlob: ['json'],
       filename: true,
     },
     {
@@ -3562,7 +3425,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'next',
-      extensions: [],
       filenamesGlob: ['next.config'],
       extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'mts'],
       filename: true,
@@ -3573,314 +3435,262 @@ export const extensions: IFileCollection = {
       extensions: ['nextest.toml'],
       filename: true,
     },
-    {
-      icon: 'nextflow',
-      extensions: ['.nf'],
-      filename: true,
-    },
+    { icon: 'nextflow', languages: [languages.nextflow] },
     {
       icon: 'ng-packagr',
-      extensions: ['ng-package.json', 'ng-package.js'],
+      filenamesGlob: ['ng-package'],
+      extensionsGlob: ['json', 'js'],
       filename: true,
     },
     {
       icon: 'ng_component_dart',
       extensions: ['component.dart'],
-
       disabled: true,
     },
     {
       icon: 'ng_component_js',
       extensions: ['component.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_component_js2',
       extensions: ['component.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_component_ts',
       extensions: ['component.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_component_ts2',
       extensions: ['component.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_controller_js',
       extensions: ['controller.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_controller_ts',
       extensions: ['controller.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_directive_dart',
       extensions: ['directive.dart'],
-
       disabled: true,
     },
     {
       icon: 'ng_directive_js',
       extensions: ['directive.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_directive_js2',
       extensions: ['directive.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_directive_ts',
       extensions: ['directive.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_directive_ts2',
       extensions: ['directive.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_guard_dart',
       extensions: ['guard.dart'],
-
       disabled: true,
     },
     {
       icon: 'ng_guard_js',
       extensions: ['guard.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_guard_ts',
       extensions: ['guard.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_interceptor_dart',
       extensions: ['interceptor.dart'],
-
       disabled: true,
     },
     {
       icon: 'ng_interceptor_js',
       extensions: ['interceptor.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_interceptor_ts',
       extensions: ['interceptor.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_module_dart',
       extensions: ['module.dart'],
-
       disabled: true,
     },
     {
       icon: 'ng_module_js',
       extensions: ['module.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_module_js2',
       extensions: ['module.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_module_ts',
       extensions: ['module.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_module_ts2',
       extensions: ['module.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_pipe_dart',
       extensions: ['pipe.dart'],
-
       disabled: true,
     },
     {
       icon: 'ng_pipe_js',
       extensions: ['pipe.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_pipe_js2',
       extensions: ['pipe.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_pipe_ts',
       extensions: ['pipe.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_pipe_ts2',
       extensions: ['pipe.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_routing_dart',
       extensions: ['app-routing.module.dart'],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'ng_routing_dart',
       extensions: ['routing.dart', 'routes.dart'],
-
       disabled: true,
     },
     {
       icon: 'ng_routing_js',
       extensions: ['app-routing.module.js'],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'ng_routing_js',
       extensions: ['routing.js', 'routes.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_routing_js2',
       extensions: ['app-routing.module.js'],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'ng_routing_js2',
       extensions: ['routing.js', 'routes.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_routing_ts',
       extensions: ['app-routing.module.ts'],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'ng_routing_ts',
       extensions: ['routing.ts', 'routes.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_routing_ts2',
       extensions: ['app-routing.module.ts'],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'ng_routing_ts2',
       extensions: ['routing.ts', 'routes.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_service_dart',
       extensions: ['service.dart'],
-
       disabled: true,
     },
     {
       icon: 'ng_service_js',
       extensions: ['service.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_service_js2',
       extensions: ['service.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_service_ts',
       extensions: ['service.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_service_ts2',
       extensions: ['service.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_smart_component_dart',
       extensions: ['page.dart', 'container.dart'],
-
       disabled: true,
     },
     {
       icon: 'ng_smart_component_js',
       extensions: ['page.js', 'container.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_smart_component_js2',
       extensions: ['page.js', 'container.js'],
-
       disabled: true,
     },
     {
       icon: 'ng_smart_component_ts',
       extensions: ['page.ts', 'container.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_smart_component_ts2',
       extensions: ['page.ts', 'container.ts'],
-
       disabled: true,
     },
     {
       icon: 'ng_tailwind',
       extensions: ['ng-tailwind.js'],
       filename: true,
-
       disabled: true,
     },
     {
@@ -3891,12 +3701,11 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'nim',
-      extensions: [],
       languages: [languages.nim],
+      light: true,
     },
     {
       icon: 'nimble',
-      extensions: [],
       languages: [languages.nimble],
     },
     {
@@ -3954,13 +3763,17 @@ export const extensions: IFileCollection = {
         'node.config.json',
       ],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'nodemon',
       extensions: ['nodemon.json'],
       filename: true,
+    },
+    {
+      icon: 'noir',
+      languages: [languages.noir],
+      light: true,
     },
     {
       icon: 'npm',
@@ -3994,7 +3807,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'nsi',
-      extensions: [],
       languages: [languages.nsis],
     },
     {
@@ -4024,14 +3836,26 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'nushell',
-      extensions: [],
       languages: [languages.nushell],
     },
     {
       icon: 'nuxt',
       extensions: ['.nuxtignore', '.nuxtrc'],
       filenamesGlob: ['nuxt.config', 'nuxt'],
-      extensionsGlob: ['js', 'ts', 'mjs'],
+      extensionsGlob: [
+        'js',
+        'ts',
+        'mjs',
+        'cjs',
+        'mts',
+        'cts',
+        'json',
+        'jsonc',
+        'json5',
+        'yaml',
+        'yml',
+        'toml',
+      ],
       filename: true,
     },
     {
@@ -4047,19 +3871,17 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'objectivec',
-      extensions: [],
       languages: [languages.objectivec],
     },
     {
       icon: 'objectivecpp',
-      extensions: [],
       languages: [languages.objectivecpp],
     },
     {
       icon: 'objidconfig',
       extensions: ['.objidconfig'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'ocaml',
@@ -4073,12 +3895,12 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'ocx',
-      extensions: ['ocx.toml', 'ocx.lock'],
+      filenamesGlob: ['ocx'],
+      extensionsGlob: ['toml', 'lock'],
       filename: true,
     },
     {
       icon: 'ogone',
-      extensions: [],
       languages: [languages.ogone],
     },
     {
@@ -4093,26 +3915,29 @@ export const extensions: IFileCollection = {
     {
       icon: 'opam',
       extensions: ['opam'],
-      filenamesGlob: [],
-      extensionsGlob: [],
       filename: false,
     },
     {
       icon: 'openHAB',
-      extensions: [],
       languages: [languages.openHAB],
       light: true,
+    },
+    {
+      icon: 'openapi',
+      filenamesGlob: ['openapi'],
+      extensionsGlob: ['json', 'yaml'],
+      filename: true,
     },
     { icon: 'opencl', extensions: ['cl', 'opencl'] },
     {
       icon: 'opencode',
-      extensions: ['opencode.json', 'opencode.jsonc'],
+      filenamesGlob: ['opencode'],
+      extensionsGlob: ['json', 'jsonc'],
       filename: true,
       light: true,
     },
     {
       icon: 'openscad',
-      extensions: [],
       languages: [languages.scad],
     },
     {
@@ -4131,7 +3956,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'orval',
-      extensions: [],
       filenamesGlob: ['orval.config'],
       extensionsGlob: ['js', 'ts', 'mjs'],
       filename: true,
@@ -4142,7 +3966,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'overcommit',
-      extensions: ['.overcommit.yml', '.local-overcommit.yml'],
+      filenamesGlob: ['.overcommit', '.local-overcommit'],
+      extensionsGlob: ['yml'],
       filename: true,
       light: true,
     },
@@ -4202,7 +4027,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'paket',
-      extensions: [],
       filenamesGlob: ['paket'],
       extensionsGlob: [
         'dependencies',
@@ -4216,7 +4040,6 @@ export const extensions: IFileCollection = {
     {
       icon: 'pandacss',
       filenamesGlob: ['panda.config'],
-      extensions: [],
       extensionsGlob: ['js', 'mjs', 'ts'],
       filename: true,
     },
@@ -4232,30 +4055,25 @@ export const extensions: IFileCollection = {
     { icon: 'patch', extensions: ['patch'] },
     {
       icon: 'pawn',
-      extensions: [],
       languages: [languages.pawn],
     },
     { icon: 'pcl', extensions: ['pcd'], light: true },
     {
       icon: 'pddl',
-      extensions: [],
       languages: [languages.pddl],
     },
     {
       icon: 'pddl_happenings',
-      extensions: [],
       languages: [languages.pddlhappenings],
     },
     {
       icon: 'pddl_plan',
-      extensions: [],
       languages: [languages.pddlplan],
     },
     { icon: 'pdf', extensions: ['pdf'] },
     {
       icon: 'pdf2',
       extensions: ['pdf'],
-
       disabled: true,
     },
     {
@@ -4267,36 +4085,31 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'peeky',
-      extensions: ['peeky.config.ts', 'peeky.config.js', 'peeky.config.mjs'],
+      filenamesGlob: ['peeky.config'],
+      extensionsGlob: ['ts', 'js', 'mjs'],
       filename: true,
     },
     {
       icon: 'perl',
-      extensions: [],
       languages: [languages.perl],
     },
     {
       icon: 'perl2',
-      extensions: [],
       languages: [languages.perl],
-
       disabled: true,
     },
     {
       icon: 'perl6',
-      extensions: [],
       languages: [languages.perl6],
     },
     {
       icon: 'pgsql',
-      extensions: [],
       languages: [languages.pgsql],
     },
     { icon: 'photoshop', extensions: ['psd'] },
     {
       icon: 'photoshop2',
       extensions: ['psd'],
-
       disabled: true,
     },
     {
@@ -4332,7 +4145,6 @@ export const extensions: IFileCollection = {
         'phar',
       ],
       languages: [languages.php],
-
       disabled: true,
     },
     {
@@ -4351,7 +4163,6 @@ export const extensions: IFileCollection = {
         'phar',
       ],
       languages: [languages.php],
-
       disabled: true,
     },
     {
@@ -4366,7 +4177,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'phpstan',
-      extensions: [],
       filenamesGlob: ['phpstan', 'phpstan.dist'],
       extensionsGlob: ['neon'],
       filename: true,
@@ -4383,14 +4193,13 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'pine',
-      extensions: [],
       languages: [languages.pine],
     },
     {
       icon: 'pip',
       extensions: ['pipfile', 'pipfile.lock'],
-      languages: [languages.pip],
       filename: true,
+      languages: [languages.pip],
     },
     {
       icon: 'pipeline',
@@ -4398,7 +4207,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'pixi',
-      extensions: ['pixi.lock', 'pixi.toml'],
+      filenamesGlob: ['pixi'],
+      extensionsGlob: ['lock', 'toml'],
       filename: true,
     },
     {
@@ -4407,9 +4217,15 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'platformatic',
-      extensions: ['watt.json', 'watt.json5'],
       filenamesGlob: ['platformatic'],
       extensionsGlob: ['json', 'json5', 'yml', 'yaml', 'tml', 'toml'],
+      filename: true,
+      light: true,
+    },
+    {
+      icon: 'platformatic',
+      filenamesGlob: ['watt'],
+      extensionsGlob: ['json', 'json5'],
       filename: true,
       light: true,
     },
@@ -4421,7 +4237,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'playwright',
-      extensions: [],
       filenamesGlob: [
         'playwright.config',
         'playwright.ci.config',
@@ -4436,7 +4251,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'plsql',
-      extensions: [],
       languages: [languages.plsql],
     },
     { icon: 'plsql_package', extensions: ['pck'] },
@@ -4448,7 +4262,6 @@ export const extensions: IFileCollection = {
     { icon: 'plsql_package_spec', extensions: ['pks'] },
     {
       icon: 'pm2',
-      extensions: [],
       filenamesGlob: ['ecosystem.config'],
       extensionsGlob: ['js', 'cjs', 'json', 'yaml', 'yml'],
       filename: true,
@@ -4461,8 +4274,8 @@ export const extensions: IFileCollection = {
         'pnpm-lock.yaml',
         'pnpm-workspace.yaml',
       ],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'poedit',
@@ -4471,34 +4284,28 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'poetry',
-      extensions: [],
       filenamesGlob: ['poetry'],
       extensionsGlob: ['lock'],
       filename: true,
     },
     {
       icon: 'polyglot',
-      extensions: [],
       languages: [languages.polyglot],
     },
     {
       icon: 'polymer',
-      extensions: [],
       languages: [languages.polymer],
     },
     {
       icon: 'poml',
-      extensions: [],
       languages: [languages.poml],
     },
     {
       icon: 'pony',
-      extensions: [],
       languages: [languages.pony],
     },
     {
       icon: 'postcss',
-      extensions: [],
       languages: [languages.postcss],
     },
     {
@@ -4533,12 +4340,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'postscript',
-      extensions: [],
       languages: [languages.postscript],
     },
     {
       icon: 'powerbi',
-      extensions: [],
       languages: [languages.powerbi],
     },
     {
@@ -4582,14 +4387,11 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'powershell',
-      extensions: [],
       languages: [languages.powershell],
     },
     {
       icon: 'powershell2',
-      extensions: [],
       languages: [languages.powershell],
-
       disabled: true,
     },
     {
@@ -4603,7 +4405,6 @@ export const extensions: IFileCollection = {
     {
       icon: 'powershell_psd2',
       extensions: ['psd1'],
-
       disabled: true,
     },
     {
@@ -4613,7 +4414,6 @@ export const extensions: IFileCollection = {
     {
       icon: 'powershell_psm2',
       extensions: ['psm1'],
-
       disabled: true,
     },
     {
@@ -4622,7 +4422,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'preact',
-      extensions: [],
       filenamesGlob: ['preact.config'],
       extensionsGlob: ['js'],
       filename: true,
@@ -4641,12 +4440,11 @@ export const extensions: IFileCollection = {
     {
       icon: 'prettier',
       extensions: ['.prettierrc', '.prettierignore'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'prettier',
-      extensions: [],
       filenamesGlob: ['.prettierrc'],
       extensionsGlob: [
         'js',
@@ -4661,26 +4459,23 @@ export const extensions: IFileCollection = {
         'yaml',
         'toml',
       ],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'prettier',
-      extensions: [],
       filenamesGlob: ['prettier.config'],
       extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'cts', 'mts', 'coffee'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'prisma',
-      extensions: [],
       languages: [languages.prisma],
       light: true,
     },
     {
       icon: 'prismaconfig',
-      extensions: [],
       filenamesGlob: ['prisma', 'prisma.config'],
       extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'cts', 'mts'],
       filename: true,
@@ -4688,7 +4483,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'processinglang',
-      extensions: [],
       languages: [languages.processinglang],
     },
     {
@@ -4698,7 +4492,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'progress',
-      extensions: [],
       languages: [languages.openEdge],
     },
     {
@@ -4708,7 +4501,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'prometheus',
-      extensions: [],
       languages: [languages.prometheus],
     },
     {
@@ -4717,12 +4509,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'protobuf',
-      extensions: [],
       languages: [languages.protobuf],
     },
     {
       icon: 'protractor',
-      extensions: [],
       filenamesGlob: ['protractor.conf'],
       extensionsGlob: ['js', 'coffee', 'ts'],
       filename: true,
@@ -4747,26 +4537,22 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'pulumi',
-      extensions: [],
       filenamesGlob: ['Pulumi', 'Pulumi.dev', 'Pulumi.prod'],
       extensionsGlob: ['yaml', 'yml'],
       filename: true,
     },
     {
       icon: 'puppet',
-      extensions: [],
       languages: [languages.puppet],
     },
     {
       icon: 'purescript',
-      extensions: [],
       languages: [languages.purescript],
       light: true,
     },
     {
       icon: 'purgecss',
       extensions: ['purgecss.config.js'],
-      languages: [],
       filename: true,
     },
     {
@@ -4780,6 +4566,13 @@ export const extensions: IFileCollection = {
       filename: true,
     },
     {
+      icon: 'pylint',
+      extensions: ['.pylintrc', 'pylintrc'],
+      filenamesGlob: ['.pylintrc', 'pylintrc'],
+      extensionsGlob: ['toml'],
+      filename: true,
+    },
+    {
       icon: 'pypi',
       extensions: ['pyproject.toml'],
       filename: true,
@@ -4787,27 +4580,25 @@ export const extensions: IFileCollection = {
     {
       icon: 'pyrefly',
       extensions: ['pyrefly.toml'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'pyret',
-      extensions: [],
       languages: [languages.pyret],
     },
     {
       icon: 'pyscript',
-      extensions: [],
       languages: [languages.pyscript],
     },
     {
       icon: 'pytest',
-      extensions: ['pytest.ini', '.pytest.ini', 'pytest.toml', '.pytest.toml'],
+      filenamesGlob: ['pytest', '.pytest'],
+      extensionsGlob: ['ini', 'toml'],
       filename: true,
     },
     {
       icon: 'python',
-      extensions: [],
       languages: [languages.python],
     },
     {
@@ -4821,7 +4612,6 @@ export const extensions: IFileCollection = {
         'setup.py',
         'settings.py',
       ],
-      languages: [],
       filename: true,
     },
     {
@@ -4848,7 +4638,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'qml',
-      extensions: [],
       languages: [languages.qml],
     },
     {
@@ -4863,23 +4652,21 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'qsharp',
-      extensions: [],
       languages: [languages.qsharp],
     },
     {
       icon: 'quarkdown',
-      extensions: [],
       languages: [languages.quarkdown],
       light: true,
     },
     {
       icon: 'quarto',
-      extensions: [],
       languages: [languages.quarto],
     },
     {
       icon: 'quartoconfig',
-      extensions: ['_quarto.yaml', '_quarto.yml'],
+      filenamesGlob: ['_quarto'],
+      extensionsGlob: ['yaml', 'yml'],
       filename: true,
     },
     {
@@ -4887,8 +4674,8 @@ export const extensions: IFileCollection = {
       extensions: ['quasar.conf.js'],
       filenamesGlob: ['quasar.config'],
       extensionsGlob: ['js', 'mjs', 'cjs', 'ts'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'quokka',
@@ -4897,7 +4684,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'r',
-      extensions: [],
       languages: [languages.r],
     },
     {
@@ -4907,13 +4693,13 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'racket',
-      extensions: [],
       languages: [languages.racket],
     },
-    { icon: 'rails', extensions: [] },
+    { icon: 'rails', extensions: ['rails'], filename: true },
     {
       icon: 'railway',
-      extensions: ['railway.toml', 'railway.json'],
+      filenamesGlob: ['railway'],
+      extensionsGlob: ['toml', 'json'],
       filename: true,
       light: true,
     },
@@ -4925,75 +4711,67 @@ export const extensions: IFileCollection = {
     { icon: 'rake', extensions: ['rake'] },
     {
       icon: 'raku',
-      extensions: [],
       languages: [languages.raku],
       light: true,
     },
     {
       icon: 'raml',
-      extensions: [],
       languages: [languages.raml],
     },
     {
       icon: 'razor',
-      extensions: [],
       languages: [languages.razor],
     },
     {
       icon: 'razzle',
-      extensions: [],
       filenamesGlob: ['razzle.config'],
       extensionsGlob: ['js'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'reactjs',
-      extensions: [],
+      languages: [languages.javascriptreact],
+      light: true,
+      disabled: true,
+    },
+    {
+      icon: 'reactjs_official',
       languages: [languages.javascriptreact],
     },
     {
       icon: 'reactrouter',
-      extensions: [],
       filenamesGlob: ['react-router.config'],
       extensionsGlob: ['js', 'ts'],
-      light: true,
       filename: true,
+      light: true,
     },
     { icon: 'reacttemplate', extensions: ['rt'] },
     {
       icon: 'reactts',
-      extensions: [],
+      languages: [languages.typescriptreact],
+      disabled: true,
+    },
+    {
+      icon: 'reactts_official',
       languages: [languages.typescriptreact],
     },
     {
       icon: 'readme',
-      extensions: [
-        'README',
-        'README.md',
-        'README.markdown',
-        'README.rst',
-        'README.txt',
-        'INDEX',
-        'INDEX.md',
-        'INDEX.markdown',
-        'INDEX.rst',
-        'INDEX.txt',
-      ],
+      extensions: ['readme', 'README', 'index', 'INDEX'],
+      filenamesGlob: ['readme', 'README', 'index', 'INDEX'],
+      extensionsGlob: ['md', 'markdown', 'rst', 'txt'],
       filename: true,
     },
     {
       icon: 'readthedocs',
-      extensions: [],
       filenamesGlob: ['.readthedocs', 'readthedocs'],
       extensionsGlob: ['yaml', 'yml'],
-      languages: [],
       filename: true,
       light: true,
     },
     {
       icon: 'reason',
-      extensions: [],
       languages: [languages.reason],
     },
     {
@@ -5003,7 +4781,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'red',
-      extensions: [],
       languages: [languages.red],
     },
     { icon: 'registry', extensions: ['reg'] },
@@ -5016,12 +4793,11 @@ export const extensions: IFileCollection = {
       extensions: ['.rehyperc', '.rehypeignore'],
       filenamesGlob: ['.rehyperc'],
       extensionsGlob: ['cjs', 'js', 'json', 'mjs', 'yml', 'yaml'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'relay',
-      extensions: [],
       filenamesGlob: ['relay.config'],
       extensionsGlob: ['json', 'js', 'mjs', 'ts'],
       filename: true,
@@ -5031,8 +4807,8 @@ export const extensions: IFileCollection = {
       extensions: ['.remarkrc', '.remarkignore'],
       filenamesGlob: ['.remarkrc'],
       extensionsGlob: ['cjs', 'js', 'json', 'mjs', 'yml', 'yaml'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'render',
@@ -5054,12 +4830,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'rescript',
-      extensions: [],
       languages: [languages.rescript],
     },
     {
       icon: 'rest',
-      extensions: [],
       languages: [languages.restructuredtext],
     },
     {
@@ -5067,8 +4841,8 @@ export const extensions: IFileCollection = {
       extensions: ['.retextrc', '.retextignore'],
       filenamesGlob: ['.retextrc'],
       extensionsGlob: ['cjs', 'js', 'json', 'mjs', 'yml', 'yaml'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'reuse',
@@ -5077,12 +4851,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'rexx',
-      extensions: [],
       languages: [languages.rexx],
     },
     {
       icon: 'riot',
-      extensions: [],
       languages: [languages.riot],
     },
     {
@@ -5092,7 +4864,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'rmd',
-      extensions: [],
       languages: [languages.rmd],
     },
     {
@@ -5113,7 +4884,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'robotframework',
-      extensions: [],
       languages: [languages.robot],
     },
     {
@@ -5124,7 +4894,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'rolldown',
-      extensions: [],
       filenamesGlob: [
         'rolldown.config',
         'rolldown.config.common',
@@ -5137,7 +4906,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'rollup',
-      extensions: [],
       filenamesGlob: [
         'rollup.config',
         'rollup.config.common',
@@ -5149,9 +4917,9 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'rome',
-      light: true,
       extensions: ['rome.json'],
       filename: true,
+      light: true,
     },
     {
       icon: 'ron',
@@ -5160,7 +4928,12 @@ export const extensions: IFileCollection = {
     { icon: 'rproj', extensions: ['rproj'] },
     {
       icon: 'rspack',
-      extensions: ['rslint.json', 'rslint.jsonc'],
+      filenamesGlob: ['rslint'],
+      extensionsGlob: ['json', 'jsonc'],
+      filename: true,
+    },
+    {
+      icon: 'rspack',
       filenamesGlob: [
         'rstack.config',
         'rspack.config',
@@ -5185,7 +4958,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'rubocop',
-      extensions: ['.rubocop.yml', '.rubocop_todo.yml'],
+      filenamesGlob: ['.rubocop', '.rubocop_todo'],
+      extensionsGlob: ['yml'],
       filename: true,
       light: true,
     },
@@ -5200,13 +4974,22 @@ export const extensions: IFileCollection = {
       languages: [languages.ruby],
     },
     {
+      icon: 'rubygems',
+      extensions: ['.gemrc', 'gemrc'],
+      filename: true,
+    },
+    {
+      icon: 'rubygems',
+      extensions: ['gem', 'gemspec'],
+    },
+    {
       icon: 'ruff',
-      extensions: ['ruff.toml', '.ruff.toml'],
+      filenamesGlob: ['ruff', '.ruff'],
+      extensionsGlob: ['toml'],
       filename: true,
     },
     {
       icon: 'rust',
-      extensions: [],
       languages: [languages.rust],
       light: true,
     },
@@ -5217,11 +5000,17 @@ export const extensions: IFileCollection = {
       light: true,
     },
     {
+      icon: 'rustfmt',
+      filenamesGlob: ['rustfmt', '.rustfmt'],
+      extensionsGlob: ['toml'],
+      filename: true,
+    },
+    {
       icon: 's-lang',
       extensions: ['.slshrc', '.isisrc', '.jedrc'],
       extensionsGlob: ['sl'],
-      languages: [languages.s_lang],
       filename: true,
+      languages: [languages.s_lang],
     },
     {
       icon: 'safetensors',
@@ -5236,7 +5025,6 @@ export const extensions: IFileCollection = {
     { icon: 'saltstack', extensions: ['sls'] },
     {
       icon: 'san',
-      extensions: [],
       languages: [languages.san],
     },
     {
@@ -5246,7 +5034,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'sas',
-      extensions: [],
       languages: [languages.sas],
     },
     {
@@ -5256,22 +5043,18 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'sbt',
-      extensions: [],
       languages: [languages.sbt],
     },
     {
       icon: 'scala',
-      extensions: [],
       languages: [languages.scala],
     },
     {
       icon: 'scilab',
-      extensions: [],
       languages: [languages.scilab],
     },
     {
       icon: 'script',
-      extensions: [],
       languages: [languages.vbscript],
     },
     {
@@ -5280,18 +5063,21 @@ export const extensions: IFileCollection = {
       languages: [languages.scss],
     },
     {
+      icon: 'scss2',
+      extensions: ['scssm'],
+      languages: [languages.scss],
+      disabled: true,
+    },
+    {
       icon: 'sdlang',
-      extensions: [],
       languages: [languages.sdlang],
     },
     {
       icon: 'search_result',
-      extensions: [],
       languages: [languages.searchresult],
     },
     {
       icon: 'seedkit',
-      extensions: [],
       filenamesGlob: ['seedkit.config'],
       extensionsGlob: ['js', 'ts', 'mjs'],
       filename: true,
@@ -5306,11 +5092,17 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'semanticrelease',
-      extensions: [],
       filenamesGlob: ['release.config'],
       extensionsGlob: ['js', 'cjs', 'ts', 'mjs'],
       filename: true,
       light: true,
+    },
+    {
+      icon: 'semgrep',
+      extensions: ['.semgrepignore'],
+      filenamesGlob: ['.semgrep'],
+      extensionsGlob: ['yaml', 'yml'],
+      filename: true,
     },
     {
       icon: 'sentry',
@@ -5326,7 +5118,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'serverless',
-      extensions: [],
       filenamesGlob: ['serverless'],
       extensionsGlob: ['yml', 'json', 'js', 'ts'],
       filename: true,
@@ -5351,7 +5142,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'shaderslang',
-      extensions: [],
       languages: [languages.shaderslang],
     },
     {
@@ -5371,17 +5161,23 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'silverstripe',
-      extensions: [],
       languages: [languages.silverstripe],
     },
     {
+      icon: 'simple_icons',
+      filenamesGlob: ['.svglintrc'],
+      extensionsGlob: ['js', 'cjs', 'mjs'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'sino',
-      extensions: [],
       languages: [languages.sino],
     },
     {
       icon: 'sitemap',
-      extensions: ['sitemap.xml', 'sitemap.rss', 'sitemap.txt', 'sitemap.atom'],
+      filenamesGlob: ['sitemap'],
+      extensionsGlob: ['xml', 'rss', 'txt', 'atom'],
       filename: true,
     },
     {
@@ -5391,9 +5187,7 @@ export const extensions: IFileCollection = {
     { icon: 'sketch', extensions: ['sketch'] },
     {
       icon: 'skill',
-      extensions: [],
       languages: [languages.skill],
-
       light: true,
     },
     {
@@ -5403,29 +5197,24 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'slangacademic',
-      extensions: [],
       languages: [languages.slangacademic],
     },
     {
       icon: 'slashup',
-      extensions: [],
       filenamesGlob: ['slash-up.config'],
       extensionsGlob: ['js'],
       filename: true,
     },
     {
       icon: 'slice',
-      extensions: [],
       languages: [languages.slice],
     },
     {
       icon: 'slim',
-      extensions: [],
       languages: [languages.slim],
     },
     {
       icon: 'slint',
-      extensions: [],
       languages: [languages.slint],
     },
     {
@@ -5436,12 +5225,11 @@ export const extensions: IFileCollection = {
     {
       icon: 'sln2',
       extensions: ['sln', 'slnx', 'slnf'],
-
+      languages: [languages.sln],
       disabled: true,
     },
     {
       icon: 'smarty',
-      extensions: [],
       languages: [languages.smarty],
     },
     {
@@ -5461,7 +5249,6 @@ export const extensions: IFileCollection = {
     {
       icon: 'snakemake',
       languages: [languages.snakemake],
-      extensions: [],
     },
     {
       icon: 'snapcraft',
@@ -5470,12 +5257,12 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'snaplet',
-      extensions: ['snaplet.config.js', 'snaplet.config.ts'],
+      filenamesGlob: ['snaplet.config'],
+      extensionsGlob: ['js', 'ts'],
       filename: true,
     },
     {
       icon: 'snort',
-      extensions: [],
       languages: [languages.snort],
     },
     {
@@ -5490,34 +5277,36 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'solidity',
-      extensions: [],
       languages: [languages.solidity],
       light: true,
     },
-    { icon: 'source', extensions: [] },
+    { icon: 'source', disabled: true },
     {
       icon: 'spacengine',
       extensions: ['spe'],
     },
     {
       icon: 'sparql',
-      extensions: [],
       languages: [languages.sparql],
+    },
+    {
+      icon: 'spectral',
+      filenamesGlob: ['.spectral', 'spectral'],
+      extensionsGlob: ['yml', 'yaml', 'json', 'js', 'mjs'],
+      filename: true,
     },
     {
       icon: 'spin',
       extensions: ['spin.toml'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'sqf',
-      extensions: [],
       languages: [languages.sqf],
     },
     {
       icon: 'sql',
-      extensions: [],
       languages: [languages.sql],
     },
     {
@@ -5527,13 +5316,11 @@ export const extensions: IFileCollection = {
     { icon: 'sqlproj', extensions: ['sqlproj'] },
     {
       icon: 'squirrel',
-      extensions: [],
       languages: [languages.squirrel],
     },
     { icon: 'sss', extensions: ['sss'] },
     {
       icon: 'sst',
-      extensions: [],
       filenamesGlob: ['sst-env', 'sst.config'],
       extensionsGlob: ['d.ts', 'ts', 'js'],
       filename: true,
@@ -5545,7 +5332,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'stan',
-      extensions: [],
       languages: [languages.stan],
     },
     {
@@ -5555,19 +5341,16 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'stencil',
-      extensions: [],
       languages: [languages.stencil, languages.stencilhtml],
     },
     { icon: 'storyboard', extensions: ['storyboard'] },
     {
       icon: 'storybook',
-      extensions: [],
       filenamesGlob: ['story', 'stories'],
       extensionsGlob: ['js', 'jsx', 'ts', 'tsx', 'mdx', 'svelte'],
     },
     {
       icon: 'stryker',
-      extensions: [],
       filenamesGlob: [
         'stryker.conf',
         '.stryker.conf',
@@ -5581,10 +5364,9 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'stylable',
-      extensions: [],
       languages: [languages.stylable],
     },
-    { icon: 'style', extensions: [] },
+    { icon: 'style', disabled: true },
     {
       icon: 'styleci',
       extensions: ['.styleci.yml'],
@@ -5592,7 +5374,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'styled',
-      extensions: [],
       languages: [languages.styled],
     },
     {
@@ -5600,8 +5381,8 @@ export const extensions: IFileCollection = {
       extensions: ['.stylelintrc', '.stylelintignore', '.stylelintcache'],
       filenamesGlob: ['stylelint.config', '.stylelintrc'],
       extensionsGlob: ['js', 'json', 'yaml', 'yml', 'ts', 'cjs', 'mjs'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'stylish_haskell',
@@ -5610,7 +5391,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'stylus',
-      extensions: [],
       languages: [languages.stylus],
       light: true,
     },
@@ -5625,12 +5405,12 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'svelte',
-      extensions: [],
       languages: [languages.svelte],
     },
     {
       icon: 'svelteconfig',
-      extensions: ['svelte.config.js', 'svelte.config.ts'],
+      filenamesGlob: ['svelte.config'],
+      extensionsGlob: ['js', 'ts'],
       filename: true,
     },
     {
@@ -5639,22 +5419,16 @@ export const extensions: IFileCollection = {
       languages: [languages.svg],
     },
     {
-      icon: 'svglint',
-      extensions: [],
-      filenamesGlob: ['.svglintrc'],
-      extensionsGlob: ['cjs', 'js', 'mjs'],
-      filename: true,
-    },
-    {
       icon: 'svgo',
-      extensions: [],
       filenamesGlob: ['svgo.config'],
       extensionsGlob: ['cjs', 'js', 'mjs'],
       filename: true,
     },
     {
       icon: 'swagger',
-      extensions: [],
+      filenamesGlob: ['swagger'],
+      extensionsGlob: ['json', 'yaml'],
+      filename: true,
       languages: [languages.swagger],
     },
     {
@@ -5670,14 +5444,13 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'swig',
-      extensions: [],
       languages: [languages.swig],
     },
     {
       icon: 'symfony',
       extensions: ['symfony.lock'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'syncpack',
@@ -5693,19 +5466,16 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'systemd',
-      extensions: [],
       languages: [languages.systemd],
       light: true,
     },
     {
       icon: 'systemverilog',
-      extensions: [],
       languages: [languages.systemverilog],
       light: true,
     },
     {
       icon: 't4tt',
-      extensions: [],
       languages: [languages.t4],
     },
     {
@@ -5715,8 +5485,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'tailwind',
-      languages: [languages.tailwindcss],
-      extensions: [],
       filenamesGlob: [
         'tailwind',
         'tailwind.config',
@@ -5725,27 +5493,30 @@ export const extensions: IFileCollection = {
       ],
       extensionsGlob: ['js', 'cjs', 'coffee', 'ts', 'json', 'mjs'],
       filename: true,
+      languages: [languages.tailwindcss],
     },
     {
       icon: 'tamagui',
-      extensions: [],
       filenamesGlob: ['tamagui', 'tamagui.config'],
       extensionsGlob: ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'],
       filename: true,
     },
     {
+      icon: 'tanstack_router',
+      extensions: ['tsr.config.json'],
+      filename: true,
+    },
+    {
       icon: 'taplo',
-      languages: [],
-      extensions: ['.taplo.toml', 'taplo.toml'],
+      filenamesGlob: ['.taplo', 'taplo'],
+      extensionsGlob: ['toml'],
       filename: true,
     },
     {
       icon: 'taskfile',
-      extensions: [],
-
-      filename: true,
       filenamesGlob: ['taskfile', 'taskfile.dist'],
       extensionsGlob: ['yml', 'yaml'],
+      filename: true,
     },
     {
       icon: 'tasks_json',
@@ -5760,7 +5531,6 @@ export const extensions: IFileCollection = {
     { icon: 'tcl', extensions: ['tcl', 'exp'] },
     {
       icon: 'teal',
-      extensions: [],
       languages: [languages.teal],
     },
     {
@@ -5770,7 +5540,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'tera',
-      extensions: [],
       languages: [languages.tera],
     },
     {
@@ -5787,9 +5556,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'testjs',
-      extensions: [],
-      filenamesGlob: ['test', 'spec'],
-      extensionsGlob: ['js', 'jsx', 'mjs'],
+      filenamesGlob: ['test', 'spec', 'e2e-test', 'e2e-spec'],
+      extensionsGlob: ['js', 'jsx', 'mjs', 'cjs'],
       light: true,
     },
     {
@@ -5806,16 +5574,14 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'testplane',
-      extensions: [],
       filenamesGlob: ['testplane.conf', 'testplane.config'],
       extensionsGlob: ['ts', 'js', 'cts', 'cjs'],
       filename: true,
     },
     {
       icon: 'testts',
-      extensions: [],
       filenamesGlob: ['test', 'spec', 'e2e-test', 'e2e-spec', 'test-d'],
-      extensionsGlob: ['ts', 'tsx', 'mts'],
+      extensionsGlob: ['ts', 'tsx', 'mts', 'cts'],
     },
     {
       icon: 'tex',
@@ -5830,12 +5596,10 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'text',
-      extensions: [],
       languages: [languages.plaintext],
     },
     {
       icon: 'textile',
-      extensions: [],
       languages: [languages.textile],
     },
     {
@@ -5858,8 +5622,12 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'thinkscript',
-      extensions: [],
       languages: [languages.thinkscript],
+    },
+    {
+      icon: 'tidelift',
+      extensions: ['.tidelift', '.tidelift.yml'],
+      filename: true,
     },
     {
       icon: 'tiltfile',
@@ -5870,7 +5638,6 @@ export const extensions: IFileCollection = {
     {
       icon: 'tm',
       extensions: ['tm', 'tm.hcl'],
-
       light: true,
     },
     {
@@ -5879,28 +5646,34 @@ export const extensions: IFileCollection = {
       filename: true,
       light: true,
     },
+    {
+      icon: 'todo',
+      extensions: ['todo', 'TODO'],
+      filenamesGlob: ['todo', 'TODO'],
+      extensionsGlob: ['md', 'txt'],
+      filename: true,
+      light: true,
+    },
     { icon: 'todo', extensions: ['todo'], light: true },
     {
       icon: 'toit',
-      extensions: [],
-      languages: [languages.toit],
       filename: true,
+      languages: [languages.toit],
       light: true,
     },
     {
       icon: 'tombi',
-      extensions: ['tombi.toml', '.tombi.toml'],
+      filenamesGlob: ['tombi', '.tombi'],
+      extensionsGlob: ['toml'],
       filename: true,
     },
     {
       icon: 'toml',
-      extensions: [],
       languages: [languages.toml],
       light: true,
     },
     {
       icon: 'toon',
-      extensions: [],
       languages: [languages.toon],
       light: true,
     },
@@ -5931,7 +5704,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'truffle',
-      extensions: [],
       filenamesGlob: ['truffle-config'],
       extensionsGlob: ['js', 'ts'],
       filename: true,
@@ -5951,7 +5723,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'tsconfig',
-      extensions: [],
       filenamesGlob: [
         'tsconfig',
         'tsconfig.app',
@@ -5985,25 +5756,33 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'tsconfig_official',
-      extensions: [],
       filenamesGlob: [
         'tsconfig',
         'tsconfig.app',
         'tsconfig.base',
         'tsconfig.build',
+        'tsconfig.cjs',
+        'tsconfig.client',
         'tsconfig.common',
+        'tsconfig.debug',
         'tsconfig.dev',
         'tsconfig.development',
         'tsconfig.e2e',
+        'tsconfig.eslint',
+        'tsconfig.esm',
+        'tsconfig.mjs',
         'tsconfig.node',
         'tsconfig.prod',
         'tsconfig.production',
+        'tsconfig.release',
         'tsconfig.server',
         'tsconfig.spec',
         'tsconfig.staging',
         'tsconfig.test',
+        'tsconfig.types',
         'tsconfig.lib',
         'tsconfig.lib.prod',
+        'tsfmt',
       ],
       extensionsGlob: ['json'],
       filename: true,
@@ -6017,13 +5796,13 @@ export const extensions: IFileCollection = {
     {
       icon: 'tsdown',
       filenamesGlob: ['tsdown.config'],
-      extensions: [],
       extensionsGlob: ['ts', 'mts', 'cts', 'js', 'mjs', 'cjs', 'json'],
       filename: true,
     },
     {
       icon: 'tslint',
-      extensions: ['tslint.json', 'tslint.yaml', 'tslint.yml'],
+      filenamesGlob: ['tslint'],
+      extensionsGlob: ['json', 'yaml', 'yml'],
       filename: true,
     },
     {
@@ -6033,28 +5812,21 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'ttcn',
-      extensions: [],
       languages: [languages.ttcn],
     },
     {
       icon: 'tuc',
-      extensions: [],
       languages: [languages.tuc],
     },
     {
       icon: 'turbo',
-      extensions: [
-        'turbo.json',
-        'turbo.jsonc',
-        'microfrontends.json',
-        'microfrontends.jsonc',
-      ],
-      light: true,
+      filenamesGlob: ['turbo', 'microfrontends'],
+      extensionsGlob: ['json', 'jsonc'],
       filename: true,
+      light: true,
     },
     {
       icon: 'twig',
-      extensions: [],
       languages: [languages.twig],
     },
     {
@@ -6064,21 +5836,17 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'typedoc',
-      extensions: [],
       filenamesGlob: ['typedoc', 'typedoc.config'],
       extensionsGlob: ['cjs', 'js', 'json', 'jsonc', 'mjs'],
       filename: true,
     },
     {
       icon: 'typescript',
-      extensions: [],
       languages: [languages.typescript],
     },
     {
       icon: 'typescript_official',
-      extensions: [],
       languages: [languages.typescript],
-
       disabled: true,
     },
     {
@@ -6088,12 +5856,10 @@ export const extensions: IFileCollection = {
     {
       icon: 'typescriptdef_official',
       extensions: ['d.ts', 'd.cts', 'd.mts'],
-
       disabled: true,
     },
     {
       icon: 'typo3',
-      extensions: [],
       languages: [languages.typo3],
     },
     {
@@ -6117,26 +5883,29 @@ export const extensions: IFileCollection = {
     {
       icon: 'unlicense',
       extensions: ['unlicense', 'unlicence', 'UNLICENSE', 'UNLICENCE'],
-      filenamesGlob: ['unlicense', 'unlicence', 'UNLICENSE', 'UNLICENCE'],
-      extensionsGlob: ['md', 'txt'],
+      filenamesGlob: [
+        'unlicense',
+        'unlicence',
+        'UNLICENSE',
+        'UNLICENCE',
+        'LICENSES/Unlicense',
+      ],
+      extensionsGlob: ['md', 'rst', 'txt'],
       filename: true,
     },
     {
       icon: 'unocss',
       filenamesGlob: ['uno.config', 'unocss.config'],
-      extensions: [],
       extensionsGlob: ['js', 'mjs', 'ts', 'mts'],
       filename: true,
     },
     {
       icon: 'uv',
-      extensions: ['uv.lock', 'uv.toml'],
+      filenamesGlob: ['uv'],
+      extensionsGlob: ['lock', 'toml'],
       filename: true,
     },
-    {
-      icon: 'uvue',
-      extensions: ['uvue'],
-    },
+    { icon: 'uvue', languages: [languages.uvue] },
     {
       icon: 'vagrant',
       extensions: ['vagrantfile'],
@@ -6158,12 +5927,10 @@ export const extensions: IFileCollection = {
     { icon: 'vash', extensions: ['vash'], light: true },
     {
       icon: 'vb',
-      extensions: [],
       languages: [languages.vb],
     },
     {
       icon: 'vba',
-      extensions: [],
       languages: [languages.vba],
     },
     { icon: 'vbhtml', extensions: ['vbhtml'] },
@@ -6171,7 +5938,6 @@ export const extensions: IFileCollection = {
     { icon: 'vcxproj', extensions: ['vcxproj'] },
     {
       icon: 'velocity',
-      extensions: [],
       languages: [languages.velocity],
     },
     {
@@ -6189,17 +5955,15 @@ export const extensions: IFileCollection = {
       ],
       filenamesGlob: ['vercel'],
       extensionsGlob: ['json', 'js', 'cjs', 'mjs', 'ts', 'mts'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'verilog',
-      extensions: [],
       languages: [languages.verilog],
     },
     {
       icon: 'vhdl',
-      extensions: [],
       languages: [languages.vhdl],
     },
     {
@@ -6239,7 +6003,7 @@ export const extensions: IFileCollection = {
         'wmv',
       ],
     },
-    { icon: 'view', extensions: [] },
+    { icon: 'view', disabled: true },
     {
       icon: 'vim',
       extensions: ['.vimrc', '.gvimrc'],
@@ -6249,7 +6013,6 @@ export const extensions: IFileCollection = {
     {
       icon: 'vite',
       filenamesGlob: ['vite.config'],
-      extensions: [],
       extensionsGlob: ['js', 'mjs', 'ts', 'cjs', 'mts', 'cts'],
       filename: true,
       light: true,
@@ -6257,7 +6020,6 @@ export const extensions: IFileCollection = {
     {
       icon: 'viteplus',
       filenamesGlob: ['vite.config'],
-      extensions: [],
       extensionsGlob: ['js', 'mjs', 'ts', 'cjs', 'mts', 'cts'],
       filename: true,
       light: true,
@@ -6266,7 +6028,6 @@ export const extensions: IFileCollection = {
     {
       icon: 'vitest',
       filenamesGlob: ['vitest.config'],
-      extensions: [],
       extensionsGlob: ['js', 'mjs', 'ts', 'cjs', 'mts', 'cts'],
       filename: true,
       languages: [languages.vitestsnapshot],
@@ -6275,29 +6036,35 @@ export const extensions: IFileCollection = {
     {
       icon: 'vitest',
       filenamesGlob: ['vitest.workspace', 'vitest.projects'],
-      extensions: [],
       extensionsGlob: ['json', 'js', 'mjs', 'ts', 'cjs', 'mts', 'cts'],
       filename: true,
       light: true,
     },
     {
       icon: 'vlang',
-      extensions: [],
       languages: [languages.vlang],
     },
     {
       icon: 'vlt',
-      extensions: ['vlt.json', 'vlt-lock.json'],
+      filenamesGlob: ['vlt', 'vlt-lock'],
+      extensionsGlob: ['json'],
       filename: true,
+      light: true,
+    },
+    {
+      icon: 'vlt2',
+      filenamesGlob: ['vlt', 'vlt-lock'],
+      extensionsGlob: ['json'],
+      filename: true,
+      light: true,
+      disabled: true,
     },
     {
       icon: 'volt',
-      extensions: [],
       languages: [languages.volt],
     },
     {
       icon: 'vroom',
-      extensions: [],
       languages: [languages.vroom],
     },
     {
@@ -6310,10 +6077,8 @@ export const extensions: IFileCollection = {
     {
       icon: 'vscode',
       extensions: ['code-snippets', 'code-workspace'],
-      filenamesGlob: [],
-      extensionsGlob: [],
-      languages: [languages.snippets],
       filename: false,
+      languages: [languages.snippets],
     },
     {
       icon: 'vscode-insiders',
@@ -6321,17 +6086,13 @@ export const extensions: IFileCollection = {
       filenamesGlob: ['.vscode/launch', '.vscode/tasks', 'vscodeignore'],
       extensionsGlob: ['json'],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'vscode-insiders',
       extensions: ['code-snippets', 'code-workspace'],
-      filenamesGlob: [],
-      extensionsGlob: [],
-      languages: [languages.snippets],
       filename: false,
-
+      languages: [languages.snippets],
       disabled: true,
     },
     {
@@ -6340,17 +6101,13 @@ export const extensions: IFileCollection = {
       filenamesGlob: ['.vscode/launch', '.vscode/tasks', 'vscodeignore'],
       extensionsGlob: ['json'],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'vscode2',
       extensions: ['code-snippets', 'code-workspace'],
-      filenamesGlob: [],
-      extensionsGlob: [],
-      languages: [languages.snippets],
       filename: false,
-
+      languages: [languages.snippets],
       disabled: true,
     },
     {
@@ -6359,23 +6116,18 @@ export const extensions: IFileCollection = {
       filenamesGlob: ['.vscode/launch', '.vscode/tasks', 'vscodeignore'],
       extensionsGlob: ['json'],
       filename: true,
-
       disabled: true,
     },
     {
       icon: 'vscode3',
       extensions: ['code-snippets', 'code-workspace'],
-      filenamesGlob: [],
-      extensionsGlob: [],
-      languages: [languages.snippets],
       filename: false,
-
+      languages: [languages.snippets],
       disabled: true,
     },
     {
       icon: 'vscode_test',
       filenamesGlob: ['.vscode-test'],
-      extensions: [],
       extensionsGlob: ['js', 'json', 'mjs'],
       filename: true,
     },
@@ -6387,7 +6139,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'vue',
-      extensions: [],
       languages: [languages.vue],
     },
     {
@@ -6411,14 +6162,14 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'wallaby',
-      extensions: [],
       filenamesGlob: ['wallaby', 'wallaby.conf', '.wallaby', '.wallaby.conf'],
       extensionsGlob: ['json', 'js', 'ts', 'coffee'],
       filename: true,
     },
     {
       icon: 'wally',
-      extensions: ['wally.toml', 'wally.lock'],
+      filenamesGlob: ['wally'],
+      extensionsGlob: ['toml', 'lock'],
       filename: true,
     },
     {
@@ -6444,10 +6195,9 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'wdio',
-      extensions: [],
       filenamesGlob: ['wdio', 'wdio.conf'],
-      filename: true,
       extensionsGlob: ['json', 'js', 'mjs', 'cjs', 'ts', 'mts', 'cts'],
+      filename: true,
     },
     {
       icon: 'weblate',
@@ -6456,7 +6206,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'webpack',
-      extensions: [],
       filenamesGlob: [
         'webpack.base.conf',
         'webpack.common',
@@ -6496,7 +6245,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'wenyan',
-      extensions: [],
       languages: [languages.wenyan],
     },
     {
@@ -6506,18 +6254,17 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'werf',
-      extensions: ['werf.yaml', 'werf-giterminism.yaml', 'werf-includes.yaml'],
+      filenamesGlob: ['werf', 'werf-giterminism', 'werf-includes'],
+      extensionsGlob: ['yaml'],
       filename: true,
     },
     {
       icon: 'wesl',
-      extensions: [],
       languages: [languages.wesl],
       light: true,
     },
     {
       icon: 'wgsl',
-      extensions: [],
       languages: [languages.wgsl],
     },
     {
@@ -6527,7 +6274,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'windi',
-      extensions: ['windi.config.ts', 'windi.config.js'],
+      filenamesGlob: ['windi.config'],
+      extensionsGlob: ['ts', 'js'],
       filename: true,
     },
     {
@@ -6537,12 +6285,13 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'woke',
-      extensions: ['.woke.yaml', '.woke.yml'],
+      extensions: ['.wokeignore'],
+      filenamesGlob: ['.woke'],
+      extensionsGlob: ['yaml', 'yml'],
       filename: true,
     },
     {
       icon: 'wolfram',
-      extensions: [],
       languages: [languages.wolfram],
     },
     {
@@ -6552,7 +6301,6 @@ export const extensions: IFileCollection = {
     {
       icon: 'word2',
       extensions: ['doc', 'docx', 'docm', 'dot', 'dotx', 'dotm', 'wll'],
-
       disabled: true,
     },
     {
@@ -6562,17 +6310,15 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'wurst',
-      extensions: [],
       languages: [languages.wurst],
     },
-    { icon: 'wxml', extensions: ['wxml'] },
+    { icon: 'wxml', languages: [languages.wxml] },
     { icon: 'wxss', extensions: ['wxss'] },
     {
       icon: 'wxt',
-      filename: true,
       filenamesGlob: ['wxt.config'],
-      extensions: [],
       extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'cts', 'mts'],
+      filename: true,
     },
     {
       icon: 'xaml',
@@ -6593,7 +6339,6 @@ export const extensions: IFileCollection = {
     { icon: 'xliff', extensions: ['xliff', 'xlf'] },
     {
       icon: 'xmake',
-      extensions: [],
       languages: [languages.xmake],
     },
     {
@@ -6618,14 +6363,12 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'xo',
-      extensions: [],
       filenamesGlob: ['.xo-config'],
       extensionsGlob: ['js', 'json', 'cjs'],
       filename: true,
     },
     {
       icon: 'xo',
-      extensions: [],
       filenamesGlob: ['xo.config'],
       extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'cts', 'mts'],
       filename: true,
@@ -6651,22 +6394,18 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'xquery',
-      extensions: [],
       languages: [languages.xquery],
     },
     {
       icon: 'xsl',
-      extensions: [],
       languages: [languages.xsl],
     },
     {
       icon: 'yacc',
-      extensions: [],
       languages: [languages.yacc],
     },
     {
       icon: 'yaml',
-      extensions: [],
       languages: [
         languages.yaml,
         languages.textmateyaml,
@@ -6676,19 +6415,19 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'yaml_official',
-      extensions: [],
       languages: [
         languages.yaml,
         languages.textmateyaml,
         languages.springbootpropertiesyaml,
       ],
       light: true,
-
       disabled: true,
     },
     {
       icon: 'yamllint',
       extensions: ['.yamllint'],
+      filenamesGlob: ['.yamllint'],
+      extensionsGlob: ['yml', 'yaml'],
       filename: true,
     },
     {
@@ -6698,7 +6437,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'yang',
-      extensions: [],
       languages: [languages.yang],
     },
     {
@@ -6726,8 +6464,8 @@ export const extensions: IFileCollection = {
       extensions: ['.zedignore'],
       filenamesGlob: ['.zed/launch', '.zed/debug', '.zed/tasks', 'zedignore'],
       extensionsGlob: ['json'],
-      light: true,
       filename: true,
+      light: true,
     },
     {
       icon: 'zensical',
@@ -6736,7 +6474,6 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'zig',
-      extensions: [],
       languages: [languages.zig],
     },
     {
@@ -6775,12 +6512,13 @@ export const extensions: IFileCollection = {
         'zipx',
         'br',
       ],
-
+      languages: [languages.zip],
       disabled: true,
     },
     {
       icon: 'zizmor',
-      extensions: ['zizmor.yaml', 'zizmor.yml'],
+      filenamesGlob: ['zizmor'],
+      extensionsGlob: ['yaml', 'yml'],
       filename: true,
     },
     {
