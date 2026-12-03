@@ -2654,6 +2654,7 @@ export const extensions: FileCollection = {
       filenamesGlob: ['keystatic.config'],
       extensionsGlob: ['mjs', 'js', 'mts', 'ts', 'jsx', 'tsx', 'json'],
       filename: true,
+      light: true,
     },
     {
       icon: 'kitchenci',
