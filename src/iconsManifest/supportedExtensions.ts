@@ -52,7 +52,8 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'accessibility',
-      extensions: ['ACCESSIBILITY.md'],
+      filenamesGlob: ['accessibility', 'ACCESSIBILITY'],
+      extensionsGlob: ['md'],
       filename: true,
     },
     {
