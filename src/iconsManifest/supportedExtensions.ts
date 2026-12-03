@@ -770,8 +770,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'changelog',
-      extensions: ['changelog', 'history', 'changes', 'news'],
-      filenamesGlob: ['changelog', 'history', 'changes', 'news'],
+      extensions: ['changelog', 'history', 'changes', 'news', 'CHANGELOG', 'HISTORY', 'CHANGES', 'NEWS'],
+      filenamesGlob: ['changelog', 'history', 'changes', 'news', 'CHANGELOG', 'HISTORY', 'CHANGES', 'NEWS'],
       extensionsGlob: ['md', 'rst', 'txt'],
       filename: true,
     },
