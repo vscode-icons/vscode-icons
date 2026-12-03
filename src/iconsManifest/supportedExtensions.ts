@@ -6246,6 +6246,7 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'woke',
+      extensions: ['.wokeignore'],
       filenamesGlob: ['.woke'],
       extensionsGlob: ['yaml', 'yml'],
       filename: true,
