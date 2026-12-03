@@ -356,6 +356,7 @@ export const extensions: FolderCollection = {
       extensions: ['workflows', 'workflow-templates', 'actions'],
     },
     { icon: 'gitlab', extensions: ['.gitlab'] },
+    { icon: 'globals', extensions: ['globals', 'Globals'] },
     { icon: 'godot', extensions: ['godot', '.godot'] },
     {
       icon: 'gradle',
