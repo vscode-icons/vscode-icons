@@ -122,8 +122,7 @@ describe('VSCodeManagerContract: tests', function () {
     });
 
     context(`function 'getWorkspacePaths'`, function () {
-      it(`returns an empty array, when no 'workspaceFolders' and no 'rootPath'`, function () {
-        vscode.workspace.rootPath = undefined;
+      it(`returns an empty array, when no 'workspaceFolders'`, function () {
         vscode.workspace.workspaceFolders = undefined;
 
         expect(vscodeManager.getWorkspacePaths()).to.eql([]);
@@ -150,7 +149,6 @@ describe('VSCodeManagerContract: tests', function () {
           name: '',
           index: 0,
         };
-        vscode.workspace.rootPath = '/path/to/workspace/root';
         vscode.workspace.workspaceFolders = [workspaceFolder, workspaceFolder1];
 
         expect(vscodeManager.getWorkspacePaths()).to.eql(paths);

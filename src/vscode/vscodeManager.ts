@@ -58,7 +58,6 @@ export class VSCodeManager implements types.VSCodeManagerContract {
     if (!this.workspace.workspaceFolders) {
       return [];
     }
-    // 'workspaceFolders' on top of significance order
     return this.workspace.workspaceFolders.reduce<string[]>(
       (a, b): string[] => {
         a.push(b.uri.fsPath);
