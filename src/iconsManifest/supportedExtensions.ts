@@ -2650,6 +2650,13 @@ export const extensions: FileCollection = {
     },
     { icon: 'key', extensions: ['key', 'pem'] },
     {
+      icon: 'keystatic',
+      filenamesGlob: ['keystatic.config'],
+      extensionsGlob: ['mjs', 'js', 'mts', 'ts', 'jsx', 'tsx', 'json'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'kitchenci',
       filenamesGlob: ['.kitchen', 'kitchen'],
       extensionsGlob: ['yml'],
