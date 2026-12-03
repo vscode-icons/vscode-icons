@@ -926,13 +926,9 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'contributing',
-      extensions: [
-        'CONTRIBUTING.md',
-        'CONTRIBUTING.markdown',
-        'CONTRIBUTING.rst',
-        'CONTRIBUTING.txt',
-        'CONTRIBUTING',
-      ],
+      extensions: ['contributing', 'CONTRIBUTING'],
+      filenamesGlob: ['contributing', 'CONTRIBUTING'],
+      extensionsGlob: ['md', 'markdown', 'rst', 'txt'],
       filename: true,
     },
     {
