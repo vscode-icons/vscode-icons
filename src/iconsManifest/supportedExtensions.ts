@@ -5291,7 +5291,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'security',
-      extensions: ['SECURITY.md'],
+      filenamesGlob: ['security', 'SECURITY'],
+      extensionsGlob: ['md'],
       filename: true,
     },
     {
