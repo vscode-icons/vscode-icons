@@ -100,6 +100,7 @@ export const languages = {
     knownExtensions: ['instructions.md'],
   },
   cpp: { ids: 'cpp', knownExtensions: ['cpp'] },
+  cql: { ids: 'cql', knownExtensions: ['cql'] },
   crystal: { ids: 'crystal', knownExtensions: ['cr'] },
   csharp: { ids: 'csharp', knownExtensions: ['cs'] },
   css: {
@@ -327,6 +328,7 @@ export const languages = {
   julia: { ids: ['julia', 'juliamarkdown'], knownExtensions: ['jl'] },
   just: { ids: 'just', knownFilenames: ['justfile', 'Justfile'] },
   k: { ids: 'k', knownExtensions: ['k'] },
+  kdl: { ids: 'kdl', knownExtensions: ['kdl'] },
   kivy: { ids: 'kivy', knownExtensions: ['kv'] },
   kos: { ids: 'kos', knownExtensions: ['ks'] },
   kotlin: { ids: ['kotlin', 'kotlinscript'], knownExtensions: ['kt'] },
