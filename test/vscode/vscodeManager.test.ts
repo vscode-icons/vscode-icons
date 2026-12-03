@@ -129,13 +129,10 @@ describe('VSCodeManagerContract: tests', function () {
         expect(vscodeManager.getWorkspacePaths()).to.eql([]);
       });
 
-      it(`returns the 'rootPath' as an array, when 'workspaceFolders' is an empty array`, function () {
-        vscode.workspace.rootPath = '/path/to/workspace/root';
+      it(`returns an empty array, when 'workspaceFolders' is an empty array`, function () {
         vscode.workspace.workspaceFolders = [];
 
-        expect(vscodeManager.getWorkspacePaths()).to.eql([
-          vscode.workspace.rootPath,
-        ]);
+        expect(vscodeManager.getWorkspacePaths()).to.eql([]);
       });
 
       it(`returns the 'workspaceFolders' as an array of paths`, function () {

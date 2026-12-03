@@ -55,20 +55,17 @@ export class VSCodeManager implements types.VSCodeManagerContract {
   }
 
   public getWorkspacePaths(): string[] {
-    if (!this.workspace.workspaceFolders && !this.workspace.rootPath) {
+    if (!this.workspace.workspaceFolders) {
       return [];
     }
     // 'workspaceFolders' on top of significance order
-    if (this.workspace.workspaceFolders.length) {
-      return this.workspace.workspaceFolders.reduce<string[]>(
-        (a, b): string[] => {
-          a.push(b.uri.fsPath);
-          return a;
-        },
-        [],
-      );
-    }
-    return [this.workspace.rootPath];
+    return this.workspace.workspaceFolders.reduce<string[]>(
+      (a, b): string[] => {
+        a.push(b.uri.fsPath);
+        return a;
+      },
+      [],
+    );
   }
 
   // Hopefully at some point we will get
