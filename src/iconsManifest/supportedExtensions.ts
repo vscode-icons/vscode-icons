@@ -904,7 +904,8 @@ export const extensions: IFileCollection = {
     },
     {
       icon: 'codeofconduct',
-      extensions: ['CODE_OF_CONDUCT.md'],
+      filenamesGlob: ['code_of_conduct', 'CODE_OF_CONDUCT'],
+      extensionsGlob: ['md'],
       filename: true,
     },
     {
