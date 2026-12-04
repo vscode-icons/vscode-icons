@@ -1,6 +1,6 @@
 import type * as types from '../types';
-import type { IPackageManifest } from '../types/package';
-import type { IVSCodeCommand } from '../types/vscode';
+import type { PackageManifest } from '../types/package';
+import type { VSCodeCommand } from '../types/vscode';
 
 import { dirname, resolve } from 'path';
 
@@ -12,9 +12,9 @@ import { ManifestReader } from '../iconsManifest';
 import * as enums from '../types/enums';
 import { Utils } from '../utils';
 
-export class ExtensionManager implements types.IExtensionManager {
+export class ExtensionManager implements types.ExtensionManagerContract {
   //#region Properties
-  private readonly manifest: IPackageManifest;
+  private readonly manifest: PackageManifest;
   private doReload: boolean;
   private customMsgShown: boolean;
   private callback: (...args: unknown[]) => unknown;
@@ -22,14 +22,14 @@ export class ExtensionManager implements types.IExtensionManager {
 
   //#region Constructor
   constructor(
-    private vscodeManager: types.IVSCodeManager,
-    private configManager: types.IConfigManager,
-    private settingsManager: types.ISettingsManager,
-    private notificationManager: types.INotificationManager,
-    private iconsGenerator: types.IIconsGenerator,
-    private projectAutoDetectionManager: types.IProjectAutoDetectionManager,
+    private vscodeManager: types.VSCodeManagerContract,
+    private configManager: types.ConfigManagerContract,
+    private settingsManager: types.SettingsManagerContract,
+    private notificationManager: types.NotificationManagerContract,
+    private iconsGenerator: types.IconsGeneratorContract,
+    private projectAutoDetectionManager: types.ProjectAutoDetectionManagerContract,
   ) {
-    this.manifest = packageJson as IPackageManifest;
+    this.manifest = packageJson as PackageManifest;
     // register event listener for configuration changes
     this.vscodeManager.workspace.onDidChangeConfiguration(
       // eslint-disable-next-line @typescript-eslint/unbound-method
@@ -70,7 +70,7 @@ export class ExtensionManager implements types.IExtensionManager {
     await this.manageIntroMessage();
     await this.manageCustomizations();
 
-    const detectionResults: types.IProjectDetectionResult[] =
+    const detectionResults: types.ProjectDetectionResult[] =
       await this.projectAutoDetectionManager.detectProjects([
         enums.Projects.angular,
         enums.Projects.nestjs,
@@ -85,13 +85,14 @@ export class ExtensionManager implements types.IExtensionManager {
   //#endregion
 
   //#region Private functions
-  private registerCommands(commands: IVSCodeCommand[]): void {
-    commands.forEach((command: IVSCodeCommand): number =>
+  private registerCommands(commands: VSCodeCommand[]): void {
+    commands.forEach((command: VSCodeCommand): number =>
       this.vscodeManager.context.subscriptions.push(
         this.vscodeManager.commands.registerCommand(
           command.command,
-          (Reflect.get(this, command.callbackName) as CallableFunction) ||
-            ((): void => void 0),
+          (Reflect.get(this, command.callbackName) as (
+            ...args: unknown[]
+          ) => unknown) || ((): void => void 0),
           this,
         ),
       ),
@@ -118,7 +119,7 @@ export class ExtensionManager implements types.IExtensionManager {
     const configChanged =
       this.settingsManager.isNewVersion &&
       this.configManager.hasConfigChanged(
-        Utils.unflattenProperties<{ vsicons: types.IVSIcons }>(
+        Utils.unflattenProperties<{ vsicons: types.VSIcons }>(
           this.manifest.contributes.configuration.properties,
           'default',
         ).vsicons,
@@ -135,20 +136,20 @@ export class ExtensionManager implements types.IExtensionManager {
         const btn = await this.notificationManager.notifyInfo(
           enums.LangResourceKeys.welcome,
           enums.LangResourceKeys.activate,
-          enums.LangResourceKeys.aboutOfficialApi,
           enums.LangResourceKeys.seeReadme,
+          enums.LangResourceKeys.aboutOfficialApi,
         );
 
         switch (btn) {
           case enums.LangResourceKeys.activate:
             return this.activationCommand();
           case enums.LangResourceKeys.aboutOfficialApi: {
-            void Utils.open(constants.urlOfficialApi);
+            void this.vscodeManager.openExternal(constants.urlOfficialApi);
             // Display the message again so the user can choose to activate or not
             return displayMessage();
           }
           case enums.LangResourceKeys.seeReadme: {
-            void Utils.open(constants.urlReadme);
+            void this.vscodeManager.openExternal(constants.urlReadme);
             // Display the message again so the user can choose to activate or not
             return displayMessage();
           }
@@ -172,7 +173,7 @@ export class ExtensionManager implements types.IExtensionManager {
       );
       switch (btn) {
         case enums.LangResourceKeys.seeReleaseNotes:
-          return void Utils.open(constants.urlReleaseNote);
+          return void this.vscodeManager.openExternal(constants.urlReleaseNote);
         case enums.LangResourceKeys.dontShowThis:
           return this.configManager.updateDontShowNewVersionMessage(true);
         default:
@@ -191,7 +192,6 @@ export class ExtensionManager implements types.IExtensionManager {
   ): Promise<void> {
     try {
       if (
-        this.vscodeManager.supportsThemesReload &&
         items.some(
           (item: types.LangResourceLike): boolean =>
             item === enums.LangResourceKeys.reload,
@@ -269,7 +269,7 @@ export class ExtensionManager implements types.IExtensionManager {
       enums.PresetNames.angular,
       enums.CommandNames.ngPreset,
       false,
-      enums.ConfigurationTarget.Workspace,
+      enums.VSCodeConfigurationTarget.Workspace,
     );
   }
 
@@ -279,7 +279,7 @@ export class ExtensionManager implements types.IExtensionManager {
       enums.PresetNames.nestjs,
       enums.CommandNames.nestPreset,
       false,
-      enums.ConfigurationTarget.Workspace,
+      enums.VSCodeConfigurationTarget.Workspace,
     );
   }
 
@@ -289,7 +289,7 @@ export class ExtensionManager implements types.IExtensionManager {
       enums.PresetNames.jsOfficial,
       enums.CommandNames.jsPreset,
       false,
-      enums.ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -299,7 +299,27 @@ export class ExtensionManager implements types.IExtensionManager {
       enums.PresetNames.tsOfficial,
       enums.CommandNames.tsPreset,
       false,
-      enums.ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
+    );
+  }
+
+  // @ts-ignore: Called via reflection
+  private toggleReactJsPresetCommand(): Promise<void> {
+    return this.togglePreset(
+      enums.PresetNames.reactjsOfficial,
+      enums.CommandNames.reactjsPreset,
+      false,
+      enums.VSCodeConfigurationTarget.Global,
+    );
+  }
+
+  // @ts-ignore: Called via reflection
+  private toggleReactTsPresetCommand(): Promise<void> {
+    return this.togglePreset(
+      enums.PresetNames.reacttsOfficial,
+      enums.CommandNames.reacttsPreset,
+      false,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -309,7 +329,7 @@ export class ExtensionManager implements types.IExtensionManager {
       enums.PresetNames.jsonOfficial,
       enums.CommandNames.jsonPreset,
       false,
-      enums.ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -319,7 +339,7 @@ export class ExtensionManager implements types.IExtensionManager {
       enums.PresetNames.yamlOfficial,
       enums.CommandNames.yamlPreset,
       false,
-      enums.ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -329,7 +349,7 @@ export class ExtensionManager implements types.IExtensionManager {
       enums.PresetNames.hideFolders,
       enums.CommandNames.hideFoldersPreset,
       true,
-      enums.ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -339,7 +359,7 @@ export class ExtensionManager implements types.IExtensionManager {
       enums.PresetNames.foldersAllDefaultIcon,
       enums.CommandNames.foldersAllDefaultIconPreset,
       true,
-      enums.ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -349,23 +369,7 @@ export class ExtensionManager implements types.IExtensionManager {
       enums.PresetNames.hideExplorerArrows,
       enums.CommandNames.hideExplorerArrowsPreset,
       true,
-      enums.ConfigurationTarget.Global,
-    );
-  }
-
-  private executeAndReload(
-    callback: (...args: unknown[]) => unknown,
-    cbArgs?: unknown[],
-  ): void {
-    if (callback) {
-      callback.apply(this, cbArgs);
-    }
-    if (this.vscodeManager.supportsThemesReload) {
-      return;
-    }
-    // reload
-    void this.vscodeManager.commands.executeCommand(
-      constants.vscode.reloadWindowActionSetting,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -387,17 +391,17 @@ export class ExtensionManager implements types.IExtensionManager {
         throw new Error('Arguments missing');
       }
       cbArgs = [
-        (cbArgs[0] as types.IProjectDetectionResult[]).filter(
-          (cbArg: types.IProjectDetectionResult): boolean =>
+        (cbArgs[0] as types.ProjectDetectionResult[]).filter(
+          (cbArg: types.ProjectDetectionResult): boolean =>
             cbArg.project === project,
         ),
       ];
       await this.configManager.updatePreset(
         enums.PresetNames[preset],
         true,
-        enums.ConfigurationTarget.Workspace,
+        enums.VSCodeConfigurationTarget.Workspace,
       );
-      this.handleUpdatePreset(callback, cbArgs);
+      await this.handleUpdatePreset(callback, cbArgs);
     };
 
     this.callback = callback;
@@ -430,15 +434,15 @@ export class ExtensionManager implements types.IExtensionManager {
       }
       case enums.LangResourceKeys.autoReload: {
         await this.configManager.updateAutoReload(true);
-        this.handleUpdatePreset(callback, cbArgs);
+        await this.handleUpdatePreset(callback, cbArgs);
         break;
       }
       case enums.LangResourceKeys.reload: {
         if (!cbArgs || cbArgs.length !== 3) {
-          this.executeAndReload(callback, cbArgs);
+          callback?.apply(this, cbArgs);
           break;
         }
-        this.handleUpdatePreset(callback, cbArgs);
+        await this.handleUpdatePreset(callback, cbArgs);
         break;
       }
       default:
@@ -446,10 +450,10 @@ export class ExtensionManager implements types.IExtensionManager {
     }
   }
 
-  private handleUpdatePreset(
+  private async handleUpdatePreset(
     callback: (...args: unknown[]) => unknown,
     cbArgs: unknown[],
-  ): void {
+  ): Promise<void> {
     if (!callback) {
       throw new Error('Callback function missing');
     }
@@ -460,10 +464,9 @@ export class ExtensionManager implements types.IExtensionManager {
     // Note: This condition works also for auto-reload handling
     if (
       this.configManager.vsicons.presets[cbArgs[0] as string] ===
-      (cbArgs[1] as types.IPresets)
+      (cbArgs[1] as types.Presets)
     ) {
-      // eslint-disable-next-line @typescript-eslint/unbound-method
-      this.executeAndReload(this.applyCustomization);
+      await this.applyCustomization();
     } else {
       if (cbArgs.length !== 3) {
         throw new Error('Arguments mismatch');
@@ -471,30 +474,29 @@ export class ExtensionManager implements types.IExtensionManager {
       this.doReload = true;
       // eslint-disable-next-line @typescript-eslint/unbound-method
       this.callback = this.applyCustomization;
-      callback.apply(this.configManager, cbArgs);
+      await callback.apply(this.configManager, cbArgs);
     }
   }
 
-  private applyProjectDetection(
-    projectDetectionResults: types.IProjectDetectionResult[],
+  private async applyProjectDetection(
+    projectDetectionResults: types.ProjectDetectionResult[],
   ): Promise<void> {
     if (
       !projectDetectionResults ||
       !projectDetectionResults.length ||
       projectDetectionResults.every(
-        (pdr: types.IProjectDetectionResult): boolean => !pdr.apply,
+        (pdr: types.ProjectDetectionResult): boolean => !pdr.apply,
       )
     ) {
       return;
     }
 
     const conflict = projectDetectionResults.find(
-      (pdr: types.IProjectDetectionResult): boolean =>
+      (pdr: types.ProjectDetectionResult): boolean =>
         !!pdr.conflictingProjects && !!pdr.conflictingProjects.length,
     );
     if (!conflict && this.configManager.vsicons.projectDetection.autoReload) {
-      // eslint-disable-next-line @typescript-eslint/unbound-method
-      this.executeAndReload(this.applyCustomization, [projectDetectionResults]);
+      await this.applyCustomization(projectDetectionResults);
       return;
     }
     const items = conflict
@@ -523,7 +525,7 @@ export class ExtensionManager implements types.IExtensionManager {
     preset: enums.PresetNames,
     command: enums.CommandNames,
     reverseAction: boolean,
-    configurationTarget: enums.ConfigurationTarget | boolean,
+    configurationTarget: types.ConfigurationTarget | boolean | null,
   ): Promise<void> {
     const presetName = enums.PresetNames[preset];
     const commandName = enums.CommandNames[command];
@@ -557,14 +559,14 @@ export class ExtensionManager implements types.IExtensionManager {
   }
 
   private async applyCustomization(
-    projectDetectionResults?: types.IProjectDetectionResult[],
+    projectDetectionResults?: types.ProjectDetectionResult[],
   ): Promise<void> {
     const associations = this.configManager.vsicons.associations;
-    const customFiles: types.IFileCollection = {
+    const customFiles: types.FileCollection = {
       default: associations.fileDefault,
       supported: associations.files,
     };
-    const customFolders: types.IFolderCollection = {
+    const customFolders: types.FolderCollection = {
       default: associations.folderDefault,
       supported: associations.folders,
     };
@@ -596,7 +598,7 @@ export class ExtensionManager implements types.IExtensionManager {
 
   //#region Event Listeners
   private async didChangeConfigurationListener(
-    e: types.IVSCodeConfigurationChangeEvent,
+    e: types.VSCodeConfigurationChangeEvent,
   ): Promise<void> {
     // Update the status in extension settings
     if (e.affectsConfiguration(constants.vscode.iconThemeSetting)) {
@@ -627,7 +629,9 @@ export class ExtensionManager implements types.IExtensionManager {
       // In case the 'user settings' file has just been created
       // a delay needs to be introduced, in order for the 'preset'
       // change to get persisted on disk
-      setTimeout((): void => this.executeAndReload(this.callback), 500);
+      setTimeout((): void => {
+        this.callback?.apply(this);
+      }, 500);
     } else if (!this.customMsgShown) {
       const currentConfig = this.configManager.vsicons;
       const configChanged =
