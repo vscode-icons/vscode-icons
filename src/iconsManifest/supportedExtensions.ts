@@ -1757,8 +1757,8 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
-      icon: 'fastfile',
-      extensions: ['Fastfile'],
+      icon: 'fastlane',
+      extensions: ['Fastfile', 'Appfile'],
       filename: true,
     },
     {
