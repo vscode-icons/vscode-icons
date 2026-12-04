@@ -51,6 +51,12 @@ export const extensions: FileCollection = {
       disabled: true,
     },
     {
+      icon: 'accessibility',
+      filenamesGlob: ['accessibility', 'ACCESSIBILITY'],
+      extensionsGlob: ['md'],
+      filename: true,
+    },
+    {
       icon: 'actionscript',
       extensions: ['part'],
       languages: [languages.actionscript],
