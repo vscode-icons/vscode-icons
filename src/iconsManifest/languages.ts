@@ -1,4 +1,4 @@
-import type { ILanguage } from '../models';
+import type { Language } from '../types';
 
 export const languages = {
   actionscript: { ids: 'actionscript', knownExtensions: ['as'] },
@@ -100,6 +100,7 @@ export const languages = {
     knownExtensions: ['instructions.md'],
   },
   cpp: { ids: 'cpp', knownExtensions: ['cpp'] },
+  cql: { ids: 'cql', knownExtensions: ['cql'] },
   crystal: { ids: 'crystal', knownExtensions: ['cr'] },
   csharp: { ids: 'csharp', knownExtensions: ['cs'] },
   css: {
@@ -327,6 +328,7 @@ export const languages = {
   julia: { ids: ['julia', 'juliamarkdown'], knownExtensions: ['jl'] },
   just: { ids: 'just', knownFilenames: ['justfile', 'Justfile'] },
   k: { ids: 'k', knownExtensions: ['k'] },
+  kdl: { ids: 'kdl', knownExtensions: ['kdl'] },
   kivy: { ids: 'kivy', knownExtensions: ['kv'] },
   kos: { ids: 'kos', knownExtensions: ['ks'] },
   kotlin: { ids: ['kotlin', 'kotlinscript'], knownExtensions: ['kt'] },
@@ -420,11 +422,12 @@ export const languages = {
   mvtjs: { ids: 'mvtjs', knownExtensions: ['mvt'] },
   mxml: { ids: 'mxml', knownExtensions: ['mxml'] },
   nearley: { ids: 'nearley', knownExtensions: ['ne'] },
-  nextflow: { ids: 'nextflow', knownExtensions: ['nf'] },
+  nextflow: { ids: 'nextflow', knownExtensions: ['nf', 'nf.test'] },
   nginx: { ids: ['nginx'], knownExtensions: ['nginx'] },
   nim: { ids: 'nim', knownExtensions: ['nim'] },
   nimble: { ids: 'nimble', knownExtensions: ['nimble'] },
   nix: { ids: 'nix', knownExtensions: ['nix'] },
+  noir: { ids: 'noir', knownExtensions: ['nr'] },
   nsis: { ids: ['nsis', 'nfl', 'nsl', 'bridlensis'], knownExtensions: ['nsi'] },
   nunjucks: { ids: 'nunjucks', knownExtensions: ['nunjucks'] },
   nushell: { ids: 'nushell', knownExtensions: ['nu'] },
@@ -484,11 +487,7 @@ export const languages = {
   },
   plaintext: { ids: ['plaintext', 'vim-help'], knownExtensions: ['txt'] },
   platformio: {
-    ids: [
-      'platformio-debug.disassembly',
-      'platformio-debug.memoryview',
-      'platformio-debug.asm',
-    ],
+    ids: ['platformio-debug.disassembly', 'platformio-debug.memoryview'],
     knownExtensions: ['dbgasm'],
   },
   plsql: {
@@ -748,4 +747,4 @@ export const languages = {
   yarnlock: { ids: 'yarnlock', knownFilenames: ['yarn.lock'] },
   zig: { ids: 'zig', knownExtensions: ['zig'] },
   zip: { ids: 'zip', knownExtensions: ['zip'] },
-} satisfies Record<string, ILanguage>;
+} satisfies Record<string, Language>;

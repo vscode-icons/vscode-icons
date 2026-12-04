@@ -1,47 +1,49 @@
 import type {
-  IConfigManager,
-  IProjectAutoDetectionManager,
-  IVSCodeManager,
-} from '../../src/models';
+  ConfigManagerContract,
+  ProjectAutoDetectionManagerContract,
+  VSCodeManagerContract,
+} from '../../src/types';
 
 import { expect } from 'chai';
 import * as sinon from 'sinon';
 
-import * as fsAsync from '../../src/common/fsAsync';
 import { ConfigManager } from '../../src/configuration/configManager';
 import { ManifestReader } from '../../src/iconsManifest';
-import { LangResourceKeys, Projects } from '../../src/models';
 import { ProjectAutoDetectionManager } from '../../src/pad/projectAutoDetectionManager';
+import * as enums from '../../src/types/enums';
 import { Utils } from '../../src/utils';
 import { VSCodeManager } from '../../src/vscode/vscodeManager';
 import { vsicons } from '../fixtures/vsicons';
 
-describe('ProjectAutoDetectionManager: NestJS project tests', function () {
+describe('ProjectAutoDetectionManagerContract: NestJS project tests', function () {
   context('ensures that', function () {
     let sandbox: sinon.SinonSandbox;
-    let configManagerStub: sinon.SinonStubbedInstance<IConfigManager>;
-    let vscodeManagerStub: sinon.SinonStubbedInstance<IVSCodeManager>;
+    let configManagerStub: sinon.SinonStubbedInstance<ConfigManagerContract>;
+    let vscodeManagerStub: sinon.SinonStubbedInstance<VSCodeManagerContract>;
     let findFilesStub: sinon.SinonStub;
+    let workspaceReadFileStub: sinon.SinonStub;
     let getPresetStub: sinon.SinonStub;
     let parseJSONStub: sinon.SinonStub;
-    let padManager: IProjectAutoDetectionManager;
+    let padManager: ProjectAutoDetectionManagerContract;
 
     beforeEach(() => {
       sandbox = sinon.createSandbox();
 
       configManagerStub =
-        sandbox.createStubInstance<IConfigManager>(ConfigManager);
+        sandbox.createStubInstance<ConfigManagerContract>(ConfigManager);
 
       sandbox.stub(configManagerStub, 'vsicons').get(() => vsicons);
       // eslint-disable-next-line @typescript-eslint/unbound-method
       getPresetStub = configManagerStub.getPreset;
 
       vscodeManagerStub =
-        sandbox.createStubInstance<IVSCodeManager>(VSCodeManager);
+        sandbox.createStubInstance<VSCodeManagerContract>(VSCodeManager);
 
       findFilesStub = sandbox.stub();
+      workspaceReadFileStub = sandbox.stub();
       sandbox.stub(vscodeManagerStub, 'workspace').get(() => ({
         findFiles: findFilesStub,
+        fs: { readFile: workspaceReadFileStub },
       }));
 
       padManager = new ProjectAutoDetectionManager(
@@ -58,15 +60,64 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
     });
 
     context('when detection is enabled', function () {
-      let readFileAsyncStub: sinon.SinonStub;
       let iconsDisabledStub: sinon.SinonStub;
       let packageJsonPath = 'package.json';
 
       beforeEach(function () {
         vsicons.projectDetection.disableDetect = false;
         findFilesStub.resolves([{ fsPath: packageJsonPath }]);
-        readFileAsyncStub = sandbox.stub(fsAsync, 'readFileAsync');
         iconsDisabledStub = sandbox.stub(ManifestReader, 'iconsDisabled');
+      });
+
+      context(`detects a NestJS project from config files`, function () {
+        it('nest-cli.json', async function () {
+          const nestConfigPath = '/workspace/nest-cli.json';
+          findFilesStub.resolves([{ fsPath: nestConfigPath }]);
+          getPresetStub.returns({ workspaceValue: undefined });
+          iconsDisabledStub.resolves(true);
+
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
+          const firstResult = res[0];
+
+          expect(workspaceReadFileStub.called).to.be.false;
+          expect(firstResult).to.be.an('object');
+          expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(5);
+          expect(firstResult).to.have.all.keys(
+            'apply',
+            'project',
+            'conflictingProjects',
+            'langResourceKey',
+            'value',
+          );
+          expect(firstResult).ownProperty('apply').to.be.true;
+          expect(firstResult)
+            .ownProperty('project')
+            .to.equal(enums.Projects.nestjs);
+          expect(firstResult).ownProperty('conflictingProjects').to.be.empty;
+          expect(firstResult)
+            .ownProperty('langResourceKey')
+            .to.equal(enums.LangResourceKeys.nestDetected);
+          expect(firstResult).ownProperty('value').to.be.true;
+        });
+
+        it('does not match a config filename suffix', async function () {
+          findFilesStub.resolves([{ fsPath: '/workspace/my-nest-cli.json' }]);
+          iconsDisabledStub.resolves(true);
+
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
+          const firstResult = res[0];
+
+          expect(firstResult).to.have.property('apply', false);
+          expect(workspaceReadFileStub.called).to.be.false;
+        });
       });
 
       context(`detects a 'package.json' file`, function () {
@@ -78,13 +129,18 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.nestjs]);
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
           expect(
-            readFileAsyncStub.calledOnceWithExactly(packageJsonPath, 'utf8'),
+            workspaceReadFileStub.calledOnceWithExactly({
+              fsPath: packageJsonPath,
+            }),
           ).to.be.true;
-          expect(res).to.be.an('array');
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
           expect(firstResult).to.have.all.keys('apply').and.ownProperty('apply')
@@ -98,13 +154,18 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.nestjs]);
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
           expect(
-            readFileAsyncStub.calledOnceWithExactly(packageJsonPath, 'utf8'),
+            workspaceReadFileStub.calledOnceWithExactly({
+              fsPath: packageJsonPath,
+            }),
           ).to.be.true;
-          expect(res).to.be.an('array');
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
           expect(firstResult).to.have.all.keys('apply').and.ownProperty('apply')
@@ -113,17 +174,63 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
       });
 
       context(`detects a NestJS project from`, function () {
+        it('a later package.json after an unrelated one', async function () {
+          const workspacePackageJsonPath = '/workspace/package.json';
+          const appPackageJsonPath = '/workspace/apps/api/package.json';
+          findFilesStub.resolves([
+            { fsPath: workspacePackageJsonPath },
+            { fsPath: appPackageJsonPath },
+          ]);
+          parseJSONStub
+            .onFirstCall()
+            .returns({ name: 'workspace' })
+            .onSecondCall()
+            .returns({ dependencies: { '@nestjs/core': '1.0.0' } });
+          getPresetStub.returns({ workspaceValue: true });
+          iconsDisabledStub.resolves(true);
+
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
+          const firstResult = res[0];
+
+          expect(firstResult).to.have.property('apply', true);
+          expect(firstResult).to.have.property(
+            'project',
+            enums.Projects.nestjs,
+          );
+          expect(workspaceReadFileStub.calledTwice).to.be.true;
+          expect(
+            workspaceReadFileStub.firstCall.calledWithExactly({
+              fsPath: workspacePackageJsonPath,
+            }),
+          ).to.be.true;
+          expect(
+            workspaceReadFileStub.secondCall.calledWithExactly({
+              fsPath: appPackageJsonPath,
+            }),
+          ).to.be.true;
+        });
+
         it('dependencies', async function () {
           parseJSONStub.returns({ dependencies: { '@nestjs/core': '1.0.0' } });
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.nestjs]);
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
-          expect(readFileAsyncStub.calledWithExactly(packageJsonPath, 'utf8'))
-            .to.be.true;
-          expect(res).to.be.an('array');
+          expect(
+            workspaceReadFileStub.calledWithExactly({
+              fsPath: packageJsonPath,
+            }),
+          ).to.be.true;
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(5);
           expect(firstResult).to.have.all.keys(
@@ -134,11 +241,13 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
             'value',
           );
           expect(firstResult).ownProperty('apply').to.be.true;
-          expect(firstResult).ownProperty('project').to.equal(Projects.nestjs);
+          expect(firstResult)
+            .ownProperty('project')
+            .to.equal(enums.Projects.nestjs);
           expect(firstResult).ownProperty('conflictingProjects').to.be.empty;
           expect(firstResult)
             .ownProperty('langResourceKey')
-            .to.equal(LangResourceKeys.nestDetected);
+            .to.equal(enums.LangResourceKeys.nestDetected);
           expect(firstResult).ownProperty('value').to.be.true;
         });
 
@@ -149,12 +258,18 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.nestjs]);
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
-          expect(readFileAsyncStub.calledWithExactly(packageJsonPath, 'utf8'))
-            .to.be.true;
-          expect(res).to.be.an('array');
+          expect(
+            workspaceReadFileStub.calledWithExactly({
+              fsPath: packageJsonPath,
+            }),
+          ).to.be.true;
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(5);
           expect(firstResult).to.have.all.keys(
@@ -165,11 +280,13 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
             'value',
           );
           expect(firstResult).ownProperty('apply').to.be.true;
-          expect(firstResult).ownProperty('project').to.equal(Projects.nestjs);
+          expect(firstResult)
+            .ownProperty('project')
+            .to.equal(enums.Projects.nestjs);
           expect(firstResult).ownProperty('conflictingProjects').to.be.empty;
           expect(firstResult)
             .ownProperty('langResourceKey')
-            .to.equal(LangResourceKeys.nestDetected);
+            .to.equal(enums.LangResourceKeys.nestDetected);
           expect(firstResult).ownProperty('value').to.be.true;
         });
       });
@@ -183,12 +300,16 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.nestjs]);
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
-          expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8')).to
-            .be.true;
-          expect(res).to.be.an('array');
+          expect(
+            workspaceReadFileStub.calledOnceWith({ fsPath: packageJsonPath }),
+          ).to.be.true;
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
           expect(firstResult).to.have.all.keys('apply').and.ownProperty('apply')
@@ -199,12 +320,16 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.nestjs]);
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
-          expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8')).to
-            .be.true;
-          expect(res).to.be.an('array');
+          expect(
+            workspaceReadFileStub.calledOnceWith({ fsPath: packageJsonPath }),
+          ).to.be.true;
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
           expect(firstResult).to.have.all.keys('apply').and.ownProperty('apply')
@@ -223,13 +348,18 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.nestjs]);
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
           expect(
-            readFileAsyncStub.calledOnceWithExactly(packageJsonPath, 'utf8'),
+            workspaceReadFileStub.calledOnceWithExactly({
+              fsPath: packageJsonPath,
+            }),
           ).to.be.true;
-          expect(res).to.be.an('array');
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
           expect(firstResult).to.have.all.keys('apply').and.ownProperty('apply')
@@ -241,13 +371,18 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.nestjs]);
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
           expect(
-            readFileAsyncStub.calledOnceWithExactly(packageJsonPath, 'utf8'),
+            workspaceReadFileStub.calledOnceWithExactly({
+              fsPath: packageJsonPath,
+            }),
           ).to.be.true;
-          expect(res).to.be.an('array');
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
           expect(firstResult).to.have.all.keys('apply').and.ownProperty('apply')
@@ -259,13 +394,18 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.nestjs]);
+          const res = await padManager.detectProjects([enums.Projects.nestjs]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
           expect(
-            readFileAsyncStub.calledOnceWithExactly(packageJsonPath, 'utf8'),
+            workspaceReadFileStub.calledOnceWithExactly({
+              fsPath: packageJsonPath,
+            }),
           ).to.be.true;
-          expect(res).to.be.an('array');
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
           expect(firstResult).to.have.all.keys('apply').and.ownProperty('apply')
@@ -281,12 +421,18 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
           getPresetStub.returns({ workspaceValue: undefined });
           iconsDisabledStub.resolves(true);
 
-          const res = await padManager.detectProjects([Projects.angularjs]);
+          const res = await padManager.detectProjects([
+            enums.Projects.angularjs,
+          ]);
+
+          expect(res).to.be.an('array');
+          expect(res).to.not.be.empty;
+
           const firstResult = res[0];
 
-          expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8')).to
-            .be.true;
-          expect(res).to.be.an('array');
+          expect(
+            workspaceReadFileStub.calledOnceWith({ fsPath: packageJsonPath }),
+          ).to.be.true;
           expect(firstResult).to.be.an('object');
           expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
           expect(firstResult).to.have.all.keys('apply').and.ownProperty('apply')
@@ -307,12 +453,20 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               getPresetStub.returns({ workspaceValue: true });
               iconsDisabledStub.resolves(true);
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8'))
-                .to.be.true;
-              expect(res).to.be.an('array');
+              expect(
+                workspaceReadFileStub.calledOnceWith({
+                  fsPath: packageJsonPath,
+                }),
+              ).to.be.true;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(5);
               expect(firstResult).to.have.all.keys(
@@ -325,12 +479,12 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               expect(firstResult).ownProperty('apply').to.be.true;
               expect(firstResult)
                 .ownProperty('project')
-                .to.equal(Projects.nestjs);
+                .to.equal(enums.Projects.nestjs);
               expect(firstResult).ownProperty('conflictingProjects').to.be
                 .empty;
               expect(firstResult)
                 .ownProperty('langResourceKey')
-                .to.equal(LangResourceKeys.nonNestDetectedPresetTrue);
+                .to.equal(enums.LangResourceKeys.nonNestDetectedPresetTrue);
               expect(firstResult).ownProperty('value').to.be.true;
             });
 
@@ -338,13 +492,20 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               getPresetStub.returns({ workspaceValue: undefined });
               iconsDisabledStub.resolves(true);
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
               expect(
-                readFileAsyncStub.calledWithExactly(packageJsonPath, 'utf8'),
+                workspaceReadFileStub.calledWithExactly({
+                  fsPath: packageJsonPath,
+                }),
               ).to.be.true;
-              expect(res).to.be.an('array');
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(5);
               expect(firstResult).to.have.all.keys(
@@ -357,12 +518,12 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               expect(firstResult).ownProperty('apply').to.be.true;
               expect(firstResult)
                 .ownProperty('project')
-                .to.equal(Projects.nestjs);
+                .to.equal(enums.Projects.nestjs);
               expect(firstResult).ownProperty('conflictingProjects').to.be
                 .empty;
               expect(firstResult)
                 .ownProperty('langResourceKey')
-                .to.equal(LangResourceKeys.nestDetected);
+                .to.equal(enums.LangResourceKeys.nestDetected);
               expect(firstResult).ownProperty('value').to.be.true;
             });
           });
@@ -376,12 +537,20 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               getPresetStub.returns({ workspaceValue: true });
               iconsDisabledStub.resolves(true);
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8'))
-                .to.be.true;
-              expect(res).to.be.an('array');
+              expect(
+                workspaceReadFileStub.calledOnceWith({
+                  fsPath: packageJsonPath,
+                }),
+              ).to.be.true;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(5);
               expect(firstResult).to.have.all.keys(
@@ -394,12 +563,12 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               expect(firstResult).ownProperty('apply').to.be.true;
               expect(firstResult)
                 .ownProperty('project')
-                .to.equal(Projects.nestjs);
+                .to.equal(enums.Projects.nestjs);
               expect(firstResult).ownProperty('conflictingProjects').to.be
                 .empty;
               expect(firstResult)
                 .ownProperty('langResourceKey')
-                .to.equal(LangResourceKeys.nonNestDetectedPresetTrue);
+                .to.equal(enums.LangResourceKeys.nonNestDetectedPresetTrue);
               expect(firstResult).ownProperty('value').to.be.true;
             });
           });
@@ -417,12 +586,20 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               getPresetStub.returns({ workspaceValue: false });
               iconsDisabledStub.resolves(false);
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8'))
-                .to.be.true;
-              expect(res).to.be.an('array');
+              expect(
+                workspaceReadFileStub.calledOnceWith({
+                  fsPath: packageJsonPath,
+                }),
+              ).to.be.true;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(5);
               expect(firstResult).to.have.all.keys(
@@ -435,12 +612,12 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               expect(firstResult).ownProperty('apply').to.be.true;
               expect(firstResult)
                 .ownProperty('project')
-                .to.equal(Projects.nestjs);
+                .to.equal(enums.Projects.nestjs);
               expect(firstResult).ownProperty('conflictingProjects').to.be
                 .empty;
               expect(firstResult)
                 .ownProperty('langResourceKey')
-                .to.equal(LangResourceKeys.nestDetectedPresetFalse);
+                .to.equal(enums.LangResourceKeys.nestDetectedPresetFalse);
               expect(firstResult).ownProperty('value').to.be.false;
             });
 
@@ -448,12 +625,20 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               getPresetStub.returns({ workspaceValue: undefined });
               iconsDisabledStub.resolves(false);
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8'))
-                .to.be.true;
-              expect(res).to.be.an('array');
+              expect(
+                workspaceReadFileStub.calledOnceWith({
+                  fsPath: packageJsonPath,
+                }),
+              ).to.be.true;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(5);
               expect(firstResult).to.have.all.keys(
@@ -466,12 +651,12 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               expect(firstResult).ownProperty('apply').to.be.true;
               expect(firstResult)
                 .ownProperty('project')
-                .to.equal(Projects.nestjs);
+                .to.equal(enums.Projects.nestjs);
               expect(firstResult).ownProperty('conflictingProjects').to.be
                 .empty;
               expect(firstResult)
                 .ownProperty('langResourceKey')
-                .to.equal(LangResourceKeys.nonNestDetected);
+                .to.equal(enums.LangResourceKeys.nonNestDetected);
               expect(firstResult).ownProperty('value').to.be.false;
             });
           });
@@ -487,12 +672,20 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               getPresetStub.returns({ workspaceValue: false });
               iconsDisabledStub.resolves(false);
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8'))
-                .to.be.true;
-              expect(res).to.be.an('array');
+              expect(
+                workspaceReadFileStub.calledOnceWith({
+                  fsPath: packageJsonPath,
+                }),
+              ).to.be.true;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(5);
               expect(firstResult).to.have.all.keys(
@@ -505,12 +698,12 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               expect(firstResult).ownProperty('apply').to.be.true;
               expect(firstResult)
                 .ownProperty('project')
-                .to.equal(Projects.nestjs);
+                .to.equal(enums.Projects.nestjs);
               expect(firstResult).ownProperty('conflictingProjects').to.be
                 .empty;
               expect(firstResult)
                 .ownProperty('langResourceKey')
-                .to.equal(LangResourceKeys.nestDetectedPresetFalse);
+                .to.equal(enums.LangResourceKeys.nestDetectedPresetFalse);
               expect(firstResult).ownProperty('value').to.be.false;
             });
           });
@@ -533,11 +726,16 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
             it(`preset is 'true'`, async function () {
               getPresetStub.returns({ workspaceValue: true });
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.called).to.be.false;
-              expect(res).to.be.an('array');
+              expect(workspaceReadFileStub.called).to.be.false;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
               expect(firstResult)
@@ -548,12 +746,20 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
             it(`preset is 'undefined'`, async function () {
               getPresetStub.returns({ workspaceValue: undefined });
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8'))
-                .to.be.true;
-              expect(res).to.be.an('array');
+              expect(
+                workspaceReadFileStub.calledOnceWith({
+                  fsPath: packageJsonPath,
+                }),
+              ).to.be.true;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
               expect(firstResult)
@@ -570,11 +776,16 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
             it(`preset is 'true'`, async function () {
               getPresetStub.returns({ workspaceValue: true });
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.called).to.be.false;
-              expect(res).to.be.an('array');
+              expect(workspaceReadFileStub.called).to.be.false;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
               expect(firstResult)
@@ -597,11 +808,16 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
             it(`preset is 'false'`, async function () {
               getPresetStub.returns({ workspaceValue: false });
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.called).to.be.false;
-              expect(res).to.be.an('array');
+              expect(workspaceReadFileStub.called).to.be.false;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
               expect(firstResult)
@@ -612,12 +828,20 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
             it(`preset is 'undefined'`, async function () {
               getPresetStub.returns({ workspaceValue: undefined });
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.calledOnceWith(packageJsonPath, 'utf8'))
-                .to.be.true;
-              expect(res).to.be.an('array');
+              expect(
+                workspaceReadFileStub.calledOnceWith({
+                  fsPath: packageJsonPath,
+                }),
+              ).to.be.true;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
               expect(firstResult)
@@ -636,11 +860,16 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
             it(`preset is 'false'`, async function () {
               getPresetStub.returns({ workspaceValue: false });
 
-              const res = await padManager.detectProjects([Projects.nestjs]);
+              const res = await padManager.detectProjects([
+                enums.Projects.nestjs,
+              ]);
+
+              expect(res).to.be.an('array');
+              expect(res).to.not.be.empty;
+
               const firstResult = res[0];
 
-              expect(readFileAsyncStub.called).to.be.false;
-              expect(res).to.be.an('array');
+              expect(workspaceReadFileStub.called).to.be.false;
               expect(firstResult).to.be.an('object');
               expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
               expect(firstResult)
@@ -664,11 +893,16 @@ describe('ProjectAutoDetectionManager: NestJS project tests', function () {
               .returns({ workspaceValue: undefined });
             iconsDisabledStub.onSecondCall().resolves(false).resolves(true);
 
-            const res = await padManager.detectProjects([Projects.nestjs]);
+            const res = await padManager.detectProjects([
+              enums.Projects.nestjs,
+            ]);
+
+            expect(res).to.be.an('array');
+            expect(res).to.not.be.empty;
+
             const firstResult = res[0];
 
             expect(iconsDisabledStub.callCount).to.be.equal(1);
-            expect(res).to.be.an('array');
             expect(firstResult).to.be.an('object');
             expect(Reflect.ownKeys(firstResult)).to.have.lengthOf(1);
             expect(firstResult)

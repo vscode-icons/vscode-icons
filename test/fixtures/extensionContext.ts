@@ -1,9 +1,9 @@
-import type { IVSCodeExtensionContext, IVSCodeMemento } from '../../src/models';
+import type { VSCodeExtensionContext } from '../../src/types';
 
-export const context: IVSCodeExtensionContext = {
+export const context = {
   extensionPath: undefined,
-  globalState: {} as IVSCodeMemento,
+  globalState: {},
   storagePath: undefined,
   subscriptions: [],
-  workspaceState: {} as IVSCodeMemento,
-};
+  workspaceState: {},
+} as unknown as VSCodeExtensionContext;

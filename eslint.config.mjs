@@ -56,6 +56,7 @@ export default defineConfig(
         {
           allow: [
             '_watch',
+            '_default',
             '_file',
             '_file_light',
             '_folder',
@@ -151,10 +152,12 @@ export default defineConfig(
         {
           selector: 'interface',
           format: ['PascalCase'],
-          prefix: ['I'],
         },
       ],
-      '@typescript-eslint/no-empty-function': 'error',
+      '@typescript-eslint/no-empty-function': [
+        'error',
+        { allow: ['private-constructors'] },
+      ],
       '@typescript-eslint/no-require-imports': 'off',
       '@typescript-eslint/no-shadow': 'error',
       '@typescript-eslint/no-use-before-define': 'error',
@@ -165,6 +168,23 @@ export default defineConfig(
         'error',
         {
           allow: ['private'],
+        },
+      ],
+    },
+  },
+  {
+    files: ['**/*.ts'],
+    ignores: ['**/*.test.ts'],
+    rules: {
+      '@typescript-eslint/explicit-function-return-type': [
+        'error',
+        {
+          allowExpressions: false,
+          allowTypedFunctionExpressions: false,
+          allowHigherOrderFunctions: false,
+          allowConciseArrowFunctionExpressionsStartingWithVoid: false,
+          allowDirectConstAssertionInArrowFunctions: false,
+          allowIIFEs: false,
         },
       ],
     },
@@ -198,6 +218,43 @@ export default defineConfig(
       'src/iconsManifest/supportedFolders.ts',
     ],
     rules: {
+      'perfectionist/sort-objects': [
+        'error',
+        {
+          customGroups: [
+            { elementNamePattern: '^icon$', groupName: 'icon' },
+            { elementNamePattern: '^extensions$', groupName: 'extensions' },
+            {
+              elementNamePattern: '^filenamesGlob$',
+              groupName: 'filenamesGlob',
+            },
+            {
+              elementNamePattern: '^extensionsGlob$',
+              groupName: 'extensionsGlob',
+            },
+            { elementNamePattern: '^filename$', groupName: 'filename' },
+            { elementNamePattern: '^languages$', groupName: 'languages' },
+            { elementNamePattern: '^light$', groupName: 'light' },
+            { elementNamePattern: '^disabled$', groupName: 'disabled' },
+          ],
+          groups: [
+            'icon',
+            'extensions',
+            'filenamesGlob',
+            'extensionsGlob',
+            'filename',
+            'languages',
+            'light',
+            'disabled',
+          ],
+          newlinesBetween: 0,
+          newlinesInside: 0,
+          useConfigurationIf: {
+            matchesAstSelector:
+              'Property[key.name="supported"] > ArrayExpression > ObjectExpression',
+          },
+        },
+      ],
       // Entries start with `icon`, so sorting by element text sorts by icon name.
       'perfectionist/sort-arrays': [
         'error',
@@ -220,6 +277,19 @@ export default defineConfig(
             matchesAstSelector:
               'VariableDeclarator[id.name="languages"] > ObjectExpression',
           },
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/**/index.ts'],
+    plugins: { perfectionist },
+    rules: {
+      'perfectionist/sort-exports': [
+        'error',
+        {
+          type: 'alphabetical',
+          order: 'asc',
         },
       ],
     },

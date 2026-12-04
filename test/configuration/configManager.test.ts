@@ -1,29 +1,28 @@
 import type {
-  IConfigManager,
-  IVSCodeManager,
-  IVSIcons,
-} from '../../src/models';
+  ConfigManagerContract,
+  VSCodeManagerContract,
+  VSIcons,
+} from '../../src/types';
 
 import os from 'os';
 import path from 'path';
 
 import { expect } from 'chai';
-import { cloneDeep } from 'lodash';
 import * as sinon from 'sinon';
 
 import { ErrorHandler } from '../../src/common/errorHandler';
 import * as fsAsync from '../../src/common/fsAsync';
 import { ConfigManager } from '../../src/configuration/configManager';
 import { constants } from '../../src/constants';
-import { ConfigurationTarget, PresetNames } from '../../src/models';
+import * as enums from '../../src/types/enums';
 import { Utils } from '../../src/utils';
 import { VSCodeManager } from '../../src/vscode/vscodeManager';
 import { vsicons } from '../fixtures/vsicons';
 
-describe('ConfigManager: tests', function () {
+describe('ConfigManagerContract: tests', function () {
   context('ensures that', function () {
     let sandbox: sinon.SinonSandbox;
-    let vscodeManagerStub: sinon.SinonStubbedInstance<IVSCodeManager>;
+    let vscodeManagerStub: sinon.SinonStubbedInstance<VSCodeManagerContract>;
     let readdirAsyncStub: sinon.SinonStub;
     let envStub: sinon.SinonStub;
     let updateFileStub: sinon.SinonStub;
@@ -34,14 +33,17 @@ describe('ConfigManager: tests', function () {
     let inspectStub: sinon.SinonStub;
     let updateStub: sinon.SinonStub;
     let pathUnixJoinStub: sinon.SinonStub;
-    let vsiconsClone: IVSIcons;
-    let configManager: IConfigManager;
+    let vsiconsClone: VSIcons;
+    let configManager: ConfigManagerContract;
     let splitter: (content: string) => string[];
 
     beforeEach(function () {
       sandbox = sinon.createSandbox();
-
-      readdirAsyncStub = sandbox.stub(fsAsync, 'readdirAsync');
+      readdirAsyncStub = (() => {
+        const stub = sandbox.stub();
+        sandbox.stub(fsAsync, 'readdirAsync').get(() => stub);
+        return stub;
+      })();
       envStub = sandbox.stub(process, 'env');
       logErrorStub = sandbox.stub(ErrorHandler, 'logError');
       updateFileStub = sandbox.stub(Utils, 'updateFile');
@@ -57,7 +59,7 @@ describe('ConfigManager: tests', function () {
       });
 
       vscodeManagerStub =
-        sandbox.createStubInstance<IVSCodeManager>(VSCodeManager);
+        sandbox.createStubInstance<VSCodeManagerContract>(VSCodeManager);
 
       getStub = sandbox.stub();
       inspectStub = sandbox.stub().returns({
@@ -65,9 +67,9 @@ describe('ConfigManager: tests', function () {
         workspaceValue: undefined,
       });
       updateStub = sandbox.stub().resolves();
-      vsiconsClone = cloneDeep(vsicons);
+      vsiconsClone = structuredClone(vsicons);
       getConfigurationStub = sandbox.stub().returns({
-        vsicons: vsiconsClone,
+        ...vsiconsClone,
         get: getStub,
         inspect: inspectStub,
         update: updateStub,
@@ -1057,47 +1059,15 @@ describe('ConfigManager: tests', function () {
     });
 
     context(`function 'updateVSIconsConfigState'`, function () {
-      let supportsThemesReloadStub: sinon.SinonStub;
+      it(`updates the initial configuration state`, function () {
+        // @ts-ignore
+        const initConfig = configManager.initVSIconsConfig as VSIcons;
+        vsiconsClone.presets.angular = true;
 
-      beforeEach(function () {
-        supportsThemesReloadStub = sandbox.stub(
-          vscodeManagerStub,
-          'supportsThemesReload',
-        );
-      });
+        configManager.updateVSIconsConfigState();
 
-      context(`when editor supports themes reload`, function () {
-        beforeEach(function () {
-          supportsThemesReloadStub.value(true);
-        });
-
-        it(`updates the initial configuration state`, function () {
-          // @ts-ignore
-          const initConfig = configManager.initVSIconsConfig as IVSIcons;
-          vsiconsClone.presets.angular = true;
-
-          configManager.updateVSIconsConfigState();
-
-          // @ts-ignore
-          expect(configManager.initVSIconsConfig).to.not.be.eql(initConfig);
-        });
-      });
-
-      context(`when editor does NOT support themes reload`, function () {
-        beforeEach(function () {
-          supportsThemesReloadStub.value(false);
-        });
-
-        it(`does NOT update the initial configuration state`, function () {
-          // @ts-ignore
-          const initConfig = configManager.initVSIconsConfig as IVSIcons;
-          vsiconsClone.presets.angular = true;
-
-          configManager.updateVSIconsConfigState();
-
-          // @ts-ignore
-          expect(configManager.initVSIconsConfig).to.be.eql(initConfig);
-        });
+        // @ts-ignore
+        expect(configManager.initVSIconsConfig).to.not.be.eql(initConfig);
       });
     });
 
@@ -1219,6 +1189,7 @@ describe('ConfigManager: tests', function () {
 
     context(`function 'getIconTheme'`, function () {
       it(`returns the icon theme setting`, function () {
+        getStub.resetHistory();
         getStub.returns(constants.vsicons.name);
 
         expect(configManager.getIconTheme()).to.equal(constants.vsicons.name);
@@ -1227,6 +1198,7 @@ describe('ConfigManager: tests', function () {
       });
 
       it(`returns 'undefined' if the icon theme setting does NOT exists`, function () {
+        getStub.resetHistory();
         getStub.returns(undefined);
 
         expect(configManager.getIconTheme()).to.be.undefined;
@@ -1238,7 +1210,7 @@ describe('ConfigManager: tests', function () {
     context(`function 'getPreset'`, function () {
       it(`returns the preset setting`, function () {
         const expected = {
-          key: PresetNames[PresetNames.hideFolders],
+          key: enums.PresetNames[enums.PresetNames.hideFolders],
           defaultValue: false,
           globalValue: undefined,
           workspaceValue: undefined,
@@ -1248,13 +1220,13 @@ describe('ConfigManager: tests', function () {
 
         expect(
           configManager.getPreset<boolean>(
-            PresetNames[PresetNames.hideFolders],
+            enums.PresetNames[enums.PresetNames.hideFolders],
           ),
         ).to.eql(expected);
         expect(
           inspectStub
             .getCall(2)
-            .calledWith(PresetNames[PresetNames.hideFolders]),
+            .calledWith(enums.PresetNames[enums.PresetNames.hideFolders]),
         ).to.be.true;
       });
 
@@ -1274,7 +1246,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.dontShowNewVersionMessageSetting,
             true,
-            ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1286,7 +1258,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.dontShowNewVersionMessageSetting,
             false,
-            ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1302,7 +1274,7 @@ describe('ConfigManager: tests', function () {
             updateStub.calledOnceWith(
               constants.vsicons.dontShowConfigManuallyChangedMessageSetting,
               true,
-              ConfigurationTarget.Global,
+              enums.VSCodeConfigurationTarget.Global,
             ),
           ).to.be.true;
         });
@@ -1314,7 +1286,7 @@ describe('ConfigManager: tests', function () {
             updateStub.calledOnceWith(
               constants.vsicons.dontShowConfigManuallyChangedMessageSetting,
               false,
-              ConfigurationTarget.Global,
+              enums.VSCodeConfigurationTarget.Global,
             ),
           ).to.be.true;
         });
@@ -1329,7 +1301,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.projectDetectionAutoReloadSetting,
             true,
-            ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1341,7 +1313,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.projectDetectionAutoReloadSetting,
             false,
-            ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1355,7 +1327,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.projectDetectionDisableDetectSetting,
             true,
-            ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1367,7 +1339,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vsicons.projectDetectionDisableDetectSetting,
             false,
-            ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1381,7 +1353,7 @@ describe('ConfigManager: tests', function () {
           updateStub.calledOnceWith(
             constants.vscode.iconThemeSetting,
             constants.extension.name,
-            ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1392,9 +1364,9 @@ describe('ConfigManager: tests', function () {
         inspectStub.returns({ defaultValue: false });
 
         await configManager.updatePreset(
-          PresetNames[PresetNames.tsOfficial],
+          enums.PresetNames[enums.PresetNames.tsOfficial],
           true,
-          ConfigurationTarget.Global,
+          enums.VSCodeConfigurationTarget.Global,
         );
 
         expect(
@@ -1402,17 +1374,17 @@ describe('ConfigManager: tests', function () {
             .getCall(2)
             .calledWith(
               `${constants.vsicons.presets.fullname}.${
-                PresetNames[PresetNames.tsOfficial]
+                enums.PresetNames[enums.PresetNames.tsOfficial]
               }`,
             ),
         ).to.be.true;
         expect(
           updateStub.calledOnceWith(
             `${constants.vsicons.presets.fullname}.${
-              PresetNames[PresetNames.tsOfficial]
+              enums.PresetNames[enums.PresetNames.tsOfficial]
             }`,
             true,
-            ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1421,9 +1393,9 @@ describe('ConfigManager: tests', function () {
         inspectStub.returns({ defaultValue: false });
 
         await configManager.updatePreset(
-          PresetNames[PresetNames.jsOfficial],
+          enums.PresetNames[enums.PresetNames.jsOfficial],
           false,
-          ConfigurationTarget.Global,
+          enums.VSCodeConfigurationTarget.Global,
         );
 
         expect(
@@ -1431,17 +1403,17 @@ describe('ConfigManager: tests', function () {
             .getCall(2)
             .calledWith(
               `${constants.vsicons.presets.fullname}.${
-                PresetNames[PresetNames.jsOfficial]
+                enums.PresetNames[enums.PresetNames.jsOfficial]
               }`,
             ),
         ).to.be.true;
         expect(
           updateStub.calledOnceWith(
             `${constants.vsicons.presets.fullname}.${
-              PresetNames[PresetNames.jsOfficial]
+              enums.PresetNames[enums.PresetNames.jsOfficial]
             }`,
             undefined,
-            ConfigurationTarget.Global,
+            enums.VSCodeConfigurationTarget.Global,
           ),
         ).to.be.true;
       });
@@ -1450,9 +1422,9 @@ describe('ConfigManager: tests', function () {
         inspectStub.returns({ defaultValue: false });
 
         await configManager.updatePreset(
-          PresetNames[PresetNames.angular],
+          enums.PresetNames[enums.PresetNames.angular],
           false,
-          ConfigurationTarget.Workspace,
+          enums.VSCodeConfigurationTarget.Workspace,
         );
 
         expect(
@@ -1460,17 +1432,17 @@ describe('ConfigManager: tests', function () {
             .getCall(2)
             .calledWith(
               `${constants.vsicons.presets.fullname}.${
-                PresetNames[PresetNames.angular]
+                enums.PresetNames[enums.PresetNames.angular]
               }`,
             ),
         ).to.be.true;
         expect(
           updateStub.calledOnceWith(
             `${constants.vsicons.presets.fullname}.${
-              PresetNames[PresetNames.angular]
+              enums.PresetNames[enums.PresetNames.angular]
             }`,
             undefined,
-            ConfigurationTarget.Workspace,
+            enums.VSCodeConfigurationTarget.Workspace,
           ),
         ).to.be.true;
       });

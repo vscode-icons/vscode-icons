@@ -1,20 +1,31 @@
 import type {
-  IVSCode,
-  IVSCodeCommands,
-  IVSCodeEnv,
-  IVSCodeWindow,
-  IVSCodeWorkspace,
-} from '../../src/models';
+  VSCode,
+  VSCodeCommands,
+  VSCodeEnv,
+  VSCodeUriStatic,
+  VSCodeWindow,
+  VSCodeWorkspace,
+} from '../../src/types';
 
-const env: IVSCodeEnv = {} as IVSCodeEnv;
-const commands: IVSCodeCommands = {} as IVSCodeCommands;
-const window: IVSCodeWindow = {} as IVSCodeWindow;
-const workspace: IVSCodeWorkspace = {} as IVSCodeWorkspace;
+type Mutable<T> = {
+  -readonly [Key in keyof T]: T[Key];
+};
 
-export const vscode: IVSCode = {
-  env,
-  commands,
+interface VSCodeMutableExtension {
+  env: Mutable<VSCodeEnv>;
+  version: string;
+  workspace: Mutable<VSCodeWorkspace>;
+  Uri: VSCodeUriStatic;
+}
+
+export type TestVSCode = Pick<VSCode, 'commands' | 'window'> &
+  VSCodeMutableExtension;
+
+export const vscode: TestVSCode = {
+  env: {} as Mutable<VSCodeEnv>,
+  commands: {} as VSCodeCommands,
   version: '1.0.0',
-  window,
-  workspace,
+  window: {} as VSCodeWindow,
+  workspace: {} as Mutable<VSCodeWorkspace>,
+  Uri: {} as VSCodeUriStatic,
 };
