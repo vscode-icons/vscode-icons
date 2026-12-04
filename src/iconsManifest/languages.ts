@@ -192,7 +192,6 @@ export const languages = {
   esphome: { ids: 'esphome', knownExtensions: ['yaml'] },
   excel: { ids: 'excel', knownExtensions: ['xlsx'] },
   falcon: { ids: 'falcon', knownExtensions: ['falcon'] },
-  fastlane: { ids: 'fastlane', knownFilenames: ['Fastfile'] },
   fauna: { ids: 'fql', knownExtensions: ['fql'] },
   flatbuffers: { ids: 'flatbuffers', knownExtensions: ['fbs'] },
   fortran: {

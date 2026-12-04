@@ -1760,7 +1760,6 @@ export const extensions: FileCollection = {
       icon: 'fastfile',
       extensions: ['Fastfile'],
       filename: true,
-      languages: [languages.fastlane],
     },
     {
       icon: 'fastly',
