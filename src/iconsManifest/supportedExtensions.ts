@@ -1757,6 +1757,11 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'fastlane',
+      extensions: ['Fastfile', 'Appfile'],
+      filename: true,
+    },
+    {
       icon: 'fastly',
       extensions: ['fastly.toml'],
       filename: true,

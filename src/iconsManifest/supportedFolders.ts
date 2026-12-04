@@ -303,6 +303,10 @@ export const extensions: FolderCollection = {
       light: true,
     },
     {
+      icon: 'fastlane',
+      extensions: ['fastlane'],
+    },
+    {
       icon: 'favicon',
       extensions: ['favicon', 'favicons'],
     },
