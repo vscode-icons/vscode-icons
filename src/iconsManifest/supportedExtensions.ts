@@ -969,6 +969,13 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'contributing',
+      extensions: ['contributing', 'CONTRIBUTING'],
+      filenamesGlob: ['contributing', 'CONTRIBUTING'],
+      extensionsGlob: ['md', 'markdown', 'rst', 'txt'],
+      filename: true,
+    },
+    {
       icon: 'convex',
       extensions: ['convex.json', 'convex.config.js', 'convex.config.ts'],
       filename: true,
