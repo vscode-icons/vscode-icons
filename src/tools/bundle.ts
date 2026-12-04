@@ -5,7 +5,7 @@ import { constants } from '../constants';
 async function bundle(argv: string[]): Promise<void> {
   try {
     constants.environment.production = argv.some((arg: string): boolean =>
-      /release|production/.test(arg),
+      /^--(release|production)$/.test(arg),
     );
     await Bundler.bundleLangResources(
       './locale/lang',
@@ -14,6 +14,7 @@ async function bundle(argv: string[]): Promise<void> {
     await Bundler.copyPackageResources('./locale/package', '.');
   } catch (error: unknown) {
     ErrorHandler.logError(error);
+    process.exitCode = 1;
   }
 }
 
