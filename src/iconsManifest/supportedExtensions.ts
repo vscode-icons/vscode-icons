@@ -853,6 +853,12 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'codeofconduct',
+      filenamesGlob: ['code_of_conduct', 'CODE_OF_CONDUCT'],
+      extensionsGlob: ['md'],
+      filename: true,
+    },
+    {
       icon: 'codeowners',
       extensions: ['codeowners'],
       filename: true,
