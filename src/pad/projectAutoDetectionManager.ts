@@ -3,8 +3,6 @@ import type { PackageManifest } from '../types/package';
 
 import { basename } from 'path';
 
-import { isEmpty } from 'lodash';
-
 import { ErrorHandler } from '../common/errorHandler';
 import { constants } from '../constants';
 import { ManifestReader } from '../iconsManifest';
@@ -49,13 +47,17 @@ export class ProjectAutoDetectionManager
       const projectConfigFiles: string[] = projectsToSearch.flatMap(
         (project: enums.Projects): string[] => this.getConfigFilesOf(project),
       );
-      const filesToInclude: string = [
-        'package.json',
-        ...projectConfigFiles,
-      ].join(',');
+      const filesToInclude: string[] = ['package.json', ...projectConfigFiles];
+      const includePattern = `{${Array.from({ length: 5 })
+        .flatMap((_, depth: number): string[] =>
+          filesToInclude.map(
+            (file: string): string => `${'*/'.repeat(depth)}${file}`,
+          ),
+        )
+        .join(',')}}`;
       const results: types.VSCodeUri[] =
         await this.vscodeManager.workspace.findFiles(
-          `**/{${filesToInclude}}`,
+          includePattern,
           '**/node_modules/**',
         );
       return await this.detect(results, projects);
@@ -123,7 +125,7 @@ export class ProjectAutoDetectionManager
       results,
       project,
     );
-    const hasProjectInfo = !isEmpty(projectInfo);
+    const hasProjectInfo = !Utils.isEmpty(projectInfo);
     const enableIcons = iconsDisabled && (hasProjectInfo || preset === true);
     const disableIcons =
       !iconsDisabled && (!hasProjectInfo || preset === false);
@@ -176,7 +178,7 @@ export class ProjectAutoDetectionManager
           results,
           conflictProject,
         );
-        if (!isEmpty(info)) {
+        if (!Utils.isEmpty(info)) {
           projectInfos.push(conflictProject);
         }
       }
@@ -250,7 +252,7 @@ export class ProjectAutoDetectionManager
       const projectJson: PackageManifest =
         Utils.parseJSONSafe<PackageManifest>(content);
       const projectInfo = this.getInfo(projectJson, project);
-      if (!isEmpty(projectInfo)) {
+      if (!Utils.isEmpty(projectInfo)) {
         return projectInfo;
       }
     }
@@ -262,11 +264,14 @@ export class ProjectAutoDetectionManager
     const projectKey: string = Object.keys(enums.Projects).find(
       (key: string): boolean => enums.Projects[key] === project,
     );
-    return (
-      extensions.supported.find(
-        (ext: types.FileExtension): boolean => ext.icon === projectKey,
-      )?.extensions ?? []
-    );
+    return extensions.supported
+      .filter((ext: types.FileExtension): boolean => ext.icon === projectKey)
+      .flatMap((ext: types.FileExtension): string[] => [
+        ...(ext.extensions ?? []),
+        ...(ext.filenamesGlob && ext.extensionsGlob
+          ? Utils.combine(ext.filenamesGlob, ext.extensionsGlob)
+          : []),
+      ]);
   }
 
   private isConfigFileOf(project: enums.Projects, filePath: string): boolean {

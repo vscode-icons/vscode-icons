@@ -303,6 +303,10 @@ export const extensions: FolderCollection = {
       light: true,
     },
     {
+      icon: 'fastlane',
+      extensions: ['fastlane'],
+    },
+    {
       icon: 'favicon',
       extensions: ['favicon', 'favicons'],
     },
@@ -323,6 +327,10 @@ export const extensions: FolderCollection = {
       icon: 'fonts',
       extensions: ['fonts', 'font', 'fnt', 'webfonts'],
       light: true,
+    },
+    {
+      icon: 'forgejo',
+      extensions: ['.forgejo'],
     },
     {
       icon: 'frontcommerce',
@@ -351,7 +359,12 @@ export const extensions: FolderCollection = {
       extensions: ['.git', 'submodules', '.submodules'],
     },
     { icon: 'github', extensions: ['.github'] },
+    {
+      icon: 'githubactions',
+      extensions: ['workflows', 'workflow-templates', 'actions'],
+    },
     { icon: 'gitlab', extensions: ['.gitlab'] },
+    { icon: 'globals', extensions: ['globals', 'Globals'] },
     { icon: 'godot', extensions: ['godot', '.godot'] },
     {
       icon: 'gradle',
@@ -359,6 +372,7 @@ export const extensions: FolderCollection = {
       light: true,
     },
     { icon: 'graphql', extensions: ['graphql'] },
+    { icon: 'greptile', extensions: ['.greptile'] },
     { icon: 'grok', extensions: ['.grok'] },
     { icon: 'grunt', extensions: ['grunt'] },
     {
@@ -577,9 +591,11 @@ export const extensions: FolderCollection = {
       extensions: ['mysqldb', 'mysql'],
       light: true,
     },
+    { icon: 'neon', extensions: ['neon'] },
     {
       icon: 'netlify',
-      extensions: ['netlify'],
+      extensions: ['.netlify', 'netlify'],
+      light: true,
     },
     { icon: 'next', extensions: ['.next'] },
     { icon: 'nginx', extensions: ['nginx', 'conf.d'] },
@@ -672,6 +688,10 @@ export const extensions: FolderCollection = {
       extensions: ['route', 'routes', '_route', '_routes', 'router', 'routers'],
     },
     {
+      icon: 'rubygems',
+      extensions: ['.gem', 'gem'],
+    },
+    {
       icon: 'sass',
       extensions: ['sass', 'scss', '_sass', '_scss'],
       light: true,
@@ -688,6 +708,7 @@ export const extensions: FolderCollection = {
       icon: 'seedkit',
       extensions: ['seedkit', '.seedkit'],
     },
+    { icon: 'semgrep', extensions: ['.semgrep'] },
     { icon: 'server', extensions: ['server', 'backend', '.backend'] },
     {
       icon: 'services',
@@ -750,6 +771,7 @@ export const extensions: FolderCollection = {
       icon: 'swagger',
       extensions: ['swagger'],
     },
+    { icon: 'tanstack', extensions: ['.tanstack'], light: true },
     { icon: 'tauri', extensions: ['src-tauri'] },
     {
       icon: 'telegram',

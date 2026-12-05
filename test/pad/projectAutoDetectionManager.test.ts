@@ -2,6 +2,7 @@ import type {
   ConfigManagerContract,
   ProjectAutoDetectionManagerContract,
   VSCodeManagerContract,
+  VSIcons,
 } from '../../src/types';
 
 import { expect } from 'chai';
@@ -10,11 +11,12 @@ import * as sinon from 'sinon';
 import { ErrorHandler } from '../../src/common/errorHandler';
 import { ConfigManager } from '../../src/configuration/configManager';
 import { ManifestReader } from '../../src/iconsManifest';
+import { extensions } from '../../src/iconsManifest/supportedExtensions';
 import { ProjectAutoDetectionManager } from '../../src/pad/projectAutoDetectionManager';
 import * as enums from '../../src/types/enums';
 import { Utils } from '../../src/utils';
 import { VSCodeManager } from '../../src/vscode/vscodeManager';
-import { vsicons } from '../fixtures/vsicons';
+import { vsicons as fixtVsicons } from '../fixtures/vsicons';
 
 describe('ProjectAutoDetectionManagerContract: tests', function () {
   context('ensures that', function () {
@@ -25,6 +27,7 @@ describe('ProjectAutoDetectionManagerContract: tests', function () {
     let workspaceReadFileStub: sinon.SinonStub;
     let logErrorStub: sinon.SinonStub;
     let padManager: ProjectAutoDetectionManagerContract;
+    let vsicons: VSIcons;
 
     beforeEach(() => {
       sandbox = sinon.createSandbox();
@@ -32,6 +35,7 @@ describe('ProjectAutoDetectionManagerContract: tests', function () {
       configManagerStub =
         sandbox.createStubInstance<ConfigManagerContract>(ConfigManager);
 
+      vsicons = structuredClone(fixtVsicons);
       sandbox.stub(configManagerStub, 'vsicons').get(() => vsicons);
 
       vscodeManagerStub =
@@ -76,6 +80,33 @@ describe('ProjectAutoDetectionManagerContract: tests', function () {
       await padManager.detectProjects([enums.Projects.angular]);
 
       expect(logErrorStub.calledOnceWith(error)).to.be.true;
+    });
+
+    it('limits project file searches to the workspace root and four subdirectory levels', async function () {
+      findFilesStub.resolves([]);
+      sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
+
+      await padManager.detectProjects([enums.Projects.angular]);
+
+      const includePattern = findFilesStub.firstCall.args[0] as string;
+      const patterns: string[] = includePattern.slice(1, -1).split(',');
+      expect(patterns).to.include.members([
+        'package.json',
+        '*/package.json',
+        '*/*/package.json',
+        '*/*/*/package.json',
+        '*/*/*/*/package.json',
+        'angular.json',
+        '*/*/*/*/angular.json',
+        'nest-cli.json',
+        '*/*/*/*/nest-cli.json',
+      ]);
+      expect(
+        patterns.every(
+          pattern => !pattern.includes('**') && pattern.split('/').length <= 5,
+        ),
+      ).to.be.true;
+      expect(findFilesStub.firstCall.args[1]).to.equal('**/node_modules/**');
     });
 
     it(`logs an Error when reading a 'package.json' fails`, async function () {
@@ -256,6 +287,31 @@ describe('ProjectAutoDetectionManagerContract: tests', function () {
         expect(res[0].conflictingProjects).to.deep.equal([
           enums.Projects.nestjs,
         ]);
+      });
+
+      it('includes explicit config-file extensions in the search', async function () {
+        vsicons.projectDetection.disableDetect = false;
+        findFilesStub.resolves([{ fsPath: '/workspace/angular-custom.json' }]);
+        sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
+        const declaration = {
+          icon: 'angular',
+          extensions: ['angular-custom.json'],
+        };
+        extensions.supported.push(declaration);
+
+        try {
+          const res = await padManager.detectProjects([enums.Projects.angular]);
+
+          expect(findFilesStub.firstCall.args[0]).to.contain(
+            'angular-custom.json',
+          );
+          expect(res[0]).to.have.property('apply', true);
+        } finally {
+          extensions.supported.splice(
+            extensions.supported.indexOf(declaration),
+            1,
+          );
+        }
       });
 
       it('detects a project when no workspace preset is configured', async function () {

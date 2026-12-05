@@ -1,9 +1,5 @@
 import type * as types from '../types';
-import type {
-  PackageManifest,
-  VSCodeIconTheme,
-  VSCodeManifest,
-} from '../types/package';
+import type { PackageManifest } from '../types/package';
 
 import { coerce, gte, parse } from 'semver';
 
@@ -12,7 +8,6 @@ import { Utils } from '../utils';
 
 export class VSCodeManager implements types.VSCodeManagerContract {
   private appUserDirPath: string;
-  private supportsThemeReloadVersion = '1.34.0';
 
   constructor(
     private vscode: types.VSCode,
@@ -50,17 +45,6 @@ export class VSCodeManager implements types.VSCodeManagerContract {
     return this.vscode.workspace;
   }
 
-  public get supportsThemesReload(): boolean {
-    const manifest: VSCodeManifest = packageJson as VSCodeManifest;
-    const watchable: boolean =
-      manifest &&
-      manifest.contributes &&
-      manifest.contributes.iconThemes.some(
-        (theme: VSCodeIconTheme): boolean => theme._watch,
-      );
-    return gte(this.version, this.supportsThemeReloadVersion) && watchable;
-  }
-
   public get isSupportedVersion(): boolean {
     const manifest: PackageManifest = packageJson as PackageManifest;
     const minVersion = (
@@ -71,20 +55,16 @@ export class VSCodeManager implements types.VSCodeManagerContract {
   }
 
   public getWorkspacePaths(): string[] {
-    if (!this.workspace.workspaceFolders && !this.workspace.rootPath) {
+    if (!this.workspace.workspaceFolders) {
       return [];
     }
-    // 'workspaceFolders' on top of significance order
-    if (this.workspace.workspaceFolders.length) {
-      return this.workspace.workspaceFolders.reduce<string[]>(
-        (a, b): string[] => {
-          a.push(b.uri.fsPath);
-          return a;
-        },
-        [],
-      );
-    }
-    return [this.workspace.rootPath];
+    return this.workspace.workspaceFolders.reduce<string[]>(
+      (a, b): string[] => {
+        a.push(b.uri.fsPath);
+        return a;
+      },
+      [],
+    );
   }
 
   // Hopefully at some point we will get

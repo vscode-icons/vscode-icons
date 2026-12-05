@@ -69,26 +69,6 @@ describe('VSCodeManagerContract: tests', function () {
       expect(vscodeManager.workspace).to.equal(vscode.workspace);
     });
 
-    context(`function 'supportsThemesReload'`, function () {
-      context(`when editor theme reload`, function () {
-        context(`is NOT supported`, function () {
-          it(`returns 'false'`, function () {
-            vscode.version = '1.33.0';
-
-            expect(vscodeManager.supportsThemesReload).to.be.false;
-          });
-
-          context(`is supported`, function () {
-            it(`returns 'true'`, function () {
-              vscode.version = '1.34.0';
-
-              expect(vscodeManager.supportsThemesReload).to.be.true;
-            });
-          });
-        });
-      });
-    });
-
     context(`function 'isSupportedVersion'`, function () {
       context(`when editor version`, function () {
         context(`is NOT supported`, function () {
@@ -142,20 +122,16 @@ describe('VSCodeManagerContract: tests', function () {
     });
 
     context(`function 'getWorkspacePaths'`, function () {
-      it(`returns an empty array, when no 'workspaceFolders' and no 'rootPath'`, function () {
-        vscodeManager.workspace.rootPath = undefined;
-        vscodeManager.workspace.workspaceFolders = undefined;
+      it(`returns an empty array, when no 'workspaceFolders'`, function () {
+        vscode.workspace.workspaceFolders = undefined;
 
         expect(vscodeManager.getWorkspacePaths()).to.eql([]);
       });
 
-      it(`returns the 'rootPath' as an array, when 'workspaceFolders' is an empty array`, function () {
-        vscodeManager.workspace.rootPath = '/path/to/workspace/root';
-        vscodeManager.workspace.workspaceFolders = [];
+      it(`returns an empty array, when 'workspaceFolders' is an empty array`, function () {
+        vscode.workspace.workspaceFolders = [];
 
-        expect(vscodeManager.getWorkspacePaths()).to.eql([
-          vscodeManager.workspace.rootPath,
-        ]);
+        expect(vscodeManager.getWorkspacePaths()).to.eql([]);
       });
 
       it(`returns the 'workspaceFolders' as an array of paths`, function () {
@@ -173,11 +149,7 @@ describe('VSCodeManagerContract: tests', function () {
           name: '',
           index: 0,
         };
-        vscodeManager.workspace.rootPath = '/path/to/workspace/root';
-        vscodeManager.workspace.workspaceFolders = [
-          workspaceFolder,
-          workspaceFolder1,
-        ];
+        vscode.workspace.workspaceFolders = [workspaceFolder, workspaceFolder1];
 
         expect(vscodeManager.getWorkspacePaths()).to.eql(paths);
       });
@@ -220,7 +192,7 @@ describe('VSCodeManagerContract: tests', function () {
 
       context('returns the correct path when application name is', function () {
         it(`'Code'`, function () {
-          vscodeManager.env.appName = 'Visual Studio Code';
+          vscode.env.appName = 'Visual Studio Code';
           pathUnixJoinStub.returns(`${Utils.getAppDataDirPath()}/Code/User`);
 
           expect(vscodeManager.getAppUserDirPath()).to.equal(
@@ -229,7 +201,7 @@ describe('VSCodeManagerContract: tests', function () {
         });
 
         it(`'Code - Insiders'`, function () {
-          vscodeManager.env.appName = 'Visual Studio Code - Insiders';
+          vscode.env.appName = 'Visual Studio Code - Insiders';
           pathUnixJoinStub.returns(
             `${Utils.getAppDataDirPath()}/Code - Insiders/User`,
           );
@@ -240,7 +212,7 @@ describe('VSCodeManagerContract: tests', function () {
         });
 
         it(`'Code - OSS'`, function () {
-          vscodeManager.env.appName = 'VSCode OSS';
+          vscode.env.appName = 'VSCode OSS';
           pathUnixJoinStub.returns(
             `${Utils.getAppDataDirPath()}/Code - OSS/User`,
           );
@@ -251,7 +223,7 @@ describe('VSCodeManagerContract: tests', function () {
         });
 
         it(`'Code - OSS - Dev'`, function () {
-          vscodeManager.env.appName = 'VSCode OSS Dev';
+          vscode.env.appName = 'VSCode OSS Dev';
           pathUnixJoinStub.returns(
             `${Utils.getAppDataDirPath()}/code-oss-dev/User`,
           );

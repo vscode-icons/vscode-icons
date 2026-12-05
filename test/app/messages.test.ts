@@ -1,7 +1,6 @@
 import type * as types from '../../src/types';
 
 import { expect } from 'chai';
-import { cloneDeep } from 'lodash';
 import * as sinon from 'sinon';
 
 import { ExtensionManager } from '../../src/app/extensionManager';
@@ -47,7 +46,7 @@ describe('ExtensionManagerContract: messages tests', function () {
 
       configManagerStub =
         sandbox.createStubInstance<types.ConfigManagerContract>(ConfigManager);
-      vsiconsClone = cloneDeep(vsicons);
+      vsiconsClone = structuredClone(vsicons);
       sandbox.stub(configManagerStub, 'vsicons').get(() => vsiconsClone);
 
       settingsManagerStub =
@@ -502,15 +501,10 @@ describe('ExtensionManagerContract: messages tests', function () {
     });
 
     context(`showing the customization message`, function () {
-      let supportsThemesReloadStub: sinon.SinonStub;
       let handleActionStub: sinon.SinonStub;
       let showCustomizationMessage: (...arg: unknown[]) => Promise<void>;
 
       beforeEach(function () {
-        supportsThemesReloadStub = sandbox.stub(
-          vscodeManagerStub,
-          'supportsThemesReload',
-        );
         handleActionStub = sandbox.stub(
           extensionManager,
           // @ts-ignore
@@ -523,13 +517,12 @@ describe('ExtensionManagerContract: messages tests', function () {
           ) => Promise<void>;
       });
 
-      context(`when editor theme reload is NOT supported`, function () {
+      context(`when no reload option is provided`, function () {
         it(`calls the action handler`, async function () {
           const message = 'test';
           const items = ['item'];
           const cb = sinon.fake();
           const cbArgs = [];
-          supportsThemesReloadStub.get(() => false);
           notifyManagerStub.notifyInfo.resolves('btn');
 
           await showCustomizationMessage.call(
@@ -551,14 +544,12 @@ describe('ExtensionManagerContract: messages tests', function () {
         });
       });
 
-      context(`when editor theme reload is supported`, function () {
+      context(`when a reload option is provided`, function () {
         it(`calls the action handler`, async function () {
           const message = 'test';
           const items = [enums.LangResourceKeys.reload];
           const cb = sinon.fake();
           const cbArgs = [];
-          supportsThemesReloadStub.get(() => true);
-
           await showCustomizationMessage.call(
             extensionManager,
             message,
@@ -584,8 +575,6 @@ describe('ExtensionManagerContract: messages tests', function () {
           const items = ['item'];
           const error = new Error();
           notifyManagerStub.notifyInfo.rejects(error);
-          supportsThemesReloadStub.get(() => false);
-
           await showCustomizationMessage.call(extensionManager, message, items);
 
           expect(
@@ -603,8 +592,6 @@ describe('ExtensionManagerContract: messages tests', function () {
           const items = [enums.LangResourceKeys.reload];
           const error = new Error();
           handleActionStub.throws(error);
-          supportsThemesReloadStub.get(() => true);
-
           await showCustomizationMessage.call(extensionManager, message, items);
 
           expect(notifyManagerStub.notifyInfo.called).to.be.false;
