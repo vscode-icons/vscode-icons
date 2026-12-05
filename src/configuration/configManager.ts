@@ -257,26 +257,26 @@ export class ConfigManager implements ConfigManagerContract {
     return !isDeepStrictEqual(a, b);
   }
 
-  public async getCustomIconsDirPath(dirPath: string): Promise<string> {
-    if (!dirPath) {
-      return this.vscodeManager.getAppUserDirPath();
+  public async getCustomIconsDirPath(directoryPath: string): Promise<string> {
+    if (!directoryPath) {
+      return this.vscodeManager.context.globalStorageUri.fsPath;
     }
     const workspacePaths: string[] = this.vscodeManager.getWorkspacePaths();
-    const dPath = dirPath.trim();
-    if (isAbsolute(dPath) || !workspacePaths || !workspacePaths.length) {
-      return dPath;
+    const dirPath = directoryPath.trim();
+    if (isAbsolute(dirPath) || !workspacePaths || !workspacePaths.length) {
+      return dirPath;
     }
-    const iterator = async (wsp: string): Promise<string> =>
-      (await existsAsync(wsp)) ? wsp : '';
+    const iterator = async (workspacePath: string): Promise<string> =>
+      (await existsAsync(workspacePath)) ? workspacePath : '';
 
     const promises: Array<Promise<string>> = [];
-    workspacePaths.forEach((wsp: string): number =>
-      promises.push(iterator(wsp)),
+    workspacePaths.forEach((workspacePath: string): number =>
+      promises.push(iterator(workspacePath)),
     );
-    const absWspPath: string = (await Promise.all(promises)).find(
+    const absoluteWorkspacePath: string = (await Promise.all(promises)).find(
       (path: string): boolean => !!path,
     );
-    return Utils.pathUnixJoin(absWspPath, dPath);
+    return Utils.pathUnixJoin(absoluteWorkspacePath, dirPath);
   }
 
   public getIconTheme(): string {

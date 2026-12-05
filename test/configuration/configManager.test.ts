@@ -60,6 +60,9 @@ describe('ConfigManagerContract: tests', function () {
 
       vscodeManagerStub =
         sandbox.createStubInstance<VSCodeManagerContract>(VSCodeManager);
+      sandbox.stub(vscodeManagerStub, 'context').get(() => ({
+        globalStorageUri: { fsPath: '/Path/To/App/User/Dir/Path' },
+      }));
 
       getStub = sandbox.stub();
       inspectStub = sandbox.stub().returns({
