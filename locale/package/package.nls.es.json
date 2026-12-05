@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "Si 'true', los iconos de carpeta no serán visibles.",
   "configuration.presets.foldersAllDefaultIcon.description": "Si 'true', todas las carpetas tendrán el mismo icono genérico.",
   "configuration.presets.hideExplorerArrows.description": "Si 'true', la extensión procederá a no mostrar los iconos de carpeta del 'Explorador'.",
-  "configuration.customIconFolderPath.description": "La ruta física del directorio padre del directorio de iconos personalizados que reside en la máquina local.",
+  "configuration.customIconFolderPath.description": "La ruta física a la carpeta principal donde reside la carpeta de iconos personalizados en la máquina local. Use una cadena para una ruta o un objeto específico del sistema operativo con las rutas linux, macos (o osx) y windows.",
   "configuration.associations.files.description": "Estas asociaciones personalizadas sobrescribirán las asociaciones de archivo definidas por defecto.",
   "configuration.associations.folders.description": "Estas asociaciones personalizadas sobrescribirán las asociaciones de carpeta definidas por defecto.",
   "configuration.associations.fileDefault.file.description": "Este ajuste permite cambiar el icono de archivo por defecto para los temas oscuros.",
