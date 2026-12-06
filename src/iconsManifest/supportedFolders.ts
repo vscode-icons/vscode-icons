@@ -633,6 +633,7 @@ export const extensions: FolderCollection = {
       extensions: ['package', 'packages', '.package', '.packages', 'pkg'],
     },
     { icon: 'paket', extensions: ['.paket'] },
+    { icon: 'patches', extensions: ['patches', '.patches'] },
     { icon: 'php', extensions: ['php'] },
     {
       icon: 'platformio',
