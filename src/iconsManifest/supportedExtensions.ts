@@ -3201,7 +3201,6 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'mise',
-      extensions: ['mise.lock', 'mise.local.lock'],
       filenamesGlob: [
         'mise',
         '.mise',
@@ -3214,6 +3213,13 @@ export const extensions: FileCollection = {
         '.miserc.local',
       ],
       extensionsGlob: ['toml'],
+      filename: true,
+      light: true,
+    },
+    {
+      icon: 'mise',
+      filenamesGlob: ['mise', 'mise.local'],
+      extensionsGlob: ['lock'],
       filename: true,
       light: true,
     },
