@@ -3207,6 +3207,7 @@ export const extensions: FileCollection = {
         '.mise',
         'mise.local',
         '.mise.local',
+        'mise.plugin',
         'miserc',
         'miserc.local',
         '.miserc',
