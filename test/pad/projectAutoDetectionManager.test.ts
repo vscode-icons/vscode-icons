@@ -1,44 +1,51 @@
+import type {
+  ConfigManagerContract,
+  ProjectAutoDetectionManagerContract,
+  VSCodeManagerContract,
+  VSIcons,
+} from '../../src/types';
+
 import { expect } from 'chai';
 import * as sinon from 'sinon';
+
 import { ErrorHandler } from '../../src/common/errorHandler';
-import * as fsAsync from '../../src/common/fsAsync';
 import { ConfigManager } from '../../src/configuration/configManager';
 import { ManifestReader } from '../../src/iconsManifest';
-import {
-  IConfigManager,
-  IProjectAutoDetectionManager,
-  IVSCodeManager,
-  LangResourceKeys,
-  Projects,
-} from '../../src/models';
+import { extensions } from '../../src/iconsManifest/supportedExtensions';
 import { ProjectAutoDetectionManager } from '../../src/pad/projectAutoDetectionManager';
+import * as enums from '../../src/types/enums';
 import { Utils } from '../../src/utils';
 import { VSCodeManager } from '../../src/vscode/vscodeManager';
-import { vsicons } from '../fixtures/vsicons';
+import { vsicons as fixtVsicons } from '../fixtures/vsicons';
 
-describe('ProjectAutoDetectionManager: tests', function () {
+describe('ProjectAutoDetectionManagerContract: tests', function () {
   context('ensures that', function () {
     let sandbox: sinon.SinonSandbox;
-    let configManagerStub: sinon.SinonStubbedInstance<IConfigManager>;
-    let vscodeManagerStub: sinon.SinonStubbedInstance<IVSCodeManager>;
+    let configManagerStub: sinon.SinonStubbedInstance<ConfigManagerContract>;
+    let vscodeManagerStub: sinon.SinonStubbedInstance<VSCodeManagerContract>;
     let findFilesStub: sinon.SinonStub;
+    let workspaceReadFileStub: sinon.SinonStub;
     let logErrorStub: sinon.SinonStub;
-    let padManager: IProjectAutoDetectionManager;
+    let padManager: ProjectAutoDetectionManagerContract;
+    let vsicons: VSIcons;
 
     beforeEach(() => {
       sandbox = sinon.createSandbox();
 
       configManagerStub =
-        sandbox.createStubInstance<IConfigManager>(ConfigManager);
+        sandbox.createStubInstance<ConfigManagerContract>(ConfigManager);
 
+      vsicons = structuredClone(fixtVsicons);
       sandbox.stub(configManagerStub, 'vsicons').get(() => vsicons);
 
       vscodeManagerStub =
-        sandbox.createStubInstance<IVSCodeManager>(VSCodeManager);
+        sandbox.createStubInstance<VSCodeManagerContract>(VSCodeManager);
 
       findFilesStub = sandbox.stub();
+      workspaceReadFileStub = sandbox.stub();
       sandbox.stub(vscodeManagerStub, 'workspace').get(() => ({
         findFiles: findFilesStub,
+        fs: { readFile: workspaceReadFileStub },
       }));
 
       padManager = new ProjectAutoDetectionManager(
@@ -70,15 +77,58 @@ describe('ProjectAutoDetectionManager: tests', function () {
       const error = new Error('failure');
       findFilesStub.rejects(error);
 
-      await padManager.detectProjects([Projects.angular]);
+      await padManager.detectProjects([enums.Projects.angular]);
+
+      expect(logErrorStub.calledOnceWith(error)).to.be.true;
+    });
+
+    it('limits project file searches to the workspace root and four subdirectory levels', async function () {
+      findFilesStub.resolves([]);
+      sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
+
+      await padManager.detectProjects([enums.Projects.angular]);
+
+      const includePattern = findFilesStub.firstCall.args[0] as string;
+      const patterns: string[] = includePattern.slice(1, -1).split(',');
+      expect(patterns).to.include.members([
+        'package.json',
+        '*/package.json',
+        '*/*/package.json',
+        '*/*/*/package.json',
+        '*/*/*/*/package.json',
+        'angular.json',
+        '*/*/*/*/angular.json',
+        'nest-cli.json',
+        '*/*/*/*/nest-cli.json',
+      ]);
+      expect(
+        patterns.every(
+          pattern => !pattern.includes('**') && pattern.split('/').length <= 5,
+        ),
+      ).to.be.true;
+      expect(findFilesStub.firstCall.args[1]).to.equal('**/node_modules/**');
+    });
+
+    it(`logs an Error when reading a 'package.json' fails`, async function () {
+      vsicons.projectDetection.disableDetect = false;
+      const error = new Error('ENOENT');
+      findFilesStub.resolves([{ fsPath: '/workspace/package.json' }]);
+      workspaceReadFileStub.rejects(error);
+      configManagerStub.getPreset.returns({
+        key: '',
+        workspaceValue: undefined,
+      });
+      sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
+
+      await padManager.detectProjects([enums.Projects.angular]);
 
       expect(logErrorStub.calledOnceWith(error)).to.be.true;
     });
 
     it('detects non conflicting projects', async function () {
       vsicons.projectDetection.disableDetect = false;
-      findFilesStub.resolves([{ fsPath: '' }]);
-      sandbox.stub(fsAsync, 'readFileAsync').resolves(undefined);
+      findFilesStub.resolves([{ fsPath: '/workspace/package.json' }]);
+      workspaceReadFileStub.resolves(undefined);
       sandbox.stub(Utils, 'parseJSONSafe').returns({
         dependencies: {
           angularjs: '1.0.0',
@@ -93,20 +143,48 @@ describe('ProjectAutoDetectionManager: tests', function () {
       // @ts-ignore
       sandbox.stub(padManager, 'getProjectInfo').resolves({});
 
-      const res = await padManager.detectProjects([Projects.angularjs]);
-      const firstResult = res[0];
+      const res = await padManager.detectProjects([enums.Projects.angularjs]);
 
       expect(res).to.be.an('array');
-      expect(firstResult)
-        .to.be.an('object')
-        .and.have.ownProperty('conflictingProjects').that.is.empty;
+      expect(res).to.not.be.empty;
+
+      const firstResult = res[0];
+
+      expect(firstResult).to.be.an('object');
+      expect(firstResult).to.have.property('apply', false);
+      expect(firstResult).to.not.have.property('conflictingProjects');
+    });
+
+    context('requests icons disabling', function () {
+      it('when icons are enabled but no projects are found', async function () {
+        vsicons.projectDetection.disableDetect = false;
+        vsicons.projectDetection.autoReload = true;
+        findFilesStub.resolves([]);
+        configManagerStub.getPreset.returns({
+          key: '',
+          workspaceValue: undefined,
+        });
+        sandbox.stub(ManifestReader, 'iconsDisabled').resolves(false);
+
+        const res = await padManager.detectProjects([enums.Projects.angular]);
+
+        expect(res).to.be.an('array');
+        expect(res).to.not.be.empty;
+
+        const firstResult = res[0];
+
+        expect(firstResult).to.have.property('apply', true);
+        expect(firstResult).to.have.property('value', false);
+      });
     });
 
     context('does NOT detect a project when', function () {
-      const testCase = async (projectNames: Projects[]): Promise<void> => {
+      const testCase = async (
+        projectNames: enums.Projects[],
+      ): Promise<void> => {
         const res = await padManager.detectProjects(projectNames);
 
-        expect(res).to.not.be.an('object');
+        expect(res).to.be.an('array').that.is.empty;
       };
 
       it(`project names are 'undefined'`, async function () {
@@ -117,30 +195,55 @@ describe('ProjectAutoDetectionManager: tests', function () {
         await testCase([]);
       });
 
-      it(`detection fails`, async function () {
-        findFilesStub.resolves(undefined);
-
-        await testCase([Projects.angular]);
-      });
-
       it(`no 'package.json' exists`, async function () {
         findFilesStub.resolves([]);
+        sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
 
-        await testCase([Projects.angular]);
+        const res = await padManager.detectProjects([enums.Projects.angular]);
+
+        expect(res).to.deep.equal([{ apply: false }]);
       });
 
       it('detection is disabled', async function () {
         vsicons.projectDetection.disableDetect = true;
 
-        await testCase([Projects.angular]);
+        await testCase([enums.Projects.angular]);
       });
     });
 
     context('when conflicting project icons are detected', function () {
+      it('does not detect conflicts for projects without conflict rules', async function () {
+        vsicons.projectDetection.disableDetect = false;
+        findFilesStub.resolves([{ fsPath: '/workspace/package.json' }]);
+        configManagerStub.getPreset.returns({
+          key: '',
+          workspaceValue: undefined,
+        });
+        sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
+        sandbox
+          .stub(
+            padManager as unknown as {
+              getProjectInfo: () => Promise<{ name: enums.Projects }>;
+            },
+            'getProjectInfo',
+          )
+          .resolves({ name: enums.Projects.angularjs });
+
+        const res = await padManager.detectProjects([enums.Projects.angularjs]);
+
+        expect(res).to.be.an('array');
+        expect(res).to.not.be.empty;
+
+        const firstResult = res[0];
+
+        expect(firstResult).to.have.property('conflictingProjects').that.is
+          .empty;
+      });
+
       it(`returns the conflict project detected 'LangResourceKey'`, async function () {
         vsicons.projectDetection.disableDetect = false;
-        findFilesStub.resolves([{ fsPath: '' }]);
-        sandbox.stub(fsAsync, 'readFileAsync').resolves(undefined);
+        findFilesStub.resolves([{ fsPath: '/workspace/package.json' }]);
+        workspaceReadFileStub.resolves(undefined);
         sandbox.stub(Utils, 'parseJSONSafe').returns({
           dependencies: {
             '@angular/core': '1.0.0',
@@ -154,16 +257,82 @@ describe('ProjectAutoDetectionManager: tests', function () {
         sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
 
         const res = await padManager.detectProjects([
-          Projects.angular,
-          Projects.nestjs,
+          enums.Projects.angular,
+          enums.Projects.nestjs,
         ]);
-        const firstResult = res[0];
 
         expect(res).to.be.an('array');
+        expect(res).to.not.be.empty;
+
+        const firstResult = res[0];
+
         expect(firstResult)
           .to.be.an('object')
           .and.have.ownProperty('langResourceKey')
-          .to.equal(LangResourceKeys.conflictProjectsDetected);
+          .to.equal(enums.LangResourceKeys.conflictProjectsDetected);
+      });
+
+      it('detects config-file conflicts when only one project is requested', async function () {
+        vsicons.projectDetection.disableDetect = false;
+        findFilesStub.resolves([
+          { fsPath: '/workspace/angular.json' },
+          { fsPath: '/workspace/nest-cli.json' },
+        ]);
+        sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
+
+        const res = await padManager.detectProjects([enums.Projects.angular]);
+
+        expect(findFilesStub.firstCall.args[0]).to.contain('nest-cli.json');
+        expect(res).to.have.lengthOf(1);
+        expect(res[0].conflictingProjects).to.deep.equal([
+          enums.Projects.nestjs,
+        ]);
+      });
+
+      it('includes explicit config-file extensions in the search', async function () {
+        vsicons.projectDetection.disableDetect = false;
+        findFilesStub.resolves([{ fsPath: '/workspace/angular-custom.json' }]);
+        sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
+        const declaration = {
+          icon: 'angular',
+          extensions: ['angular-custom.json'],
+        };
+        extensions.supported.push(declaration);
+
+        try {
+          const res = await padManager.detectProjects([enums.Projects.angular]);
+
+          expect(findFilesStub.firstCall.args[0]).to.contain(
+            'angular-custom.json',
+          );
+          expect(res[0]).to.have.property('apply', true);
+        } finally {
+          extensions.supported.splice(
+            extensions.supported.indexOf(declaration),
+            1,
+          );
+        }
+      });
+
+      it('detects a project when no workspace preset is configured', async function () {
+        vsicons.projectDetection.disableDetect = false;
+        findFilesStub.resolves([{ fsPath: '/workspace/package.json' }]);
+        workspaceReadFileStub.resolves(undefined);
+        sandbox.stub(Utils, 'parseJSONSafe').returns({
+          dependencies: {
+            '@angular/core': '1.0.0',
+          },
+        });
+        sandbox.stub(ManifestReader, 'iconsDisabled').resolves(true);
+
+        const res = await padManager.detectProjects([enums.Projects.angular]);
+
+        expect(res).to.be.an('array');
+        expect(res).to.not.be.empty;
+
+        const firstResult = res[0];
+
+        expect(firstResult).to.have.property('apply', true);
       });
     });
   });

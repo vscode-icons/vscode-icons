@@ -1,8 +1,9 @@
-import * as path from 'path';
-import * as Mocha from 'mocha';
-import * as glob from 'glob';
+import { glob } from 'node:fs/promises';
+import path from 'path';
 
-export const run = async (testsRoot: string): Promise<void | Error> => {
+import Mocha from 'mocha';
+
+export async function run(testsRoot: string): Promise<void> {
   const mocha = new Mocha({
     ui: 'bdd',
     timeout: 15000,
@@ -10,21 +11,24 @@ export const run = async (testsRoot: string): Promise<void | Error> => {
   });
   try {
     // Add files into Mocha
-    const files: string[] = await glob.glob('**/**.test.js', {
-      cwd: testsRoot,
-    });
-    files.forEach((file: string) => mocha.addFile(path.join(testsRoot, file)));
+    for await (const file of glob('**/*.test.js', { cwd: testsRoot })) {
+      mocha.addFile(path.join(testsRoot, file));
+    }
     // Run the tests
-    mocha.run((failures: number) => {
-      if (failures > 0) {
-        throw new Error(`${failures} tests failed.`);
-      }
-      mocha.dispose();
+    await new Promise<void>((resolve, reject): void => {
+      mocha.run((failures: number): void => {
+        mocha.dispose();
+        if (failures > 0) {
+          return reject(new Error(`${failures} tests failed.`));
+        }
+        resolve();
+      });
     });
   } catch (error: unknown) {
     if (error instanceof Error) {
-      return error;
+      error.stack = error.message;
+      throw error;
     }
     throw new Error('Failed to run tests', { cause: error });
   }
-};
+}

@@ -1,21 +1,23 @@
+import type {
+  VSCodeManagerContract,
+  VSCodeUri,
+  VSCodeWorkspaceFolder,
+} from '../../src/types';
+import type { PackageManifest } from '../../src/types/package';
+
 import { expect } from 'chai';
 import * as sinon from 'sinon';
-import * as packageJson from '../../../package.json';
-import {
-  IVSCodeManager,
-  IVSCodeWorkspaceFolder,
-  IVSCodeUri,
-} from '../../src/models';
+
+import packageJson from '../../../package.json';
 import { Utils } from '../../src/utils';
 import { VSCodeManager } from '../../src/vscode/vscodeManager';
 import { context as extensionContext } from '../fixtures/extensionContext';
 import { vscode } from '../fixtures/vscode';
-import { IPackageManifest } from '../../src/models/packageManifest';
 
-describe('VSCodeManager: tests', function () {
+describe('VSCodeManagerContract: tests', function () {
   context('ensures that', function () {
     let sandbox: sinon.SinonSandbox;
-    let vscodeManager: IVSCodeManager;
+    let vscodeManager: VSCodeManagerContract;
 
     beforeEach(function () {
       sandbox = sinon.createSandbox();
@@ -67,26 +69,6 @@ describe('VSCodeManager: tests', function () {
       expect(vscodeManager.workspace).to.equal(vscode.workspace);
     });
 
-    context(`function 'supportsThemesReload'`, function () {
-      context(`when editor theme reload`, function () {
-        context(`is NOT supported`, function () {
-          it(`returns 'false'`, function () {
-            vscode.version = '1.33.0';
-
-            expect(vscodeManager.supportsThemesReload).to.be.false;
-          });
-
-          context(`is supported`, function () {
-            it(`returns 'true'`, function () {
-              vscode.version = '1.34.0';
-
-              expect(vscodeManager.supportsThemesReload).to.be.true;
-            });
-          });
-        });
-      });
-    });
-
     context(`function 'isSupportedVersion'`, function () {
       context(`when editor version`, function () {
         context(`is NOT supported`, function () {
@@ -99,7 +81,7 @@ describe('VSCodeManager: tests', function () {
 
         context(`is supported`, function () {
           it(`returns 'true'`, function () {
-            vscode.version = '1.99.0';
+            vscode.version = '1.104.3';
 
             expect(vscodeManager.isSupportedVersion).to.be.true;
           });
@@ -109,10 +91,10 @@ describe('VSCodeManager: tests', function () {
       context(`when minimum supported version`, function () {
         context(`can NOT be determined`, function () {
           let manifestVSCodeEngineOriginalValue: string;
-          let manifest: IPackageManifest;
+          let manifest: PackageManifest;
 
           beforeEach(function () {
-            manifest = packageJson as IPackageManifest;
+            manifest = packageJson as PackageManifest;
             manifestVSCodeEngineOriginalValue = manifest.engines.vscode;
             vscode.version = '1.26.0';
           });
@@ -140,20 +122,16 @@ describe('VSCodeManager: tests', function () {
     });
 
     context(`function 'getWorkspacePaths'`, function () {
-      it(`returns an empty array, when no 'workspaceFolders' and no 'rootPath'`, function () {
-        vscodeManager.workspace.rootPath = undefined;
-        vscodeManager.workspace.workspaceFolders = undefined;
+      it(`returns an empty array, when no 'workspaceFolders'`, function () {
+        vscode.workspace.workspaceFolders = undefined;
 
         expect(vscodeManager.getWorkspacePaths()).to.eql([]);
       });
 
-      it(`returns the 'rootPath' as an array, when 'workspaceFolders' is an empty array`, function () {
-        vscodeManager.workspace.rootPath = '/path/to/workspace/root';
-        vscodeManager.workspace.workspaceFolders = [];
+      it(`returns an empty array, when 'workspaceFolders' is an empty array`, function () {
+        vscode.workspace.workspaceFolders = [];
 
-        expect(vscodeManager.getWorkspacePaths()).to.eql([
-          vscodeManager.workspace.rootPath,
-        ]);
+        expect(vscodeManager.getWorkspacePaths()).to.eql([]);
       });
 
       it(`returns the 'workspaceFolders' as an array of paths`, function () {
@@ -161,21 +139,17 @@ describe('VSCodeManager: tests', function () {
           '/path/to/workspace/folder1/root',
           '/path/to/workspace/folder2/root',
         ];
-        const workspaceFolder: IVSCodeWorkspaceFolder = {
-          uri: { fsPath: paths[0] } as IVSCodeUri,
+        const workspaceFolder: VSCodeWorkspaceFolder = {
+          uri: { fsPath: paths[0] } as VSCodeUri,
           name: '',
           index: 0,
         };
-        const workspaceFolder1: IVSCodeWorkspaceFolder = {
-          uri: { fsPath: paths[1] } as IVSCodeUri,
+        const workspaceFolder1: VSCodeWorkspaceFolder = {
+          uri: { fsPath: paths[1] } as VSCodeUri,
           name: '',
           index: 0,
         };
-        vscodeManager.workspace.rootPath = '/path/to/workspace/root';
-        vscodeManager.workspace.workspaceFolders = [
-          workspaceFolder,
-          workspaceFolder1,
-        ];
+        vscode.workspace.workspaceFolders = [workspaceFolder, workspaceFolder1];
 
         expect(vscodeManager.getWorkspacePaths()).to.eql(paths);
       });
@@ -218,7 +192,7 @@ describe('VSCodeManager: tests', function () {
 
       context('returns the correct path when application name is', function () {
         it(`'Code'`, function () {
-          vscodeManager.env.appName = 'Visual Studio Code';
+          vscode.env.appName = 'Visual Studio Code';
           pathUnixJoinStub.returns(`${Utils.getAppDataDirPath()}/Code/User`);
 
           expect(vscodeManager.getAppUserDirPath()).to.equal(
@@ -227,7 +201,7 @@ describe('VSCodeManager: tests', function () {
         });
 
         it(`'Code - Insiders'`, function () {
-          vscodeManager.env.appName = 'Visual Studio Code - Insiders';
+          vscode.env.appName = 'Visual Studio Code - Insiders';
           pathUnixJoinStub.returns(
             `${Utils.getAppDataDirPath()}/Code - Insiders/User`,
           );
@@ -238,7 +212,7 @@ describe('VSCodeManager: tests', function () {
         });
 
         it(`'Code - OSS'`, function () {
-          vscodeManager.env.appName = 'VSCode OSS';
+          vscode.env.appName = 'VSCode OSS';
           pathUnixJoinStub.returns(
             `${Utils.getAppDataDirPath()}/Code - OSS/User`,
           );
@@ -249,7 +223,7 @@ describe('VSCodeManager: tests', function () {
         });
 
         it(`'Code - OSS - Dev'`, function () {
-          vscodeManager.env.appName = 'VSCode OSS Dev';
+          vscode.env.appName = 'VSCode OSS Dev';
           pathUnixJoinStub.returns(
             `${Utils.getAppDataDirPath()}/code-oss-dev/User`,
           );
@@ -258,6 +232,21 @@ describe('VSCodeManager: tests', function () {
             `${Utils.getAppDataDirPath()}/code-oss-dev/User`,
           );
         });
+      });
+    });
+
+    context(`function 'openExternal'`, function () {
+      it(`opens the parsed URL`, async function () {
+        const url = 'https://example.com';
+        const uri = {} as VSCodeUri;
+        const parseStub = sandbox.stub().returns(uri);
+        const openExternalStub = sandbox.stub().resolves(true);
+        vscode.Uri.parse = parseStub;
+        vscodeManager.env.openExternal = openExternalStub;
+
+        expect(await vscodeManager.openExternal(url)).to.be.true;
+        expect(parseStub.calledOnceWithExactly(url)).to.be.true;
+        expect(openExternalStub.calledOnceWithExactly(uri)).to.be.true;
       });
     });
   });
