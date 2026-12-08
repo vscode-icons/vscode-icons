@@ -1,6 +1,6 @@
-import type { IFolderCollection } from '../models';
+import type { FolderCollection } from '../types';
 
-export const extensions: IFolderCollection = {
+export const extensions: FolderCollection = {
   default: {
     folder: { icon: 'folder' },
     root_folder: { icon: 'root_folder' },
@@ -122,15 +122,7 @@ export const extensions: IFolderCollection = {
     },
     {
       icon: 'component',
-      extensions: [
-        'component',
-        'components',
-        '.components',
-        'gui',
-        'src-ui',
-        'ui',
-        'widgets',
-      ],
+      extensions: ['component', 'components', '.components', 'widgets'],
     },
     {
       icon: 'composer',
@@ -187,7 +179,6 @@ export const extensions: IFolderCollection = {
     {
       icon: 'css2',
       extensions: ['css', '_css'],
-
       disabled: true,
     },
     { icon: 'cubit', extensions: ['cubits', 'cubit'] },
@@ -312,6 +303,10 @@ export const extensions: IFolderCollection = {
       light: true,
     },
     {
+      icon: 'fastlane',
+      extensions: ['fastlane'],
+    },
+    {
       icon: 'favicon',
       extensions: ['favicon', 'favicons'],
     },
@@ -334,8 +329,24 @@ export const extensions: IFolderCollection = {
       light: true,
     },
     {
+      icon: 'forgejo',
+      extensions: ['.forgejo'],
+    },
+    {
       icon: 'frontcommerce',
       extensions: ['.front-commerce'],
+    },
+    {
+      icon: 'frontend',
+      extensions: [
+        'frontend',
+        '.frontend',
+        'front-end',
+        '.front-end',
+        'ui',
+        'gui',
+        'src-ui',
+      ],
     },
     { icon: 'gcp', extensions: ['gcp', '.gcp'] },
     { icon: 'gemini', extensions: ['.gemini'] },
@@ -348,7 +359,12 @@ export const extensions: IFolderCollection = {
       extensions: ['.git', 'submodules', '.submodules'],
     },
     { icon: 'github', extensions: ['.github'] },
+    {
+      icon: 'githubactions',
+      extensions: ['workflows', 'workflow-templates', 'actions'],
+    },
     { icon: 'gitlab', extensions: ['.gitlab'] },
+    { icon: 'globals', extensions: ['globals', 'Globals'] },
     { icon: 'godot', extensions: ['godot', '.godot'] },
     {
       icon: 'gradle',
@@ -356,6 +372,7 @@ export const extensions: IFolderCollection = {
       light: true,
     },
     { icon: 'graphql', extensions: ['graphql'] },
+    { icon: 'greptile', extensions: ['.greptile'] },
     { icon: 'grok', extensions: ['.grok'] },
     { icon: 'grunt', extensions: ['grunt'] },
     {
@@ -439,7 +456,6 @@ export const extensions: IFolderCollection = {
     {
       icon: 'json_official',
       extensions: ['json'],
-
       disabled: true,
     },
     { icon: 'junie', extensions: ['.junie'] },
@@ -575,9 +591,11 @@ export const extensions: IFolderCollection = {
       extensions: ['mysqldb', 'mysql'],
       light: true,
     },
+    { icon: 'neon', extensions: ['neon'] },
     {
       icon: 'netlify',
-      extensions: ['netlify'],
+      extensions: ['.netlify', 'netlify'],
+      light: true,
     },
     { icon: 'next', extensions: ['.next'] },
     { icon: 'nginx', extensions: ['nginx', 'conf.d'] },
@@ -603,6 +621,7 @@ export const extensions: IFolderCollection = {
       icon: 'nuxt',
       extensions: ['nuxt', '.nuxt'],
     },
+    { icon: 'nyc', extensions: ['.nyc_output'] },
     {
       icon: 'ocx',
       extensions: ['.ocx'],
@@ -669,6 +688,10 @@ export const extensions: IFolderCollection = {
       extensions: ['route', 'routes', '_route', '_routes', 'router', 'routers'],
     },
     {
+      icon: 'rubygems',
+      extensions: ['.gem', 'gem'],
+    },
+    {
       icon: 'sass',
       extensions: ['sass', 'scss', '_sass', '_scss'],
       light: true,
@@ -685,6 +708,7 @@ export const extensions: IFolderCollection = {
       icon: 'seedkit',
       extensions: ['seedkit', '.seedkit'],
     },
+    { icon: 'semgrep', extensions: ['.semgrep'] },
     { icon: 'server', extensions: ['server', 'backend', '.backend'] },
     {
       icon: 'services',
@@ -747,6 +771,7 @@ export const extensions: IFolderCollection = {
       icon: 'swagger',
       extensions: ['swagger'],
     },
+    { icon: 'tanstack', extensions: ['.tanstack'], light: true },
     { icon: 'tauri', extensions: ['src-tauri'] },
     {
       icon: 'telegram',
@@ -774,6 +799,7 @@ export const extensions: IFolderCollection = {
         'specs',
         '.specs',
         'integration',
+        'integration_test',
       ],
     },
     { icon: 'theme', extensions: ['theme', 'themes'] },
@@ -809,7 +835,6 @@ export const extensions: IFolderCollection = {
     {
       icon: 'typings2',
       extensions: ['typings', 'types', '@types'],
-
       disabled: true,
     },
     {
@@ -854,7 +879,6 @@ export const extensions: IFolderCollection = {
     {
       icon: 'vs2',
       extensions: ['.vs'],
-
       disabled: true,
     },
     {
@@ -864,13 +888,11 @@ export const extensions: IFolderCollection = {
     {
       icon: 'vscode2',
       extensions: ['.vscode', 'vscode'],
-
       disabled: true,
     },
     {
       icon: 'vscode3',
       extensions: ['.vscode', 'vscode'],
-
       disabled: true,
     },
     {
@@ -880,13 +902,11 @@ export const extensions: IFolderCollection = {
     {
       icon: 'vscode_test2',
       extensions: ['.vscode-test'],
-
       disabled: true,
     },
     {
       icon: 'vscode_test3',
       extensions: ['.vscode-test'],
-
       disabled: true,
     },
     {

@@ -1,24 +1,32 @@
-import type { IFileExtension } from '../../src/models';
+import type { FileExtension } from '../../src/types';
 
 import { join } from 'path';
 
 import { expect } from 'chai';
-import { isEmpty, isEqual, uniqBy } from 'lodash';
 
 import { existsAsync } from '../../src/common/fsAsync';
 import { ConfigManager } from '../../src/configuration/configManager';
 import { constants } from '../../src/constants';
 import { extensions as files } from '../../src/iconsManifest/supportedExtensions';
-import { FileFormat } from '../../src/models';
+import * as enums from '../../src/types/enums';
+import { Utils } from '../../src/utils';
 
 describe('Specifications of supported extensions: tests', function () {
   context('ensures that', function () {
+    const supportedFiles = structuredClone(files.supported);
+    let testFiles: FileExtension[];
+
+    beforeEach(function () {
+      testFiles = structuredClone(supportedFiles);
+    });
+
     it(`an 'extension' declaration should NOT have a leading dot`, function () {
-      files.supported
+      testFiles
         .filter(
-          (file: IFileExtension) => file.extensions.length && !file.filename,
+          (file: FileExtension) =>
+            !!file.extensions && !!file.extensions.length && !file.filename,
         )
-        .forEach((file: IFileExtension) =>
+        .forEach((file: FileExtension) =>
           file.extensions.forEach(
             (extension: string) =>
               expect(
@@ -30,23 +38,23 @@ describe('Specifications of supported extensions: tests', function () {
     });
 
     it('all Angular icons are disabled by default', function () {
-      const ngIcons = files.supported.filter((file: IFileExtension) =>
+      const ngIcons = testFiles.filter((file: FileExtension) =>
         file.icon.startsWith('ng_'),
       );
 
       expect(ngIcons).to.not.be.empty;
-      ngIcons.forEach((file: IFileExtension) => {
+      ngIcons.forEach((file: FileExtension) => {
         expect(file.disabled).to.be.true;
       });
     });
 
     it('all Nest icons are disabled by default', function () {
-      const nestIcons = files.supported.filter((file: IFileExtension) =>
+      const nestIcons = testFiles.filter((file: FileExtension) =>
         file.icon.startsWith('nest_'),
       );
 
       expect(nestIcons).to.not.be.empty;
-      nestIcons.forEach((file: IFileExtension) => {
+      nestIcons.forEach((file: FileExtension) => {
         expect(file.disabled).to.be.true;
       });
     });
@@ -54,34 +62,37 @@ describe('Specifications of supported extensions: tests', function () {
     context('each supported', function () {
       const iconsDirPath = ConfigManager.iconsDir;
 
-      function ensureFormat(file: IFileExtension): void {
-        file.format ??= FileFormat.svg;
-      }
-
       context('extension', function () {
         it('defaults a missing format to svg', function () {
-          const file = { icon: 'example' } as IFileExtension;
-          ensureFormat(file);
-          expect(file.format).to.equal(FileFormat.svg);
+          const file = { icon: 'example' } as FileExtension;
+          file.format = Utils.fileFormatToString(file.format);
+
+          expect(
+            file.format,
+            `File format not defaulted to svg: ${file.format}`,
+          ).to.equal(`.${enums.FileFormat[enums.FileFormat.svg]}`);
         });
 
         it('preserves an explicit format', function () {
           const file = {
             icon: 'example',
-            format: FileFormat.svg,
-          } as IFileExtension;
-          ensureFormat(file);
-          expect(file.format).to.equal(FileFormat.svg);
+            format: enums.FileFormat.svg,
+          } as FileExtension;
+          file.format = Utils.fileFormatToString(file.format);
+
+          expect(file.format).to.equal(
+            `.${enums.FileFormat[enums.FileFormat.svg]}`,
+          );
         });
 
         it('has an associated icon file', async function () {
-          for (const supportedFile of files.supported) {
-            ensureFormat(supportedFile);
+          for (const supportedFile of testFiles) {
+            supportedFile.format = Utils.fileFormatToString(
+              supportedFile.format,
+            );
             const filename =
               `${constants.iconsManifest.fileTypePrefix}${supportedFile.icon}` +
-              `${constants.iconsManifest.iconSuffix}.${
-                FileFormat[supportedFile.format] as string
-              }`;
+              `${constants.iconsManifest.iconSuffix}${supportedFile.format}`;
             const iconFilePath = join(iconsDirPath, filename);
 
             const pathExists = await existsAsync(iconFilePath);
@@ -91,63 +102,203 @@ describe('Specifications of supported extensions: tests', function () {
         });
 
         context('does NOT have', function () {
-          it(`duplicate declaration`, function () {
-            const unique = uniqBy(files.supported, JSON.stringify);
+          it('icon-only declaration', function () {
+            testFiles.forEach((file: FileExtension) => {
+              expect(
+                Object.keys(file),
+                `Icon-only declaration for ${file.icon}`,
+              ).to.have.length.greaterThan(1);
+            });
+          });
 
-            expect(unique).to.have.lengthOf(files.supported.length);
+          it(`duplicate declaration`, function () {
+            const unique = new Set(
+              testFiles.map((file: FileExtension): string =>
+                JSON.stringify(file),
+              ),
+            );
+
+            expect(unique.size).to.equal(testFiles.length);
+          });
+
+          it(`filename extensions that can be expressed with glob declarations`, function () {
+            function getGlobExpressibleFilenameExtensions(
+              fileDeclarations: FileExtension[],
+            ): string[] {
+              const offenders: string[] = [];
+
+              fileDeclarations
+                .filter(
+                  (file: FileExtension) =>
+                    file.filename &&
+                    file.extensions &&
+                    file.extensions.length > 1,
+                )
+                .forEach((file: FileExtension) => {
+                  const parts = file.extensions.map((extension: string) => {
+                    const separatorIndex = extension.lastIndexOf('.');
+
+                    return separatorIndex > 0 &&
+                      separatorIndex < extension.length - 1
+                      ? [
+                          extension.slice(0, separatorIndex),
+                          extension.slice(separatorIndex + 1),
+                        ]
+                      : undefined;
+                  });
+
+                  if (parts.some(part => part === undefined)) {
+                    return;
+                  }
+
+                  const filenamesGlob = [
+                    ...new Set(parts.map(part => part[0])),
+                  ];
+                  const extensionsGlob = [
+                    ...new Set(parts.map(part => part[1])),
+                  ];
+                  const combinations = Utils.combine(
+                    filenamesGlob,
+                    extensionsGlob,
+                  );
+                  const declaredExtensions = new Set(file.extensions);
+                  const isMatrix =
+                    combinations.length === declaredExtensions.size &&
+                    combinations.every((extension: string) =>
+                      declaredExtensions.has(extension),
+                    );
+
+                  if (isMatrix) {
+                    offenders.push(
+                      `${file.icon}: ${file.extensions.join(', ')}`,
+                    );
+                  }
+                });
+
+              return offenders;
+            }
+
+            const offenders = getGlobExpressibleFilenameExtensions(testFiles);
+
+            const matrixOffenders = getGlobExpressibleFilenameExtensions([
+              {
+                icon: 'matrix',
+                filename: true,
+                extensions: ['babel.js', 'babel.cjs'],
+              },
+            ]);
+
+            expect(
+              offenders,
+              `Filename extensions can be expressed with glob declarations: ${offenders.join('; ')}`,
+            ).to.be.empty;
+
+            expect(matrixOffenders).to.deep.equal([
+              'matrix: babel.js, babel.cjs',
+            ]);
           });
 
           it(`same declaration with different 'extensions'`, function () {
             const checker = (
-              _file: IFileExtension,
-              file: IFileExtension,
+              _file: FileExtension,
+              file: FileExtension,
             ): boolean =>
               (!Reflect.has(_file, 'disabled') ||
                 _file.disabled !== file.disabled) &&
               !Reflect.has(_file, 'filename') &&
               !Reflect.has(file, 'filename') &&
-              !isEqual(_file.extensions, file.extensions) &&
+              JSON.stringify(_file.extensions) !==
+                JSON.stringify(file.extensions) &&
               !_file.checked &&
               _file.icon === file.icon;
 
-            files.supported.forEach((file: IFileExtension) => {
+            testFiles.forEach((file: FileExtension) => {
               file.checked = true;
-              const otherDeclarations: IFileExtension[] =
-                files.supported.filter((_file: IFileExtension) =>
-                  checker(_file, file),
-                );
+              const otherDeclarations: FileExtension[] = testFiles.filter(
+                (_file: FileExtension) => checker(_file, file),
+              );
 
               expect(otherDeclarations).to.be.empty;
             });
           });
 
-          context(`empty 'extensions' declaration`, function () {
+          context(`empty association declaration`, function () {
             it(`with 'filename' declaration`, function () {
-              const testCase = (_file: IFileExtension): boolean =>
+              const testCase = (_file: FileExtension): boolean =>
                 (!!_file.filename || !!_file.light) &&
-                isEmpty(_file.filenamesGlob) &&
-                isEmpty(_file.extensionsGlob) &&
-                isEmpty(_file.languages) &&
-                isEmpty(_file.extensions);
+                Utils.isEmpty(_file.filenamesGlob) &&
+                Utils.isEmpty(_file.extensionsGlob) &&
+                Utils.isEmpty(_file.languages) &&
+                Utils.isEmpty(_file.extensions);
 
-              files.supported.forEach((file: IFileExtension) => {
+              testFiles.forEach((file: FileExtension) => {
                 expect(testCase(file)).to.be.false;
               });
+
+              expect(testCase({ icon: 'example', filename: true })).to.be.true;
+            });
+
+            it(`does NOT declare empty 'extensions'`, function () {
+              files.supported
+                .filter((file: FileExtension) => file.extensions !== undefined)
+                .forEach((file: FileExtension) => {
+                  expect(
+                    file.extensions,
+                    `Empty 'extensions' declaration for ${file.icon}`,
+                  ).to.not.be.empty;
+                });
+            });
+
+            it(`does NOT declare empty 'filenamesGlob'`, function () {
+              files.supported
+                .filter(
+                  (file: FileExtension) => file.filenamesGlob !== undefined,
+                )
+                .forEach((file: FileExtension) => {
+                  expect(
+                    file.filenamesGlob,
+                    `Empty 'filenamesGlob' declaration for ${file.icon}`,
+                  ).to.not.be.empty;
+                });
+            });
+
+            it(`does NOT declare empty 'extensionsGlob'`, function () {
+              files.supported
+                .filter(
+                  (file: FileExtension) => file.extensionsGlob !== undefined,
+                )
+                .forEach((file: FileExtension) => {
+                  expect(
+                    file.extensionsGlob,
+                    `Empty 'extensionsGlob' declaration for ${file.icon}`,
+                  ).to.not.be.empty;
+                });
+            });
+
+            it(`does NOT declare empty 'languages'`, function () {
+              files.supported
+                .filter((file: FileExtension) => file.languages !== undefined)
+                .forEach((file: FileExtension) => {
+                  expect(
+                    file.languages,
+                    `Empty 'languages' declaration for ${file.icon}`,
+                  ).to.not.be.empty;
+                });
             });
           });
         });
 
         context('that has a light theme version', function () {
           it('has an associated icon file', async function () {
-            for (const supportedFile of files.supported.filter(
-              (file: IFileExtension) => file.light,
+            for (const supportedFile of testFiles.filter(
+              (file: FileExtension) => file.light,
             )) {
-              ensureFormat(supportedFile);
+              supportedFile.format = Utils.fileFormatToString(
+                supportedFile.format,
+              );
               const filename = `${constants.iconsManifest.fileTypeLightPrefix}${
                 supportedFile.icon
-              }${constants.iconsManifest.iconSuffix}.${
-                FileFormat[supportedFile.format] as string
-              }`;
+              }${constants.iconsManifest.iconSuffix}${supportedFile.format}`;
               const iconFilePath = join(iconsDirPath, filename);
 
               const pathExists = await existsAsync(iconFilePath);
