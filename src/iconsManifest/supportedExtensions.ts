@@ -4146,10 +4146,6 @@ export const extensions: FileCollection = {
       disabled: true,
     },
     {
-      icon: 'perl6',
-      languages: [languages.perl6],
-    },
-    {
       icon: 'pgsql',
       languages: [languages.pgsql],
     },
@@ -4758,7 +4754,7 @@ export const extensions: FileCollection = {
     { icon: 'rake', extensions: ['rake'] },
     {
       icon: 'raku',
-      languages: [languages.raku],
+      languages: [languages.raku, languages.perl6],
       light: true,
     },
     {
