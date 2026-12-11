@@ -349,7 +349,11 @@ export const languages = {
   lsl: { ids: 'lsl', knownExtensions: ['lsl'] },
   lua: { ids: ['lua', 'glua'], knownExtensions: ['lua'] },
   m4: { ids: 'm4', knownExtensions: ['m4'] },
-  makefile: { ids: ['makefile', 'makefile2'], knownExtensions: ['mk'] },
+  makefile: {
+    ids: ['makefile', 'makefile2'],
+    knownExtensions: ['mk', 'mak'],
+    knownFilenames: ['Makefile', 'makefile', 'GNUmakefile', 'OCamlMakefile'],
+  },
   markdown: {
     ids: ['chatagent', 'markdown'],
     knownExtensions: ['md', 'markdown', 'mdown', 'mkd'],
