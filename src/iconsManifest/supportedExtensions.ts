@@ -3066,9 +3066,9 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'markdownlint',
-      extensions: ['.markdownlintrc'],
+      extensions: ['.markdownlintrc', '.markdownlintignore'],
       filenamesGlob: ['.markdownlint', '.markdownlint-cli2'],
-      extensionsGlob: ['json', 'jsonc', 'yml', 'yaml', 'cjs'],
+      extensionsGlob: ['json', 'jsonc', 'yml', 'yaml', 'cjs', 'mjs'],
       filename: true,
     },
     {
