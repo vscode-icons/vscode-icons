@@ -4861,9 +4861,9 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'renovate',
-      extensions: ['.renovaterc', '.renovaterc.json'],
-      filenamesGlob: ['renovate'],
-      extensionsGlob: ['json', 'json5'],
+      extensions: ['.renovaterc'],
+      filenamesGlob: ['renovate', '.renovaterc'],
+      extensionsGlob: ['json', 'json5', 'jsonc'],
       filename: true,
     },
     {
