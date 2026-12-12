@@ -6,6 +6,7 @@ export const extensions: FolderCollection = {
     root_folder: { icon: 'root_folder' },
   },
   supported: [
+    { icon: 'adonisjs', extensions: ['.adonisjs'] },
     {
       icon: 'alpine',
       extensions: ['alpine'],
