@@ -1,3 +1,5 @@
+import type { ProcessPlatform } from '../types';
+
 import { homedir, tmpdir } from 'os';
 import { posix, relative } from 'path';
 
@@ -6,16 +8,17 @@ import * as enums from '../types/enums';
 
 export class Utils {
   public static getAppDataDirPath(): string {
-    switch (process.platform) {
-      case 'darwin':
-        return `${homedir()}/Library/Application Support`;
-      case 'linux':
-        return `${homedir()}/.config`;
-      case 'win32':
-        return process.env.APPDATA;
-      default:
-        return '/var/local';
+    const appDataDirs: ProcessPlatform<string> = {
+      darwin: `${homedir()}/Library/Application Support`,
+      linux: `${homedir()}/.config`,
+      win32: process.env.APPDATA,
+    };
+    const platform = process.platform;
+
+    if (Object.hasOwn(appDataDirs, platform)) {
+      return appDataDirs[platform as keyof ProcessPlatform<string>];
     }
+    return '/var/local';
   }
 
   public static pathUnixJoin(...paths: string[]): string {

@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "Cacher les icônes de dossier.",
   "configuration.presets.foldersAllDefaultIcon.description": "Utiliser une seule icône pour tous les dossiers.",
   "configuration.presets.hideExplorerArrows.description": "Cacher les flèches de dossier dans l'explorateur.",
-  "configuration.customIconFolderPath.description": "Le chemin du dossier contenant les icônes personnalisées sur votre ordinateur.",
+  "configuration.customIconFolderPath.description": "Le chemin physique du dossier parent contenant le dossier d’icônes personnalisées sur votre ordinateur local. Utilisez une chaîne pour un seul chemin, ou un objet spécifique au système d’exploitation avec les chemins linux, macos (ou osx) et windows.",
   "configuration.associations.files.description": "Associations personnalisées pour les icônes de fichier. (Ecrase les associations par défaut)",
   "configuration.associations.folders.description": "Associations personnalisées pour les icônes de dossier. (Ecrase les associations par défaut)",
   "configuration.associations.fileDefault.file.description": "Ce paramètre vous permet de modifier l'icône de fichier par défaut pour les thèmes sombres.",

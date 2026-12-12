@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "Если установлено значение 'true', все значки папок будут скрыты.",
   "configuration.presets.foldersAllDefaultIcon.description": "Если установлено значение 'true', все папки будут иметь стандартный значок.",
   "configuration.presets.hideExplorerArrows.description": "Если установлено значение 'true', стрелки возле значка папок будут скрыты.",
-  "configuration.customIconFolderPath.description": "Абсолютный путь до директории на этом компьютере в которой находится папка с пользовательскими значками.",
+  "configuration.customIconFolderPath.description": "Физический путь к родительской папке, содержащей папку с пользовательскими значками на локальном компьютере. Используйте строку для одного пути или объект для конкретной ОС с путями linux, macos (или osx) и windows.",
   "configuration.associations.files.description": "Эти настройки переопределят настройки значков файлов по-умолчанию.",
   "configuration.associations.folders.description": "Эти настройки переопределят настройки значков папок по-умолчанию.",
   "configuration.associations.fileDefault.file.description": "Настройка позволяет переопределить значок файла по-умолчанию для темной темы.",

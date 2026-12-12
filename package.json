@@ -354,8 +354,26 @@
           "description": "%configuration.presets.hideExplorerArrows.description%"
         },
         "vsicons.customIconFolderPath": {
-          "type": "string",
+          "type": [
+            "string",
+            "object"
+          ],
           "default": "",
+          "properties": {
+            "linux": {
+              "type": "string"
+            },
+            "macos": {
+              "type": "string"
+            },
+            "osx": {
+              "type": "string"
+            },
+            "windows": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
           "description": "%configuration.customIconFolderPath.description%"
         },
         "vsicons.associations.files": {
