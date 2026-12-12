@@ -597,7 +597,13 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'bundler',
-      extensions: ['gemfile', 'gemfile.lock'],
+      extensions: [
+        'gemfile',
+        'gemfile.lock',
+        'gemfile.next',
+        'gemfile.next.lock',
+        'gemfile_next.lock',
+      ],
       filename: true,
     },
     {
