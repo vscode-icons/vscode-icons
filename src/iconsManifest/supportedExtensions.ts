@@ -4303,6 +4303,7 @@ export const extensions: FileCollection = {
       extensions: ['pkh'],
     },
     { icon: 'plsql_package_spec', extensions: ['pks'] },
+    { icon: 'plumber', extensions: ['.plumber.yaml'], filename: true },
     {
       icon: 'pm2',
       filenamesGlob: ['ecosystem.config'],
