@@ -94,6 +94,9 @@ export interface VSCodeManagerContract {
   workspace: VSCodeWorkspace;
   isSupportedVersion: boolean;
   getWorkspacePaths(): string[];
+  /**
+   * @deprecated Use {@linkcode context.globalStorageUri.fsPath} instead.
+   */
   getAppUserDirPath(): string;
   openExternal(url: string): Thenable<boolean>;
 }
