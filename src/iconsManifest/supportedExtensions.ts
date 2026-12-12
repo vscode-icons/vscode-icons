@@ -1925,7 +1925,8 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'frontlangconfig',
-      extensions: ['frontlang.toml', 'frontlang.lock'],
+      filenamesGlob: ['frontlang'],
+      extensionsGlob: ['toml', 'lock'],
       filename: true,
     },
     {
