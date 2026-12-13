@@ -2648,8 +2648,13 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'knip',
-      extensions: ['knip.json', 'knip.jsonc', '.knip.json', '.knip.jsonc'],
-      filenamesGlob: ['knip.config', 'knip'],
+      filenamesGlob: ['knip', '.knip'],
+      extensionsGlob: ['json', 'jsonc'],
+      filename: true,
+    },
+    {
+      icon: 'knip',
+      filenamesGlob: ['knip', 'knip.config'],
       extensionsGlob: ['js', 'ts', 'mjs', 'cjs', 'mts', 'cts'],
       filename: true,
     },
