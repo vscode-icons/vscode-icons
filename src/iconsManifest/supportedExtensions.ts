@@ -74,6 +74,13 @@ export const extensions: FileCollection = {
       light: true,
     },
     {
+      icon: 'adonisjs',
+      extensions: ['.adonisrc.json', 'ace', 'ace.js', 'ace-manifest.json'],
+      filenamesGlob: ['adonisrc'],
+      extensionsGlob: ['js', 'ts'],
+      filename: true,
+    },
+    {
       icon: 'advpl',
       languages: [languages.advpl],
     },
