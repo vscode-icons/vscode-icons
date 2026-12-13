@@ -4493,7 +4493,8 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'precommit',
-      extensions: ['.pre-commit-config.yaml'],
+      filenamesGlob: ['.pre-commit-config', '.pre-commit-hooks'],
+      extensionsGlob: ['yaml'],
       filename: true,
     },
     {
