@@ -17,10 +17,10 @@ export class NotificationManager implements NotificationManagerContract {
     message: LangResourceLike,
     ...items: LangResourceLike[]
   ): Promise<LangResourceLike> {
-    const { msg, msgItems } = this.getLocalizedMessage(message, ...items);
+    const { msg, args } = this.getLocalizedMessage(message, ...items);
     const result = await this.vscodeManager.window.showInformationMessage(
       msg,
-      ...msgItems,
+      ...args,
     );
     return this.i18nManager.getLangResourceKey(result) || result;
   }
@@ -29,10 +29,10 @@ export class NotificationManager implements NotificationManagerContract {
     message: LangResourceLike,
     ...items: LangResourceLike[]
   ): Promise<LangResourceLike> {
-    const { msg, msgItems } = this.getLocalizedMessage(message, ...items);
+    const { msg, args } = this.getLocalizedMessage(message, ...items);
     const result = await this.vscodeManager.window.showWarningMessage(
       msg,
-      ...msgItems,
+      ...args,
     );
     return this.i18nManager.getLangResourceKey(result) || result;
   }
@@ -41,10 +41,10 @@ export class NotificationManager implements NotificationManagerContract {
     message: LangResourceLike,
     ...items: LangResourceLike[]
   ): Promise<LangResourceLike> {
-    const { msg, msgItems } = this.getLocalizedMessage(message, ...items);
+    const { msg, args } = this.getLocalizedMessage(message, ...items);
     const result = await this.vscodeManager.window.showErrorMessage(
       msg,
-      ...msgItems,
+      ...args,
     );
     return this.i18nManager.getLangResourceKey(result) || result;
   }
@@ -52,21 +52,15 @@ export class NotificationManager implements NotificationManagerContract {
   private getLocalizedMessage(
     message: LangResourceLike,
     ...items: LangResourceLike[]
-  ): { msg: string; msgItems: string[] } {
-    let msg: string;
-    if (typeof message === 'string' && message.includes('%s')) {
-      const matchesLength: number = message.match(/%s/g).length;
-      const sItems: LangResourceLike[] = items.splice(0, matchesLength);
-      const msgs: string[] = sItems.map((sItem: LangResourceLike): string =>
-        this.i18nManager.localize(sItem),
-      );
-      msg = format(message, ...msgs);
-    } else {
-      msg = this.i18nManager.localize(message);
-    }
-    const msgItems: string[] = items.map((item: LangResourceLike): string =>
+  ): { msg: string; args: string[] } {
+    let msg: string = this.i18nManager.localize(message);
+    const args: string[] = items.map((item: LangResourceLike): string =>
       this.i18nManager.localize(item),
     );
-    return { msg, msgItems };
+    if (msg.includes('%s')) {
+      const count: number = msg.match(/%s/g)?.length ?? 0;
+      msg = format(msg, ...args.splice(0, count));
+    }
+    return { msg, args };
   }
 }

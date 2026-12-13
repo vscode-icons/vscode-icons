@@ -259,6 +259,14 @@ export class ConfigManager implements ConfigManagerContract {
 
   public async getCustomIconsDirPath(directoryPath: string): Promise<string> {
     if (!directoryPath) {
+      const legacyPath = this.vscodeManager.getAppUserDirPath();
+      const customIconsDirPathLegacy = Utils.pathUnixJoin(
+        legacyPath,
+        constants.extension.customIconFolderName,
+      );
+      if (await existsAsync(customIconsDirPathLegacy)) {
+        return legacyPath;
+      }
       return this.vscodeManager.context.globalStorageUri.fsPath;
     }
     const workspacePaths: string[] = this.vscodeManager.getWorkspacePaths();

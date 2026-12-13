@@ -224,8 +224,22 @@ describe('ExtensionManagerContract: tests', function () {
 
         expect(notifyManagerStub.notifyWarning.calledOnce).to.be.true;
         expect(notifyManagerStub.notifyWarning.firstCall.args[0]).to.include(
-          '/path/to/global/storage',
+          '%s',
         );
+        expect(
+          notifyManagerStub.notifyWarning.firstCall.args[1],
+        ).to.deep.include({
+          path: '/path/to/global/storage/vsicons-custom-icons',
+        });
+      });
+
+      it(`does not warn when the legacy custom icons directory does not exist`, async function () {
+        isNewVersionStub.value(false);
+        sandbox.stub(fsAsync, 'existsAsync').resolves(false);
+
+        await extensionManager.activate();
+
+        expect(notifyManagerStub.notifyWarning.called).to.be.false;
       });
 
       context(`shows an Error message`, function () {

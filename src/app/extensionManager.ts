@@ -84,7 +84,7 @@ export class ExtensionManager implements types.ExtensionManagerContract {
     }
 
     // Warn about new custom icons directory
-    await this.warnCustomIconsDirectory();
+    void this.warnCustomIconsDirectory();
   }
   //#endregion
 
@@ -606,12 +606,16 @@ export class ExtensionManager implements types.ExtensionManagerContract {
     );
     if (await existsAsync(customIconsDirPathLegacy)) {
       const message =
-        'Custom icons default directory is now: ' +
-        `'${this.vscodeManager.context.globalStorageUri.fsPath}/${
-          constants.extension.customIconFolderName
-        }'. Old directory will stop working after January 2028. ` +
+        `Custom icons default directory is now: '%s'. ` +
+        'Old directory will stop working after January 2028. ' +
         'Please move your custom icons to the new directory.';
-      await this.notificationManager.notifyWarning(message);
+      const customIconsPath = Utils.pathUnixJoin(
+        this.vscodeManager.context.globalStorageUri.fsPath,
+        constants.extension.customIconFolderName,
+      );
+      await this.notificationManager.notifyWarning(message, {
+        path: customIconsPath,
+      });
     }
   }
 

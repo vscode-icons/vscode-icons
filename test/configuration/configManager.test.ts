@@ -1119,13 +1119,39 @@ describe('ConfigManagerContract: tests', function () {
     });
 
     context(`function 'getCustomIconsDirPath'`, function () {
-      it(`returns the app user directory, when no directory path is provided`, async function () {
-        const appUserDirPath = '/Path/To/App/User/Dir/Path';
-        vscodeManagerStub.getAppUserDirPath.returns(appUserDirPath);
+      context(`when no directory path is provided`, function () {
+        it(`returns the legacy parent directory, when the custom icons directory exists`, async function () {
+          const appUserDirPath = '/Legacy/App/User/Dir';
+          const legacyDirPath = '/Legacy/App/User/Dir/vsicons-custom-icons';
+          vscodeManagerStub.getAppUserDirPath.returns(appUserDirPath);
+          pathUnixJoinStub.returns(legacyDirPath);
+          const existsAsyncStub = sandbox
+            .stub(fsAsync, 'existsAsync')
+            .resolves(true);
 
-        const dirPath = await configManager.getCustomIconsDirPath('');
+          const dirPath = await configManager.getCustomIconsDirPath('');
 
-        expect(dirPath).to.be.equal(appUserDirPath);
+          expect(
+            pathUnixJoinStub.calledOnceWithExactly(
+              appUserDirPath,
+              constants.extension.customIconFolderName,
+            ),
+          ).to.be.true;
+          expect(existsAsyncStub.calledOnceWithExactly(legacyDirPath)).to.be
+            .true;
+          expect(dirPath).to.equal(appUserDirPath);
+        });
+
+        it(`returns the global storage directory, when the legacy directory does NOT exist`, async function () {
+          const globalStorageDirPath = '/Path/To/App/User/Dir/Path';
+          vscodeManagerStub.getAppUserDirPath.returns('/Legacy/App/User/Dir');
+          pathUnixJoinStub.returns('/Legacy/App/User/Dir/vsicons-custom-icons');
+          sandbox.stub(fsAsync, 'existsAsync').resolves(false);
+
+          const dirPath = await configManager.getCustomIconsDirPath('');
+
+          expect(dirPath).to.equal(globalStorageDirPath);
+        });
       });
 
       context(`returns the provide directory path, when`, function () {

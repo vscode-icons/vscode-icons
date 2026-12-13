@@ -291,7 +291,11 @@ export interface OSSpecific {
   win32: string;
 }
 
-export type LangResourceLike = string | number | LangResourceKeys;
+export type LangResourceLike = string | number | LangResourcePath;
+
+export interface LangResourcePath {
+  path: string;
+}
 
 export interface NotificationManagerContract {
   notifyInfo(
