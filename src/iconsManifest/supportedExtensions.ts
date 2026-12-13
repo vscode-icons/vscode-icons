@@ -4243,6 +4243,7 @@ export const extensions: FileCollection = {
       icon: 'phraseapp',
       extensions: ['.phraseapp.yml'],
       filename: true,
+      light: true,
     },
     {
       icon: 'pine',
