@@ -34,10 +34,61 @@ read_and_validate_pr_number() {
   echo "found=true" >>"$GITHUB_OUTPUT"
 }
 
-publish_previews_and_build_comments() {
-  local notices=''
-  local -a entries=()
+prepare_commit() {
+  local pr_dir=$1
+  local dest_dir=$2
+  local staging_dir=$3
+  local -n published_files=$4
 
+  git fetch -q --depth=1 origin "$WIKI_BRANCH"
+  git checkout -q -B "$WIKI_BRANCH" FETCH_HEAD
+  git clean -q -fdx
+
+  rm -rf "$pr_dir"
+  if [ ${#published_files[@]} -gt 0 ]; then
+    mkdir -p "$dest_dir"
+    cp "$staging_dir"/*.png "$dest_dir/"
+  fi
+
+  git add -A
+  if git diff --cached --quiet; then
+    return 1
+  fi
+  local commit_message="chore(previews): update previews for PR #${PR_NUMBER}"
+  commit_message+=" (run ${RUN_ID})"
+  git commit -q -m "$commit_message"
+}
+
+is_pr_head_current() {
+  local pr_head_sha
+  pr_head_sha=$(gh api "repos/${REPO}/pulls/${PR_NUMBER}" --jq '.head.sha') || return 2
+  if [ "$pr_head_sha" != "$HEAD_SHA" ]; then
+    printf '::warning::PR #%s head moved to %s; skipping outdated comments.\n' \
+      "$PR_NUMBER" "$pr_head_sha"
+    return 1
+  fi
+}
+
+load_preview_comments() {
+  local -n existing_comments=$1
+  local -n duplicate_comments=$2
+
+  local id index
+  while IFS=$'\t' read -r id index; do
+    [ -z "$id" ] && continue
+    if [ -z "${existing_comments[$index]:-}" ]; then
+      existing_comments["$index"]=$id
+    else
+      duplicate_comments+=("$id")
+    fi
+  done < <(gh api --paginate "repos/${REPO}/issues/${PR_NUMBER}/comments" --jq '
+    .[]
+    | select(.user.login == "github-actions[bot]")
+    | {id: .id, marker: (.body | capture("<!-- svg-preview-comment(:(?<n>[0-9]+))? -->"))}
+    | "\(.id)\t\(.marker.n // "1")"')
+}
+
+publish_previews() {
   # Replace each PR's previews on every run; run IDs avoid serving
   # stale cached URLs.
   local pr_dir="previews/pr-${PR_NUMBER}"
@@ -48,7 +99,6 @@ publish_previews_and_build_comments() {
   remote_url+="${GH_TOKEN}@github.com/${REPO}.wiki.git"
 
   mkdir -p "$staging_dir"
-  local -a published=()
 
   while IFS=$'\t' read -r base_name size png_name; do
     [ -z "$png_name" ] && continue
@@ -85,33 +135,13 @@ publish_previews_and_build_comments() {
   git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
   git remote add origin "$remote_url"
 
-  # Returns 1 when there is nothing to commit.
-  prepare_commit() {
-    git fetch -q --depth=1 origin "$WIKI_BRANCH"
-    git checkout -q -B "$WIKI_BRANCH" FETCH_HEAD
-    git clean -q -fdx
-
-    rm -rf "$pr_dir"
-    if [ ${#published[@]} -gt 0 ]; then
-      mkdir -p "$dest_dir"
-      cp "$staging_dir"/*.png "$dest_dir/"
-    fi
-
-    git add -A
-    if git diff --cached --quiet; then
-      return 1
-    fi
-    local commit_message="chore(previews): update previews for PR #${PR_NUMBER}"
-    commit_message+=" (run ${RUN_ID})"
-    git commit -q -m "$commit_message"
-  }
-
   # Retries cover manual wiki edits; workflow concurrency serializes
   # normal pushes.
   local pushed=false
   local attempt
   for attempt in {1..5}; do
-    if ! prepare_commit; then
+    # Returns 1 when there is nothing to commit.
+    if ! prepare_commit "$pr_dir" "$dest_dir" "$staging_dir" published; then
       echo "No preview changes to publish."
       pushed=true
       break
@@ -133,6 +163,11 @@ publish_previews_and_build_comments() {
   fi
 
   local base_url="https://raw.githubusercontent.com/wiki/${REPO}/${dest_dir}"
+  echo "Published ${#published[@]} previews to ${base_url}"
+}
+
+build_comments() {
+  local base_url="https://raw.githubusercontent.com/wiki/${REPO}/previews/pr-${PR_NUMBER}/${RUN_ID}"
   local item safe_name safe_size safe_png entry
   for item in "${published[@]}"; do
     IFS=$'\t' read -r safe_name safe_size safe_png <<<"$item"
@@ -140,7 +175,6 @@ publish_previews_and_build_comments() {
       "$safe_name" "$safe_size" "$base_url" "$safe_png"
     entries+=("$entry")
   done
-  echo "Published ${#published[@]} previews to ${base_url}"
 
   # Keep comments below GitHub's 65536-character limit without splitting
   # entries.
@@ -176,46 +210,29 @@ publish_previews_and_build_comments() {
   echo "comments_dir=$comments_dir" >>"$GITHUB_OUTPUT"
 }
 
-create_update_or_delete_comments() {
-  # Never overwrite comments if a newer push arrived while this run was waiting.
-  local pr_head_sha
-  pr_head_sha=$(gh api "repos/${REPO}/pulls/${PR_NUMBER}" --jq '.head.sha')
-  if [ "$pr_head_sha" != "$HEAD_SHA" ]; then
-    printf '::warning::PR #%s head moved to %s; skipping outdated comments.\n' \
-      "$PR_NUMBER" "$pr_head_sha"
-    return
-  fi
+publish_previews_and_build_comments() {
+  # Bash dynamically scopes these variables to the two helper functions.
+  local -a entries=() published=()
+  local notices=''
+  publish_previews
+  build_comments
+}
 
-  # Existing preview comments by index. Legacy comments count as index 1.
-  local -A existing=()
-  local -a duplicates=()
-  local id index
-  while IFS=$'\t' read -r id index; do
-    [ -z "$id" ] && continue
-    if [ -z "${existing[$index]:-}" ]; then
-      existing[$index]=$id
-    else
-      duplicates+=("$id")
-    fi
-  done < <(gh api --paginate "repos/${REPO}/issues/${PR_NUMBER}/comments" --jq '
-    .[]
-    | select(.user.login == "github-actions[bot]")
-    | (.body | capture("<!-- svg-preview-comment(:(?<n>[0-9]+))? -->")) as $m
-    | "\(.id)\t\($m.n // "1")"')
+create_update_comments() {
+  local -n matched_comments=$1
+  shift
+  local id payload comment_file
 
-  local -a files=()
-  mapfile -t files < <(find comments -name '*.md' | sort)
-  local total=${#files[@]}
-  local i n payload
-  for i in "${!files[@]}"; do
-    n=$((i + 1))
-    payload=$(jq -Rs '{body: .}' "${files[$i]}")
-    id="${existing[$n]:-}"
+  local total=$# n=0
+  for comment_file in "$@"; do
+    n=$((n + 1))
+    payload=$(jq -Rs '{body: .}' "$comment_file")
+    id="${matched_comments[$n]:-}"
     if [ -n "$id" ]; then
       gh api -X PATCH "repos/${REPO}/issues/comments/${id}" --input - \
         <<<"$payload" >/dev/null
       echo "Updated comment ${n}/${total} (${id})."
-      unset "existing[$n]"
+      unset "matched_comments[$n]"
     else
       gh api -X POST "repos/${REPO}/issues/${PR_NUMBER}/comments" --input - \
         <<<"$payload" >/dev/null
@@ -223,9 +240,27 @@ create_update_or_delete_comments() {
       sleep 1
     fi
   done
+}
 
-  for id in "${existing[@]}" "${duplicates[@]}"; do
+delete_comments() {
+  local id
+
+  for id in "$@"; do
     gh api -X DELETE "repos/${REPO}/issues/comments/${id}" >/dev/null
     echo "Deleted stale comment ${id}."
   done
+}
+
+sync_preview_comments() {
+  # Never overwrite comments if a newer push arrived while this run was waiting.
+  is_pr_head_current || { [ "$?" -eq 1 ] && return 0; return 1; }
+
+  # Existing preview comments by index. Legacy comments count as index 1.
+  local -A existing=()
+  local -a duplicates=() files=()
+  load_preview_comments existing duplicates
+  mapfile -t files < <(find comments -name '*.md' | sort)
+
+  create_update_comments existing "${files[@]}"
+  delete_comments "${existing[@]}" "${duplicates[@]}"
 }
