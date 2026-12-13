@@ -5054,6 +5054,12 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'rumdl',
+      filenamesGlob: ['.rumdl', 'rumdl'],
+      extensionsGlob: ['toml'],
+      filename: true,
+    },
+    {
       icon: 'rust',
       languages: [languages.rust],
       light: true,
