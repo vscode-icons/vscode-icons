@@ -106,4 +106,4 @@ jobs:
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           source .github/scripts/svg-icon-check-comment.sh
-          create_update_or_delete_comments
+          sync_preview_comments
