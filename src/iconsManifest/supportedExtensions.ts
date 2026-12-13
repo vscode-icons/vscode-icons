@@ -603,6 +603,8 @@ export const extensions: FileCollection = {
         'gemfile.next',
         'gemfile.next.lock',
         'gemfile_next.lock',
+        'gemfile.private',
+        'gemfile.private.lock',
       ],
       filename: true,
     },
