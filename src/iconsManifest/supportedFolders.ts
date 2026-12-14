@@ -849,6 +849,10 @@ export const extensions: FolderCollection = {
       extensions: ['vagrant', '.vagrant'],
     },
     {
+      icon: 'vcpkg',
+      extensions: ['vcpkg_installed'],
+    },
+    {
       icon: 'vercel',
       extensions: ['.vercel'],
     },
