@@ -604,7 +604,15 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'bundler',
-      extensions: ['gemfile', 'gemfile.lock'],
+      extensions: [
+        'gemfile',
+        'gemfile.lock',
+        'gemfile.next',
+        'gemfile.next.lock',
+        'gemfile_next.lock',
+        'gemfile.private',
+        'gemfile.private.lock',
+      ],
       filename: true,
     },
     {
@@ -2773,16 +2781,14 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'knip',
-      extensions: [
-        'knip.json',
-        'knip.jsonc',
-        '.knip.json',
-        '.knip.jsonc',
-        'knip.ts',
-        'knip.js',
-        'knip.config.ts',
-        'knip.config.js',
-      ],
+      filenamesGlob: ['knip', '.knip'],
+      extensionsGlob: ['json', 'jsonc'],
+      filename: true,
+    },
+    {
+      icon: 'knip',
+      filenamesGlob: ['knip', 'knip.config'],
+      extensionsGlob: ['js', 'ts', 'mjs', 'cjs', 'mts', 'cts'],
       filename: true,
     },
     { icon: 'ko', extensions: ['.ko.yaml'], filename: true },
@@ -4516,7 +4522,8 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'precommit',
-      extensions: ['.pre-commit-config.yaml'],
+      filenamesGlob: ['.pre-commit-config', '.pre-commit-hooks'],
+      extensionsGlob: ['yaml'],
       filename: true,
     },
     {
@@ -5073,6 +5080,12 @@ export const extensions: FileCollection = {
     {
       icon: 'ruff',
       filenamesGlob: ['ruff', '.ruff'],
+      extensionsGlob: ['toml'],
+      filename: true,
+    },
+    {
+      icon: 'rumdl',
+      filenamesGlob: ['.rumdl', 'rumdl'],
       extensionsGlob: ['toml'],
       filename: true,
     },
