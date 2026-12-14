@@ -6,6 +6,7 @@ export const extensions: FolderCollection = {
     root_folder: { icon: 'root_folder' },
   },
   supported: [
+    { icon: 'adonisjs', extensions: ['.adonisjs'] },
     {
       icon: 'alpine',
       extensions: ['alpine'],
@@ -110,6 +111,11 @@ export const extensions: FolderCollection = {
     {
       icon: 'client',
       extensions: ['client', 'clients'],
+    },
+    {
+      icon: 'cline',
+      extensions: ['.clinerules', '.cline', 'Cline'],
+      light: true,
     },
     {
       icon: 'cloudflare',
@@ -303,6 +309,10 @@ export const extensions: FolderCollection = {
       light: true,
     },
     {
+      icon: 'fastlane',
+      extensions: ['fastlane'],
+    },
+    {
       icon: 'favicon',
       extensions: ['favicon', 'favicons'],
     },
@@ -360,6 +370,7 @@ export const extensions: FolderCollection = {
       extensions: ['workflows', 'workflow-templates', 'actions'],
     },
     { icon: 'gitlab', extensions: ['.gitlab'] },
+    { icon: 'globals', extensions: ['globals', 'Globals'] },
     { icon: 'godot', extensions: ['godot', '.godot'] },
     {
       icon: 'gradle',
@@ -589,7 +600,8 @@ export const extensions: FolderCollection = {
     { icon: 'neon', extensions: ['neon'] },
     {
       icon: 'netlify',
-      extensions: ['netlify'],
+      extensions: ['.netlify', 'netlify'],
+      light: true,
     },
     { icon: 'next', extensions: ['.next'] },
     { icon: 'nginx', extensions: ['nginx', 'conf.d'] },
@@ -622,6 +634,7 @@ export const extensions: FolderCollection = {
       light: true,
     },
     { icon: 'ohpm', extensions: ['oh_modules'] },
+    { icon: 'opencode', extensions: ['.opencode', 'opencode'], light: true },
     {
       icon: 'package',
       extensions: ['package', 'packages', '.package', '.packages', 'pkg'],
@@ -765,6 +778,7 @@ export const extensions: FolderCollection = {
       icon: 'swagger',
       extensions: ['swagger'],
     },
+    { icon: 'tanstack', extensions: ['.tanstack'], light: true },
     { icon: 'tauri', extensions: ['src-tauri'] },
     {
       icon: 'telegram',
@@ -861,8 +875,18 @@ export const extensions: FolderCollection = {
       ],
     },
     {
+      icon: 'viteplus',
+      extensions: ['vite-plus', '.vite-hooks'],
+      light: true,
+    },
+    {
       icon: 'vitepress',
       extensions: ['.vitepress'],
+    },
+    {
+      icon: 'vitest',
+      extensions: ['.vitest', '.vitest-attachments', '.vitest-reports'],
+      light: true,
     },
     {
       icon: 'void',
