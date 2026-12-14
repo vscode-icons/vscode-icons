@@ -1367,7 +1367,7 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'docker',
-      extensions: ['.dockerignore'],
+      extensions: ['.dockerignore', 'sbxenv.yaml'],
       filenamesGlob: [
         'compose',
         'docker-compose',
@@ -1389,7 +1389,7 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'docker2',
-      extensions: ['.dockerignore'],
+      extensions: ['.dockerignore', 'sbxenv.yaml'],
       filenamesGlob: [
         'compose',
         'docker-compose',
@@ -1411,7 +1411,7 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'docker3',
-      extensions: ['.dockerignore'],
+      extensions: ['.dockerignore', 'sbxenv.yaml'],
       filenamesGlob: [
         'compose',
         'docker-compose',
