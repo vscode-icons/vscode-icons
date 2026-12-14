@@ -275,6 +275,12 @@ export const extensions: FolderCollection = {
     {
       icon: 'docker',
       extensions: ['docker', '.docker'],
+      light: true,
+    },
+    {
+      icon: 'docker2',
+      extensions: ['docker', '.docker'],
+      disabled: true,
     },
     {
       icon: 'docs',
