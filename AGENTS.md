@@ -146,7 +146,9 @@ test/                               # Test files (mirrors src/)
 
 ## Adding a Folder Icon
 
-1. Create TWO SVG icons:
+1. Create TWO SVG icons (or generate them from an existing file icon with
+   [folder-icon-maker](https://github.com/vscode-icons/folder-icon-maker),
+   [web app](https://vscode-icons.github.io/folder-icon-maker/)):
    - `icons/folder_type_{name}.svg` (collapsed)
    - `icons/folder_type_{name}_opened.svg` (expanded)
 
@@ -260,5 +262,7 @@ chore(version): bump to 12.17.0
 
 - Reference the issue: `Fixes #IssueNumber`
 - PR title: short description with conventional commit prefix
+- For folder icon PRs, use `.github/PULL_REQUEST_TEMPLATE/folder_icon.md`
+  (indicates whether `folder-icon-maker` was used and any custom settings)
 - Icon SVGs must pass `lint:svgo` and `lint:svg`
 - The CI will automatically generate icon preview images for SVG changes
