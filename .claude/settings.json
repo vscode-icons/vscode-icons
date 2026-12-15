@@ -6,6 +6,8 @@
       "Bash(npm run format:*)",
       "Bash(npm run compile:dev:*)",
       "Bash(npm run build:dev:*)",
+      "Bash(npm run check:*)",
+      "Bash(npm run optimize-icon:*)",
       "Bash(npm outdated:*)",
       "Bash(npm audit:*)"
     ]
