@@ -822,7 +822,7 @@ export const extensions: FolderCollection = {
         'tooling',
       ],
     },
-    { icon: 'travis', extensions: ['.travis'] },
+    { icon: 'travis', extensions: ['.travis'], light: true },
     {
       icon: 'trunk',
       extensions: ['.trunk'],

@@ -5770,6 +5770,7 @@ export const extensions: FileCollection = {
       icon: 'travis',
       extensions: ['.travis.yml'],
       filename: true,
+      light: true,
     },
     {
       icon: 'tree',
