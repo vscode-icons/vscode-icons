@@ -217,12 +217,15 @@ interface Language {
 `npm test` automatically validates:
 
 - Every icon entry has its SVG file(s) in `icons/` (including `_opened.svg` for
-  folders and `*_light_*.svg` when `light: true`)
-- No duplicate `icon` entries or declarations
+  folders, and `file_type_light_{icon}.svg` for files when `light: true`)
+- No duplicate exact declarations or same-`icon` entries with differing
+  `extensions`
 - No leading dots on `extensions` when `filename` is not `true`
 - No empty `extensions`, `languages`, `filenamesGlob`, or `extensionsGlob`
   arrays (omit the property instead)
-- Entries without `extensions` provide `languages` or glob alternatives
+- Entries without `extensions` provide `languages` or glob alternatives when
+  `filename` or `light` is set (and always include at least one property besides
+  `icon`)
 
 **Always run `npm test` before submitting changes.**
 
@@ -231,12 +234,13 @@ interface Language {
 Keep visible SVG artwork at least 2px from every edge, except the left edge of
 folder icons; `npm run lint:svg` enforces this margin.
 
-Folder type icons and default root folder icons must begin with the
-corresponding paths from `icons/default_folder.svg` or
+Folder type icons, default folder icons, and default root folder icons must
+begin with the corresponding paths from `icons/default_folder.svg` or
 `icons/default_folder_opened.svg` (colors may differ), followed by the overlay
 artwork. The opened and closed folder shapes must have equal top, right, and
 bottom margins, and their overlays must be identical, including their colors and
-position. The shape and margin checks compare the linted file with its
+position (enforced by `.svglintrc.mjs`: max 28×23px, top 6–20px, right 2–4px,
+bottom 2–6px). The shape and margin checks compare the linted file with its
 corresponding default folder shape; the overlay check compares both variants.
 The overlay check skips missing counterparts; tests verify icon files for
 supported folder entries.

@@ -10,8 +10,8 @@ The user will provide a PR number or URL.
 2. **Check icon naming**: Verify SVG files follow naming convention:
    - File icons: `file_type_{name}.svg`
    - Folder icons: `folder_type_{name}.svg` and `folder_type_{name}_opened.svg`
-   - Light variants: `file_type_light_{name}.svg` or
-     `folder_type_light_{name}.svg`
+   - Light variants: `file_type_light_{name}.svg`, or both
+     `folder_type_light_{name}.svg` and `folder_type_light_{name}_opened.svg`
 
 3. **Check config entry**: Verify the entry in `supportedExtensions.ts` or
    `supportedFolders.ts`:
@@ -20,7 +20,8 @@ The user will provide a PR number or URL.
    - Does the `icon` value match the SVG filename?
    - Are `extensions` entries formatted correctly (no leading dot for
      non-filename entries)?
-   - If `light: true`, does the light SVG exist?
+   - If `light: true`, do the light SVG(s) exist (both closed and opened for
+     folders)?
    - If folder, does the `_opened.svg` variant exist and match the
      `default_folder` shape/margin/overlay rules in `AGENTS.md`?
 

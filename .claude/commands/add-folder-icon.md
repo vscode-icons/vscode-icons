@@ -38,6 +38,7 @@ The user will provide the folder icon name and the folder names it should match.
    - `npm run lint:svgo ./icons/folder_type_{name}.svg ./icons/folder_type_{name}_opened.svg`
    - `npm run lint:svg ./icons/folder_type_{name}.svg ./icons/folder_type_{name}_opened.svg`
    - `npx eslint --fix src/iconsManifest/supportedFolders.ts`
+   - `npx prettier --write src/iconsManifest/supportedFolders.ts`
    - `npm test`
 
 6. **Report**: Show the user what was created and which files were modified.
