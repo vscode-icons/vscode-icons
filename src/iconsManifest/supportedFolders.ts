@@ -628,11 +628,7 @@ export const extensions: FolderCollection = {
       extensions: ['nuxt', '.nuxt'],
     },
     { icon: 'nyc', extensions: ['.nyc_output'] },
-    {
-      icon: 'ocx',
-      extensions: ['.ocx'],
-      light: true,
-    },
+    { icon: 'ocx', extensions: ['.ocx'] },
     { icon: 'ohpm', extensions: ['oh_modules'] },
     { icon: 'opencode', extensions: ['.opencode', 'opencode'], light: true },
     {
