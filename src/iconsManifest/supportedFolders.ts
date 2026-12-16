@@ -428,6 +428,7 @@ export const extensions: FolderCollection = {
         'icons',
         'icon',
         'ico',
+        'pix',
         'screenshot',
         'screenshots',
         'svg',
