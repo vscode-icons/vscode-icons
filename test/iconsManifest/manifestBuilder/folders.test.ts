@@ -741,12 +741,12 @@ describe('ManifestBuilder: folders icons test', function () {
                   )
                   .forEach((folder: FolderExtension) => {
                     const filename = `${
-                      constants.iconsManifest.folderTypePrefix
+                      constants.iconsManifest.folderTypeLightPrefix
                     }${folder.icon}${
                       constants.iconsManifest.iconSuffix
                     }${Utils.fileFormatToString(folder.format)}`;
 
-                    const definition = `${constants.iconsManifest.definitionFolderPrefix}${folder.icon}`;
+                    const definition = `${constants.iconsManifest.definitionFolderLightPrefix}${folder.icon}`;
                     const def = manifest.vscode.iconDefinitions[
                       definition
                     ] as IconAssociation;
@@ -770,12 +770,12 @@ describe('ManifestBuilder: folders icons test', function () {
                   )
                   .forEach((folder: FolderExtension) => {
                     const filename = `${
-                      constants.iconsManifest.folderTypePrefix
+                      constants.iconsManifest.folderTypeLightPrefix
                     }${folder.icon}_opened${
                       constants.iconsManifest.iconSuffix
                     }${Utils.fileFormatToString(folder.format)}`;
 
-                    const definition = `${constants.iconsManifest.definitionFolderPrefix}${folder.icon}_open`;
+                    const definition = `${constants.iconsManifest.definitionFolderLightPrefix}${folder.icon}_open`;
                     const def = manifest.vscode.iconDefinitions[
                       definition
                     ] as IconAssociation;
@@ -1564,12 +1564,12 @@ describe('ManifestBuilder: folders icons test', function () {
                   )
                   .forEach((folder: FolderExtension) => {
                     const filename = `${
-                      constants.iconsManifest.folderTypePrefix
+                      constants.iconsManifest.folderTypeLightPrefix
                     }${folder.icon}${
                       constants.iconsManifest.iconSuffix
                     }${Utils.fileFormatToString(folder.format)}`;
 
-                    const definition = `${constants.iconsManifest.definitionFolderPrefix}${folder.icon}`;
+                    const definition = `${constants.iconsManifest.definitionFolderLightPrefix}${folder.icon}`;
                     const def = manifest.vscode.iconDefinitions[
                       definition
                     ] as IconAssociation;
@@ -1593,12 +1593,12 @@ describe('ManifestBuilder: folders icons test', function () {
                   )
                   .forEach((folder: FolderExtension) => {
                     const filename = `${
-                      constants.iconsManifest.folderTypePrefix
+                      constants.iconsManifest.folderTypeLightPrefix
                     }${folder.icon}_opened${
                       constants.iconsManifest.iconSuffix
                     }${Utils.fileFormatToString(folder.format)}`;
 
-                    const definition = `${constants.iconsManifest.definitionFolderPrefix}${folder.icon}_open`;
+                    const definition = `${constants.iconsManifest.definitionFolderLightPrefix}${folder.icon}_open`;
                     const def = manifest.vscode.iconDefinitions[
                       definition
                     ] as IconAssociation;
@@ -2344,12 +2344,12 @@ describe('ManifestBuilder: folders icons test', function () {
                   )
                   .forEach((folder: FolderExtension) => {
                     const filename = `${
-                      constants.iconsManifest.folderTypePrefix
+                      constants.iconsManifest.folderTypeLightPrefix
                     }${folder.icon}${
                       constants.iconsManifest.iconSuffix
                     }${Utils.fileFormatToString(folder.format)}`;
 
-                    const definition = `${constants.iconsManifest.definitionFolderPrefix}${folder.icon}`;
+                    const definition = `${constants.iconsManifest.definitionFolderLightPrefix}${folder.icon}`;
                     const def = manifest.vscode.iconDefinitions[
                       definition
                     ] as IconAssociation;
@@ -2373,12 +2373,12 @@ describe('ManifestBuilder: folders icons test', function () {
                   )
                   .forEach((folder: FolderExtension) => {
                     const filename = `${
-                      constants.iconsManifest.folderTypePrefix
+                      constants.iconsManifest.folderTypeLightPrefix
                     }${folder.icon}_opened${
                       constants.iconsManifest.iconSuffix
                     }${Utils.fileFormatToString(folder.format)}`;
 
-                    const definition = `${constants.iconsManifest.definitionFolderPrefix}${folder.icon}_open`;
+                    const definition = `${constants.iconsManifest.definitionFolderLightPrefix}${folder.icon}_open`;
                     const def = manifest.vscode.iconDefinitions[
                       definition
                     ] as IconAssociation;
