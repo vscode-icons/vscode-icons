@@ -240,10 +240,10 @@
         "enablement": "!isWeb"
       },
       {
-        "command": "vscode-icons.hideFoldersPreset",
-        "title": "%command.hideFoldersPreset.title%",
+        "command": "vscode-icons.rootFolderIconPreset",
+        "title": "%command.rootFolderIconPreset.title%",
         "category": "Icons",
-        "callbackName": "toggleHideFoldersPresetCommand",
+        "callbackName": "toggleRootFolderIconPresetCommand",
         "enablement": "!isWeb"
       },
       {
@@ -251,6 +251,13 @@
         "title": "%command.foldersAllDefaultIconPreset.title%",
         "category": "Icons",
         "callbackName": "toggleFoldersAllDefaultIconPresetCommand",
+        "enablement": "!isWeb"
+      },
+      {
+        "command": "vscode-icons.hideFoldersPreset",
+        "title": "%command.hideFoldersPreset.title%",
+        "category": "Icons",
+        "callbackName": "toggleHideFoldersPresetCommand",
         "enablement": "!isWeb"
       },
       {
@@ -338,15 +345,20 @@
           "default": false,
           "description": "%configuration.presets.yamlOfficial.description%"
         },
-        "vsicons.presets.hideFolders": {
+        "vsicons.presets.rootFolderIcon": {
           "type": "boolean",
-          "default": false,
-          "description": "%configuration.presets.hideFolders.description%"
+          "default": true,
+          "description": "%configuration.presets.rootFolderIcon.description%"
         },
         "vsicons.presets.foldersAllDefaultIcon": {
           "type": "boolean",
           "default": false,
           "description": "%configuration.presets.foldersAllDefaultIcon.description%"
+        },
+        "vsicons.presets.hideFolders": {
+          "type": "boolean",
+          "default": false,
+          "description": "%configuration.presets.hideFolders.description%"
         },
         "vsicons.presets.hideExplorerArrows": {
           "type": "boolean",
