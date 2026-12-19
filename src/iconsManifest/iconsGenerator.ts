@@ -19,6 +19,7 @@ export class IconsGenerator implements types.IconsGeneratorContract {
   constructor(
     private vscodeManager?: types.VSCodeManagerContract,
     private configManager?: types.ConfigManagerContract,
+    private notificationManager?: types.NotificationManagerContract,
   ) {
     this.manifest = packageJson as PackageManifest;
     // register event listener for configuration changes
@@ -56,9 +57,8 @@ export class IconsGenerator implements types.IconsGeneratorContract {
       projectDetectionResults,
       this.affectedPresets,
     );
-    const customIconsDirPath = await this.configManager.getCustomIconsDirPath(
-      vsiconsConfig.customIconFolderPath,
-    );
+    const customIconsDirPath =
+      await this.getCustomIconFolderPath(vsiconsConfig);
     const manifest = await ManifestBuilder.buildManifest(
       mergedCollection.files,
       mergedCollection.folders,
@@ -103,6 +103,40 @@ export class IconsGenerator implements types.IconsGeneratorContract {
       return;
     }
     return this.updatePackageJson();
+  }
+
+  private async getCustomIconFolderPath(
+    vsiconsConfig: types.VSIcons,
+  ): Promise<string> {
+    const platforms: types.ProcessPlatform<keyof types.OSMap<string>> = {
+      darwin: 'macos',
+      linux: 'linux',
+      win32: 'windows',
+    };
+    let customIconFolderPath: string;
+    if (typeof vsiconsConfig.customIconFolderPath === 'string') {
+      customIconFolderPath = vsiconsConfig.customIconFolderPath;
+    } else {
+      const platform = process.platform;
+      const osName = Object.hasOwn(platforms, platform)
+        ? platforms[platform as keyof typeof platforms]
+        : undefined;
+      customIconFolderPath =
+        osName === 'macos'
+          ? (vsiconsConfig.customIconFolderPath.macos ??
+            vsiconsConfig.customIconFolderPath.osx)
+          : osName
+            ? vsiconsConfig.customIconFolderPath[osName]
+            : undefined;
+      if (!customIconFolderPath) {
+        const message = `Platform '${platform}' is not supported.`;
+        await this.notificationManager?.notifyError(message);
+        customIconFolderPath = '';
+      }
+    }
+    const customIconsDirPath =
+      await this.configManager.getCustomIconsDirPath(customIconFolderPath);
+    return customIconsDirPath;
   }
 
   private async writeIconsManifestToFile(

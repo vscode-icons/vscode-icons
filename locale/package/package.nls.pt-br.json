@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "Se definido como 'true', todas as pastas serão ocultadas.",
   "configuration.presets.foldersAllDefaultIcon.description": "Se definido como 'true', todas as pastas usarão o ícone padrão da pasta.",
   "configuration.presets.hideExplorerArrows.description": "Se definido como 'true', a extensão irá esconder as setas de pasta no 'Explorer'.",
-  "configuration.customIconFolderPath.description": "O caminho físico para a pasta superior no computador local onde as pastas de ícones personalizados estão localizados.",
+  "configuration.customIconFolderPath.description": "O caminho físico para a pasta pai onde a pasta de ícones personalizados reside no computador local. Use uma string para um único caminho ou um objeto específico do sistema operacional com os caminhos linux, macos (ou osx) e windows.",
   "configuration.associations.files.description": "Estas associações personalizadas irão substituir as associações de arquivo de ícone padrão.",
   "configuration.associations.folders.description": "Estas associações personalizadas irão substituir as associações de ícone de pasta padrão.",
   "configuration.associations.fileDefault.file.description": "Essa configuração permitirá que você altere o ícone de arquivo padrão para temas escuros.",
