@@ -17,8 +17,9 @@ export class ManifestReader {
       );
     const isFoldersRelatedPreset = (): boolean =>
       [
-        enums.PresetNames.hideFolders,
         enums.PresetNames.foldersAllDefaultIcon,
+        enums.PresetNames.hideFolders,
+        enums.PresetNames.rootFolderIcon,
       ].some((prst: enums.PresetNames): boolean => prst === preset);
     const presetName: string = enums.PresetNames[preset];
     const iconName: string =
@@ -66,16 +67,18 @@ export class ManifestReader {
       return true;
     }
     switch (enums.PresetNames[presetName]) {
-      case enums.PresetNames.hideFolders:
-        return (
-          Reflect.ownKeys(iconsJson.folderNames).length === 0 &&
-          iconsJson.iconDefinitions._folder.iconPath === ''
-        );
       case enums.PresetNames.foldersAllDefaultIcon:
         return (
           Reflect.ownKeys(iconsJson.folderNames).length === 0 &&
           iconsJson.iconDefinitions._folder.iconPath !== ''
         );
+      case enums.PresetNames.hideFolders:
+        return (
+          Reflect.ownKeys(iconsJson.folderNames).length === 0 &&
+          iconsJson.iconDefinitions._folder.iconPath === ''
+        );
+      case enums.PresetNames.rootFolderIcon:
+        return iconsJson.iconDefinitions._root_folder.iconPath !== '';
       default:
         throw new Error('Not Implemented');
     }

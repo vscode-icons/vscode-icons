@@ -235,17 +235,20 @@ export class IconsGenerator implements types.IconsGeneratorContract {
       jsonOfficial: e.affectsConfiguration(
         constants.vsicons.presets.jsonOfficial,
       ),
+      yamlOfficial: e.affectsConfiguration(
+        constants.vsicons.presets.yamlOfficial,
+      ),
+      rootFolderIcon: e.affectsConfiguration(
+        constants.vsicons.presets.rootFolderIcon,
+      ),
       foldersAllDefaultIcon: e.affectsConfiguration(
         constants.vsicons.presets.foldersAllDefaultIcon,
-      ),
-      hideExplorerArrows: e.affectsConfiguration(
-        constants.vsicons.presets.hideExplorerArrows,
       ),
       hideFolders: e.affectsConfiguration(
         constants.vsicons.presets.hideFolders,
       ),
-      yamlOfficial: e.affectsConfiguration(
-        constants.vsicons.presets.yamlOfficial,
+      hideExplorerArrows: e.affectsConfiguration(
+        constants.vsicons.presets.hideExplorerArrows,
       ),
     };
   }

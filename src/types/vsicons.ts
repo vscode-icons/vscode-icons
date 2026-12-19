@@ -49,10 +49,11 @@ export interface Presets {
   reactjsOfficial: boolean;
   reacttsOfficial: boolean;
   jsonOfficial: boolean;
-  hideFolders: boolean;
-  foldersAllDefaultIcon: boolean;
-  hideExplorerArrows: boolean;
   yamlOfficial: boolean;
+  foldersAllDefaultIcon: boolean;
+  hideFolders: boolean;
+  rootFolderIcon: boolean;
+  hideExplorerArrows: boolean;
 }
 
 export interface ConfigManagerContract {
@@ -163,7 +164,7 @@ export interface IconManifest {
 
 export interface BuildFiles {
   defs: Record<string, VSCodeIconPath>;
-  names: {
+  dark: {
     fileExtensions: IconAssociation;
     fileNames: IconAssociation;
   };
@@ -185,11 +186,15 @@ export interface BuildFiles {
 
 export interface BuildFolders {
   defs: Record<string, VSCodeIconPath>;
-  names: {
+  dark: {
+    rootFolderNames: IconAssociation;
+    rootFolderNamesExpanded: IconAssociation;
     folderNames: IconAssociation;
     folderNamesExpanded: IconAssociation;
   };
   light: {
+    rootFolderNames: IconAssociation;
+    rootFolderNamesExpanded: IconAssociation;
     folderNames: IconAssociation;
     folderNamesExpanded: IconAssociation;
   };

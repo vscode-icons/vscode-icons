@@ -399,16 +399,26 @@ export class ManifestBuilder {
       ...files.defs,
     };
 
-    schema.folderNames = folders.names.folderNames;
-    schema.folderNamesExpanded = folders.names.folderNamesExpanded;
-    schema.fileExtensions = files.names.fileExtensions;
-    schema.fileNames = files.names.fileNames;
+    schema.folderNames = folders.dark.folderNames;
+    schema.folderNamesExpanded = folders.dark.folderNamesExpanded;
+    schema.fileExtensions = files.dark.fileExtensions;
+    schema.fileNames = files.dark.fileNames;
     schema.languageIds = files.language.languageIds;
     schema.light.folderNames = folders.light.folderNames;
     schema.light.folderNamesExpanded = folders.light.folderNamesExpanded;
     schema.light.fileExtensions = files.light.fileExtensions;
     schema.light.fileNames = files.light.fileNames;
     schema.light.languageIds = files.light.language.languageIds;
+
+    // if default root folder is disabled
+    // populate the rootFolderNames with the folderNames
+    // and rootFolderNamesExpanded with the folderNamesExpanded
+    if (schema.rootFolder === '') {
+      schema.rootFolderNames = schema.folderNames;
+      schema.rootFolderNamesExpanded = schema.folderNamesExpanded;
+      schema.light.rootFolderNames = schema.light.folderNames;
+      schema.light.rootFolderNamesExpanded = schema.light.folderNamesExpanded;
+    }
 
     return schema;
   }
@@ -450,7 +460,7 @@ export class ManifestBuilder {
     // zed file stems (file names)
     darkSchema.file_stems = {
       ...files.language.fileNames,
-      ...files.names.fileNames,
+      ...files.dark.fileNames,
     };
     lightSchema.file_stems = {
       ...files.light.language.fileNames,
@@ -460,7 +470,7 @@ export class ManifestBuilder {
     // zed file suffixes (file extensions)
     darkSchema.file_suffixes = {
       ...files.language.fileExtensions,
-      ...files.names.fileExtensions,
+      ...files.dark.fileExtensions,
     };
     lightSchema.file_suffixes = {
       ...files.light.language.fileExtensions,
@@ -543,15 +553,15 @@ export class ManifestBuilder {
     // Do NOT flip the spread order (e.g. `pyc` must resolve to `binary`, not `python`).
     schema.files.extensions = toFilePaths({
       ...files.language.fileExtensions,
-      ...files.names.fileExtensions,
+      ...files.dark.fileExtensions,
     });
     schema.files.filenames = toFilePaths({
       ...files.language.fileNames,
-      ...files.names.fileNames,
+      ...files.dark.fileNames,
     });
     schema.folders = {
       ...schema.folders,
-      ...toFolderPaths(folders.names.folderNames),
+      ...toFolderPaths(folders.dark.folderNames),
     };
 
     schema.light.files.extensions = toFilePaths({
@@ -627,7 +637,7 @@ export class ManifestBuilder {
       async (previous, current): Promise<types.BuildFiles> => {
         const old = await previous;
         const defs = old.defs;
-        const names = old.names;
+        const names = old.dark;
         const language = old.language;
         const light = old.light;
         const icon = current.icon;
@@ -742,7 +752,7 @@ export class ManifestBuilder {
       },
       Promise.resolve<types.BuildFiles>({
         defs: {},
-        names: { fileExtensions: {}, fileNames: {} },
+        dark: { fileExtensions: {}, fileNames: {} },
         light: {
           fileExtensions: {},
           fileNames: {},
@@ -775,7 +785,7 @@ export class ManifestBuilder {
       async (previous, current): Promise<types.BuildFolders> => {
         const old = await previous;
         const defs = old.defs;
-        const names = old.names;
+        const dark = old.dark;
         const light = old.light;
         const icon = current.icon;
         const hasLightVersion = current.light;
@@ -835,8 +845,8 @@ export class ManifestBuilder {
 
         current.extensions?.forEach((extension: string): void => {
           const key = extension;
-          names.folderNames[key] = iconFolderDefinition;
-          names.folderNamesExpanded[key] = iconOpenFolderDefinition;
+          dark.folderNames[key] = iconFolderDefinition;
+          dark.folderNamesExpanded[key] = iconOpenFolderDefinition;
           light.folderNames[key] = hasLightVersion
             ? iconFolderLightDefinition
             : iconFolderDefinition;
@@ -849,8 +859,18 @@ export class ManifestBuilder {
       },
       Promise.resolve({
         defs: {},
-        names: { folderNames: {}, folderNamesExpanded: {} },
-        light: { folderNames: {}, folderNamesExpanded: {} },
+        dark: {
+          rootFolderNames: {},
+          rootFolderNamesExpanded: {},
+          folderNames: {},
+          folderNamesExpanded: {},
+        },
+        light: {
+          rootFolderNames: {},
+          rootFolderNamesExpanded: {},
+          folderNames: {},
+          folderNamesExpanded: {},
+        },
       }),
     );
   }
