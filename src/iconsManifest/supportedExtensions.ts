@@ -394,7 +394,14 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'babel',
-      extensions: ['.babelrc', '.babelignore'],
+      extensions: [
+        '.babelrc',
+        '.babelignore',
+        '.babelrc.cts',
+        'babel.config.cts',
+        'babel.config.mts',
+        'babel.config.ts',
+      ],
       filenamesGlob: ['.babelrc', 'babel.config'],
       extensionsGlob: ['js', 'cjs', 'mjs', 'json'],
       filename: true,
