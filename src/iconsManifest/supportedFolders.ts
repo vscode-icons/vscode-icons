@@ -12,6 +12,7 @@ export const extensions: FolderCollection = {
       extensions: ['alpine'],
       light: true,
     },
+    { icon: 'amplify', extensions: ['amplify', '.amplify'] },
     { icon: 'android', extensions: ['android'] },
     { icon: 'angular', extensions: ['.angular'] },
     {
