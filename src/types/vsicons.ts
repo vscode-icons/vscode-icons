@@ -94,6 +94,9 @@ export interface VSCodeManagerContract {
   workspace: VSCodeWorkspace;
   isSupportedVersion: boolean;
   getWorkspacePaths(): string[];
+  /**
+   * @deprecated Use {@linkcode context.globalStorageUri.fsPath} instead.
+   */
   getAppUserDirPath(): string;
   openExternal(url: string): Thenable<boolean>;
 }
@@ -288,7 +291,11 @@ export interface OSSpecific {
   win32: string;
 }
 
-export type LangResourceLike = string | number | LangResourceKeys;
+export type LangResourceLike = string | number | LangResourcePath;
+
+export interface LangResourcePath {
+  path: string;
+}
 
 export interface NotificationManagerContract {
   notifyInfo(

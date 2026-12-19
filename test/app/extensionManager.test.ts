@@ -9,6 +9,7 @@ import * as sinon from 'sinon';
 
 import packageJson from '../../../package.json';
 import { ExtensionManager } from '../../src/app/extensionManager';
+import * as fsAsync from '../../src/common/fsAsync';
 import { ConfigManager } from '../../src/configuration/configManager';
 import { constants } from '../../src/constants';
 import { IconsGenerator } from '../../src/iconsManifest';
@@ -41,7 +42,9 @@ describe('ExtensionManagerContract: tests', function () {
       sandbox.stub(vscodeManagerStub, 'context').get(() => ({
         subscriptions: [],
         globalState: { setKeysForSync: sandbox.stub() },
+        globalStorageUri: { fsPath: '/path/to/global/storage' },
       }));
+      vscodeManagerStub.getAppUserDirPath.returns('/path/to/app/user');
       onDidChangeConfigurationStub = sandbox.stub();
       sandbox.stub(vscodeManagerStub, 'workspace').get(() => ({
         onDidChangeConfiguration: onDidChangeConfigurationStub,
@@ -211,6 +214,32 @@ describe('ExtensionManagerContract: tests', function () {
         expect(settingsManagerStub.isNewVersion).to.be.false;
         expect(settingsManagerStub.updateStatus.called).to.be.false;
         expect(notifyManagerStub.notifyError.called).to.be.false;
+      });
+
+      it(`warns when the legacy custom icons directory exists`, async function () {
+        isNewVersionStub.value(false);
+        sandbox.stub(fsAsync, 'existsAsync').resolves(true);
+
+        await extensionManager.activate();
+
+        expect(notifyManagerStub.notifyWarning.calledOnce).to.be.true;
+        expect(notifyManagerStub.notifyWarning.firstCall.args[0]).to.include(
+          '%s',
+        );
+        expect(
+          notifyManagerStub.notifyWarning.firstCall.args[1],
+        ).to.deep.include({
+          path: '/path/to/global/storage/vsicons-custom-icons',
+        });
+      });
+
+      it(`does not warn when the legacy custom icons directory does not exist`, async function () {
+        isNewVersionStub.value(false);
+        sandbox.stub(fsAsync, 'existsAsync').resolves(false);
+
+        await extensionManager.activate();
+
+        expect(notifyManagerStub.notifyWarning.called).to.be.false;
       });
 
       context(`shows an Error message`, function () {
