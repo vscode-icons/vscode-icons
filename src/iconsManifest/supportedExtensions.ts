@@ -5505,7 +5505,7 @@ export const extensions: FileCollection = {
     {
       icon: 'svelteconfig',
       filenamesGlob: ['svelte.config'],
-      extensionsGlob: ['js', 'ts'],
+      extensionsGlob: ['js', 'ts', 'mjs', 'mts'],
       filename: true,
     },
     {
