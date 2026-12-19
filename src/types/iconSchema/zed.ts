@@ -1,5 +1,5 @@
-import type { IconAssociation } from './common';
 import type { BuildFiles, BuildFolders } from '../vsicons';
+import type { IconAssociation } from './common';
 
 export const zedSchema: ZedIconSchema = {
   $schema: 'https://zed.dev/schema/icon_themes/v0.3.0.json',

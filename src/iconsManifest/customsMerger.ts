@@ -1,7 +1,7 @@
 import type * as types from '../types';
 
-import { ManifestReader } from './manifestReader';
 import * as enums from '../types/enums';
+import { ManifestReader } from './manifestReader';
 
 export class CustomsMerger {
   public static async merge(

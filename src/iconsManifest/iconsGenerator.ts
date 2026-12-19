@@ -1,16 +1,16 @@
 import type * as types from '../types';
 import type { PackageManifest } from '../types/package';
 
-import { CustomsMerger } from './customsMerger';
-import { ManifestBuilder } from './manifestBuilder';
-import { extensions as extFiles } from './supportedExtensions';
-import { extensions as extFolders } from './supportedFolders';
 import packageJson from '../../../package.json';
 import { ErrorHandler } from '../common/errorHandler';
 import { existsAsync, mkdirAsync, writeFileAsync } from '../common/fsAsync';
 import { ConfigManager } from '../configuration/configManager';
 import { constants } from '../constants';
 import { Utils } from '../utils';
+import { CustomsMerger } from './customsMerger';
+import { ManifestBuilder } from './manifestBuilder';
+import { extensions as extFiles } from './supportedExtensions';
+import { extensions as extFolders } from './supportedFolders';
 
 export class IconsGenerator implements types.IconsGeneratorContract {
   private readonly manifest: PackageManifest;
