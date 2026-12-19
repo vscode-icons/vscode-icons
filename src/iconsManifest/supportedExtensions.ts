@@ -533,6 +533,10 @@ export const extensions: FileCollection = {
       languages: [languages.blitzbasic],
     },
     {
+      icon: 'blyx',
+      languages: [languages.blyx],
+    },
+    {
       icon: 'bolt',
       languages: [languages.bolt],
     },
