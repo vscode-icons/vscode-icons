@@ -3950,7 +3950,15 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'nyc',
-      extensions: ['.nycrc', '.nycrc.json'],
+      extensions: ['.nycrc'],
+      filenamesGlob: ['.nycrc'],
+      extensionsGlob: ['json', 'yml', 'yaml'],
+      filename: true,
+    },
+    {
+      icon: 'nyc',
+      filenamesGlob: ['nyc.config'],
+      extensionsGlob: ['js', 'cjs', 'mjs'],
       filename: true,
     },
     {
