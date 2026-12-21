@@ -6001,7 +6001,7 @@ export const extensions: FileCollection = {
     {
       icon: 'unocss',
       filenamesGlob: ['uno.config', 'unocss.config'],
-      extensionsGlob: ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'],
+      extensionsGlob: ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts', 'json'],
       filename: true,
     },
     {
