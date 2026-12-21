@@ -153,6 +153,19 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'amplify',
+      extensions: [
+        'amplify_outputs.json',
+        'amplifyconfiguration.json',
+        'amplify-meta.json',
+        'amplify.state',
+        'aws-exports.js',
+      ],
+      filenamesGlob: ['amplify'],
+      extensionsGlob: ['jsonc', 'yml'],
+      filename: true,
+    },
+    {
       icon: 'android',
       extensions: ['apk', 'apks'],
     },
