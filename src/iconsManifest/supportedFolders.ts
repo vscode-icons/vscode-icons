@@ -8,6 +8,11 @@ export const extensions: FolderCollection = {
   supported: [
     { icon: 'adonisjs', extensions: ['.adonisjs'] },
     {
+      icon: 'agents',
+      extensions: ['agents', '.agents'],
+      light: true,
+    },
+    {
       icon: 'alpine',
       extensions: ['alpine'],
       light: true,
