@@ -3402,6 +3402,10 @@ export const extensions: FileCollection = {
     },
     { icon: 'neon', extensions: ['neon.ts', '.neon'], filename: true },
     {
+      icon: 'nes',
+      extensions: ['nes', 'fab', 'fds', 'nsf', 'nsfe', 'unf', 'unif'],
+    },
+    {
       icon: 'nest_adapter_js',
       extensions: ['adapter.js'],
       disabled: true,
