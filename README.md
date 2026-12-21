@@ -15,8 +15,8 @@
 
 ## Installation
 
-To install the extension just execute the following command in the Command
-Palette of Visual Studio Code:
+To install the extension just execute the following command in the **Quick
+Open** (Ctrl+P) of Visual Studio Code:
 
 ```sh
 ext install vscode-icons-team.vscode-icons
