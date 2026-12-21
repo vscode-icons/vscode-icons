@@ -3194,6 +3194,13 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'mergify',
+      filenamesGlob: ['.mergify', 'mergify'],
+      extensionsGlob: ['yml'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'mermaid',
       languages: [languages.mermaid],
     },
