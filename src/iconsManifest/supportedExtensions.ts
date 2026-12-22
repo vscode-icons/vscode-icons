@@ -750,6 +750,12 @@ export const extensions: FileCollection = {
       disabled: true,
     },
     {
+      icon: 'cff',
+      filenamesGlob: ['citation', 'CITATION'],
+      extensionsGlob: ['cff'],
+      filename: true,
+    },
+    {
       icon: 'cfm',
       languages: [languages.cfm],
     },
