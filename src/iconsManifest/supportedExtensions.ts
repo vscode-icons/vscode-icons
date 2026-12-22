@@ -4377,6 +4377,7 @@ export const extensions: FileCollection = {
       icon: 'pnpm',
       extensions: [
         '.pnpmfile.cjs',
+        '.pnpmfile.mjs',
         'pnpmfile.js',
         'pnpm-lock.yaml',
         'pnpm-workspace.yaml',
