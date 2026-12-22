@@ -354,6 +354,7 @@ export const languages = {
     knownExtensions: ['mk', 'mak'],
     knownFilenames: ['Makefile', 'makefile', 'GNUmakefile', 'OCamlMakefile'],
   },
+  mako: { ids: 'mako', knownExtensions: ['mako'] },
   markdown: {
     ids: ['chatagent', 'markdown'],
     knownExtensions: ['md', 'markdown', 'mdown', 'mkd'],
