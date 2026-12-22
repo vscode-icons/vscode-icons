@@ -128,6 +128,7 @@ export const extensions: FolderCollection = {
       extensions: ['.cloudflare', 'cloudflare'],
     },
     { icon: 'cmake', extensions: ['.cmake', 'cmake'] },
+    { icon: 'coderabbit', extensions: ['.coderabbit'] },
     {
       icon: 'common',
       extensions: ['common'],
