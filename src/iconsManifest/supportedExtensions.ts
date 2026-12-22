@@ -6427,6 +6427,13 @@ export const extensions: FileCollection = {
       disabled: true,
     },
     {
+      icon: 'wpcli',
+      filenamesGlob: ['wp-cli', 'wp-cli.local'],
+      extensionsGlob: ['yml'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'wpml',
       extensions: ['wpml-config.xml'],
       filename: true,
