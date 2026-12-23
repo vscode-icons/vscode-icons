@@ -1925,6 +1925,11 @@ export const extensions: FileCollection = {
       light: true,
     },
     {
+      icon: 'foreman',
+      extensions: ['foreman.toml'],
+      filename: true,
+    },
+    {
       icon: 'formkit',
       filenamesGlob: ['formkit.config', 'formkit.theme'],
       extensionsGlob: ['js', 'mjs', 'cjs', 'ts'],
@@ -3098,6 +3103,7 @@ export const extensions: FileCollection = {
       filename: true,
       light: true,
     },
+    { icon: 'mako', languages: [languages.mako], light: true },
     {
       icon: 'manifest',
       extensions: ['manifest', 'MANIFEST.in'],
@@ -4379,6 +4385,7 @@ export const extensions: FileCollection = {
       icon: 'pnpm',
       extensions: [
         '.pnpmfile.cjs',
+        '.pnpmfile.mjs',
         'pnpmfile.js',
         'pnpm-lock.yaml',
         'pnpm-workspace.yaml',
@@ -5552,6 +5559,10 @@ export const extensions: FileCollection = {
       extensionsGlob: ['json', 'yaml'],
       filename: true,
       languages: [languages.swagger],
+    },
+    {
+      icon: 'swan',
+      languages: [languages.swan],
     },
     {
       icon: 'swc',
