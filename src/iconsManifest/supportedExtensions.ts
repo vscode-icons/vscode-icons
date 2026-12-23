@@ -5553,6 +5553,10 @@ export const extensions: FileCollection = {
       languages: [languages.swagger],
     },
     {
+      icon: 'swan',
+      languages: [languages.swan],
+    },
+    {
       icon: 'swc',
       extensions: ['.swcrc'],
       filename: true,
