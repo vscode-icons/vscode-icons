@@ -684,6 +684,7 @@ export const extensions: FolderCollection = {
       extensions: ['.venv', '.virtualenv', '__pycache__'],
     },
     { icon: 'ravendb', extensions: ['ravendb'] },
+    { icon: 'recoil', extensions: ['recoil'] },
     {
       icon: 'redhat',
       extensions: ['redhat', 'rhel'],
