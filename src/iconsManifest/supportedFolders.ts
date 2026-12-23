@@ -673,7 +673,7 @@ export const extensions: FolderCollection = {
     },
     {
       icon: 'public',
-      extensions: ['public', '.public'],
+      extensions: ['public', '.public', 'static'],
     },
     {
       icon: 'pytest',
