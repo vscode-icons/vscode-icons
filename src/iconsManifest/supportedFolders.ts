@@ -539,6 +539,7 @@ export const extensions: FolderCollection = {
       icon: 'memcached',
       extensions: ['memcached', '.memcached'],
     },
+    { icon: 'mergify', extensions: ['.mergify'], light: true },
     {
       icon: 'meteor',
       extensions: ['.meteor'],
