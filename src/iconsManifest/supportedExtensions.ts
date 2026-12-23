@@ -1923,6 +1923,11 @@ export const extensions: FileCollection = {
       light: true,
     },
     {
+      icon: 'foreman',
+      extensions: ['foreman.toml'],
+      filename: true,
+    },
+    {
       icon: 'formkit',
       filenamesGlob: ['formkit.config', 'formkit.theme'],
       extensionsGlob: ['js', 'mjs', 'cjs', 'ts'],
