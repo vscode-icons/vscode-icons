@@ -3213,6 +3213,17 @@ export const extensions: FileCollection = {
       languages: [languages.mediawiki],
     },
     {
+      icon: 'megalinter',
+      filenamesGlob: [
+        '.mega-linter',
+        'mega-linter',
+        '.megalinter',
+        'megalinter',
+      ],
+      extensionsGlob: ['yml', 'yaml'],
+      filename: true,
+    },
+    {
       icon: 'mercurial',
       extensions: ['.hgignore'],
       filename: true,
