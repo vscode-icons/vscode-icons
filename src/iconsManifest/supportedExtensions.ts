@@ -3096,6 +3096,7 @@ export const extensions: FileCollection = {
       filename: true,
       light: true,
     },
+    { icon: 'mako', languages: [languages.mako], light: true },
     {
       icon: 'manifest',
       extensions: ['manifest', 'MANIFEST.in'],
