@@ -638,6 +638,7 @@ export const extensions: FolderCollection = {
     { icon: 'ocx', extensions: ['.ocx'] },
     { icon: 'ohpm', extensions: ['oh_modules'] },
     { icon: 'opencode', extensions: ['.opencode', 'opencode'], light: true },
+    { icon: 'openid', extensions: ['openid', 'oidc'] },
     {
       icon: 'package',
       extensions: ['package', 'packages', '.package', '.packages', 'pkg'],
