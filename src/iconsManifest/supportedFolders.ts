@@ -128,6 +128,8 @@ export const extensions: FolderCollection = {
       extensions: ['.cloudflare', 'cloudflare'],
     },
     { icon: 'cmake', extensions: ['.cmake', 'cmake'] },
+    { icon: 'cnab', extensions: ['cnab'] },
+    { icon: 'coderabbit', extensions: ['.coderabbit'] },
     {
       icon: 'common',
       extensions: ['common'],
@@ -684,6 +686,7 @@ export const extensions: FolderCollection = {
       extensions: ['.venv', '.virtualenv', '__pycache__'],
     },
     { icon: 'ravendb', extensions: ['ravendb'] },
+    { icon: 'recoil', extensions: ['recoil'] },
     {
       icon: 'redhat',
       extensions: ['redhat', 'rhel'],
@@ -851,6 +854,10 @@ export const extensions: FolderCollection = {
     {
       icon: 'vagrant',
       extensions: ['vagrant', '.vagrant'],
+    },
+    {
+      icon: 'vcpkg',
+      extensions: ['vcpkg_installed'],
     },
     {
       icon: 'vercel',

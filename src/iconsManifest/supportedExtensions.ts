@@ -936,7 +936,9 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'coderabbit',
-      extensions: ['.coderabbit.yaml'],
+      extensions: ['.coderabbit.config.ts'],
+      filenamesGlob: ['.coderabbit', 'coderabbit'],
+      extensionsGlob: ['yaml', 'yml'],
       filename: true,
     },
     {
@@ -1921,6 +1923,11 @@ export const extensions: FileCollection = {
       icon: 'font',
       extensions: ['woff', 'woff2', 'ttf', 'otf', 'eot', 'pfa', 'pfb', 'sfd'],
       light: true,
+    },
+    {
+      icon: 'foreman',
+      extensions: ['foreman.toml'],
+      filename: true,
     },
     {
       icon: 'formkit',
@@ -3096,6 +3103,7 @@ export const extensions: FileCollection = {
       filename: true,
       light: true,
     },
+    { icon: 'mako', languages: [languages.mako], light: true },
     {
       icon: 'manifest',
       extensions: ['manifest', 'MANIFEST.in'],
@@ -4388,6 +4396,7 @@ export const extensions: FileCollection = {
       icon: 'pnpm',
       extensions: [
         '.pnpmfile.cjs',
+        '.pnpmfile.mjs',
         'pnpmfile.js',
         'pnpm-lock.yaml',
         'pnpm-workspace.yaml',
@@ -5563,6 +5572,10 @@ export const extensions: FileCollection = {
       languages: [languages.swagger],
     },
     {
+      icon: 'swan',
+      languages: [languages.swan],
+    },
+    {
       icon: 'swc',
       extensions: ['.swcrc'],
       filename: true,
@@ -6076,6 +6089,12 @@ export const extensions: FileCollection = {
     },
     { icon: 'vbhtml', extensions: ['vbhtml'] },
     { icon: 'vbproj', extensions: ['vbproj'] },
+    {
+      icon: 'vcpkg',
+      filenamesGlob: ['vcpkg', 'vcpkg-configuration'],
+      extensionsGlob: ['json'],
+      filename: true,
+    },
     { icon: 'vcxproj', extensions: ['vcxproj'] },
     {
       icon: 'velocity',
@@ -6436,6 +6455,13 @@ export const extensions: FileCollection = {
       icon: 'word2',
       extensions: ['doc', 'docx', 'docm', 'dot', 'dotx', 'dotm', 'wll'],
       disabled: true,
+    },
+    {
+      icon: 'wpcli',
+      filenamesGlob: ['wp-cli', 'wp-cli.local'],
+      extensionsGlob: ['yml'],
+      filename: true,
+      light: true,
     },
     {
       icon: 'wpml',
