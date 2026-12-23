@@ -6078,6 +6078,12 @@ export const extensions: FileCollection = {
     },
     { icon: 'vbhtml', extensions: ['vbhtml'] },
     { icon: 'vbproj', extensions: ['vbproj'] },
+    {
+      icon: 'vcpkg',
+      filenamesGlob: ['vcpkg', 'vcpkg-configuration'],
+      extensionsGlob: ['json'],
+      filename: true,
+    },
     { icon: 'vcxproj', extensions: ['vcxproj'] },
     {
       icon: 'velocity',
