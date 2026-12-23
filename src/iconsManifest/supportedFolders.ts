@@ -129,6 +129,7 @@ export const extensions: FolderCollection = {
     },
     { icon: 'cmake', extensions: ['.cmake', 'cmake'] },
     { icon: 'cnab', extensions: ['cnab'] },
+    { icon: 'coderabbit', extensions: ['.coderabbit'] },
     {
       icon: 'common',
       extensions: ['common'],

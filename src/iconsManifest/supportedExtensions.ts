@@ -936,7 +936,9 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'coderabbit',
-      extensions: ['.coderabbit.yaml'],
+      extensions: ['.coderabbit.config.ts'],
+      filenamesGlob: ['.coderabbit', 'coderabbit'],
+      extensionsGlob: ['yaml', 'yml'],
       filename: true,
     },
     {
