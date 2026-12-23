@@ -662,6 +662,7 @@ export const languages = {
   svelte: { ids: 'svelte', knownExtensions: ['svelte'] },
   svg: { ids: 'svg', knownExtensions: ['svg'] },
   swagger: { ids: ['Swagger', 'swagger'], knownExtensions: ['swagger'] },
+  swan: { ids: ['swan'], knownExtensions: ['swan'] },
   swift: { ids: 'swift', knownExtensions: ['swift'] },
   swig: { ids: 'swig', knownExtensions: ['swig'] },
   systemd: {
