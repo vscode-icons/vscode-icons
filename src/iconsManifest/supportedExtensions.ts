@@ -805,8 +805,9 @@ export const extensions: FileCollection = {
       extensions: ['check.js', 'check.ts'],
     },
     {
-      icon: 'checkly',
-      extensions: ['checkly.config.js', 'checkly.config.ts'],
+      icon: 'checklyconfig',
+      filenamesGlob: ['checkly.config'],
+      extensionsGlob: ['js', 'cjs', 'mjs', 'ts', 'cts', 'mts'],
       filename: true,
     },
     {
