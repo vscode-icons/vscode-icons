@@ -6617,6 +6617,12 @@ export const extensions: FileCollection = {
       light: true,
     },
     {
+      icon: 'zenodo',
+      extensions: ['.zenodo.json'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'zensical',
       extensions: ['zensical.toml'],
       filename: true,
