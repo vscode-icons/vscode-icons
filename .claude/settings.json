@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npm run format:*)",
+      "Bash(npm run compile:dev:*)",
+      "Bash(npm run build:dev:*)",
+      "Bash(npm run check:*)",
+      "Bash(npm run optimize-icon:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx prettier:*)",
+      "Bash(npx remark:*)",
+      "Bash(npm outdated:*)",
+      "Bash(npm audit:*)"
+    ]
+  }
+}

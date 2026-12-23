@@ -1,27 +1,30 @@
-import { cloneDeep, isEqual, unionWith } from 'lodash';
+import type {
+  ConfigManagerContract,
+  ConfigurationTarget,
+  FileExtension,
+  FolderExtension,
+  VSCodeManagerContract,
+  VSCodePreset,
+  VSCodeWorkspaceConfiguration,
+  VSIcons,
+} from '../types';
+
+import { isDeepStrictEqual } from 'node:util';
 import { dirname, isAbsolute, resolve } from 'path';
+
 import { ErrorHandler } from '../common/errorHandler';
 import { existsAsync, readdirAsync } from '../common/fsAsync';
 import { constants } from '../constants';
-import {
-  ConfigurationTarget,
-  IConfigManager,
-  IFileExtension,
-  IFolderExtension,
-  IPreset,
-  IVSCodeManager,
-  IVSCodeWorkspaceConfiguration,
-  IVSIcons,
-} from '../models';
+import * as enums from '../types/enums';
 import { Utils } from '../utils';
 
-export class ConfigManager implements IConfigManager {
+export class ConfigManager implements ConfigManagerContract {
   private static rootdir: string;
 
-  private readonly configuration: IVSCodeWorkspaceConfiguration;
-  private initVSIconsConfig: IVSIcons;
+  private readonly configuration: VSCodeWorkspaceConfiguration;
+  private initVSIconsConfig: VSIcons;
 
-  constructor(private vscodeManager: IVSCodeManager) {
+  constructor(private vscodeManager: VSCodeManagerContract) {
     // Acts as a static reference to configuration
     // Should only be used when you want to access the configuration functions
     // DO NOT use it to access the `vsicons` configuration,
@@ -56,28 +59,25 @@ export class ConfigManager implements IConfigManager {
    * **Note:** When you want to access `vsicons` configuration always
    * call this function
    */
-  public get vsicons(): IVSIcons {
+  public get vsicons(): VSIcons {
     // ALWAYS use 'getConfiguration' to get a fresh copy of the `vsicons` configurations
-    const mergedConfig: IVSIcons = cloneDeep<IVSIcons>(
-      this.vscodeManager.workspace.getConfiguration()[
-        constants.vsicons.name
-      ] as IVSIcons,
-    );
-    const files: IPreset<IFileExtension[]> = this.configuration.inspect<
-      IFileExtension[]
+    const config: VSCodeWorkspaceConfiguration =
+      this.vscodeManager.workspace.getConfiguration(constants.vsicons.name);
+    // VS Code returns readonly proxies, which `structuredClone` can't clone
+    const mergedConfig = JSON.parse(JSON.stringify(config)) as VSIcons;
+    const files: VSCodePreset<FileExtension[]> = this.configuration.inspect<
+      FileExtension[]
     >(constants.vsicons.associations.filesSetting);
-    mergedConfig.associations.files = unionWith<IFileExtension>(
+    mergedConfig.associations.files = ConfigManager.mergeUnique(
       files.workspaceValue,
       files.globalValue,
-      isEqual,
     );
-    const folders: IPreset<IFolderExtension[]> = this.configuration.inspect<
-      IFolderExtension[]
+    const folders: VSCodePreset<FolderExtension[]> = this.configuration.inspect<
+      FolderExtension[]
     >(constants.vsicons.associations.foldersSetting);
-    mergedConfig.associations.folders = unionWith<IFolderExtension>(
+    mergedConfig.associations.folders = ConfigManager.mergeUnique(
       folders.workspaceValue,
       folders.globalValue,
-      isEqual,
     );
     return mergedConfig;
   }
@@ -118,7 +118,9 @@ export class ConfigManager implements IConfigManager {
     const extensionNameRegExp = new RegExp(`.*${constants.extension.name}`);
     const existingInstallations: number = (
       await readdirAsync(vscodeExtensionDirPath)
-    ).filter((filename: string) => extensionNameRegExp.test(filename)).length;
+    ).filter((filename: string): boolean =>
+      extensionNameRegExp.test(filename),
+    ).length;
     return existingInstallations === 1;
   }
 
@@ -190,7 +192,7 @@ export class ConfigManager implements IConfigManager {
       source.forEach(addTo);
       return linesToRemove;
     };
-    findLinesToRemove().forEach((lineIndex, i) =>
+    findLinesToRemove().forEach((lineIndex: number, i: number): string[] =>
       source.splice(lineIndex - i, 1),
     );
     return source;
@@ -198,7 +200,7 @@ export class ConfigManager implements IConfigManager {
 
   private static resetIconTheme(source: string[]): string[] {
     const foundLineIndex = source.findIndex(
-      (line: string) =>
+      (line: string): boolean =>
         line.includes(constants.vscode.iconThemeSetting) &&
         line.includes(constants.extension.name),
     );
@@ -217,24 +219,42 @@ export class ConfigManager implements IConfigManager {
     return source;
   }
 
+  private static mergeUnique<T>(workspace: T[] = [], global: T[] = []): T[] {
+    const all = [...workspace, ...global];
+    return all.filter(
+      (item: T, index: number): boolean =>
+        all.findIndex((candidate: T): boolean =>
+          isDeepStrictEqual(candidate, item),
+        ) === index,
+    );
+  }
+
   public updateVSIconsConfigState(): void {
-    if (!this.vscodeManager.supportsThemesReload) {
-      return;
-    }
     this.initVSIconsConfig = this.vsicons;
   }
 
   public hasConfigChanged(
-    currentConfig: IVSIcons | undefined,
+    currentConfig: VSIcons | undefined,
     sections?: string[],
   ): boolean {
-    const filter = (obj: IVSIcons, keys: string[]): Record<string, string[]> =>
+    const filter = (obj: VSIcons, keys: string[]): Record<string, string[]> =>
       (Reflect.ownKeys(obj || {}) as string[])
-        .filter((key, __, array) => (keys || array).includes(key))
-        .reduce((nObj, key) => ({ ...nObj, [key]: obj[key] as string[] }), {});
+        .filter((key: string, __: number, array: string[]): boolean =>
+          (keys || array).includes(key),
+        )
+        .reduce(
+          (
+            nObj: Record<string, string[]>,
+            key: string,
+          ): Record<string, string[]> => ({
+            ...nObj,
+            [key]: obj[key] as string[],
+          }),
+          {},
+        );
     const a = filter(this.initVSIconsConfig, sections);
     const b = filter(currentConfig, sections);
-    return !isEqual(a, b);
+    return !isDeepStrictEqual(a, b);
   }
 
   public async getCustomIconsDirPath(dirPath: string): Promise<string> {
@@ -250,9 +270,11 @@ export class ConfigManager implements IConfigManager {
       (await existsAsync(wsp)) ? wsp : '';
 
     const promises: Array<Promise<string>> = [];
-    workspacePaths.forEach((wsp: string) => promises.push(iterator(wsp)));
+    workspacePaths.forEach((wsp: string): number =>
+      promises.push(iterator(wsp)),
+    );
     const absWspPath: string = (await Promise.all(promises)).find(
-      (path: string) => !!path,
+      (path: string): boolean => !!path,
     );
     return Utils.pathUnixJoin(absWspPath, dPath);
   }
@@ -261,7 +283,7 @@ export class ConfigManager implements IConfigManager {
     return this.configuration.get<string>(constants.vscode.iconThemeSetting);
   }
 
-  public getPreset<T>(presetName: string): IPreset<T> | undefined {
+  public getPreset<T>(presetName: string): VSCodePreset<T> | undefined {
     return this.configuration.inspect<T>(presetName);
   }
 
@@ -269,7 +291,7 @@ export class ConfigManager implements IConfigManager {
     return this.configuration.update(
       constants.vsicons.dontShowNewVersionMessageSetting,
       value,
-      ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -279,7 +301,7 @@ export class ConfigManager implements IConfigManager {
     return this.configuration.update(
       constants.vsicons.dontShowConfigManuallyChangedMessageSetting,
       value,
-      ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -287,7 +309,7 @@ export class ConfigManager implements IConfigManager {
     return this.configuration.update(
       constants.vsicons.projectDetectionAutoReloadSetting,
       value,
-      ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -295,7 +317,7 @@ export class ConfigManager implements IConfigManager {
     return this.configuration.update(
       constants.vsicons.projectDetectionDisableDetectSetting,
       value,
-      ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
@@ -303,14 +325,14 @@ export class ConfigManager implements IConfigManager {
     return this.configuration.update(
       constants.vscode.iconThemeSetting,
       constants.extension.name,
-      ConfigurationTarget.Global,
+      enums.VSCodeConfigurationTarget.Global,
     );
   }
 
   public async updatePreset(
     presetName: string,
     value: boolean,
-    configurationTarget: ConfigurationTarget | boolean,
+    configurationTarget?: ConfigurationTarget | boolean | null,
   ): Promise<void> {
     const removePreset =
       this.configuration.inspect(

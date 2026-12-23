@@ -1,75 +1,73 @@
-/* eslint-disable prefer-arrow-callback */
-/* eslint-disable no-unused-expressions */
+import type * as types from '../../src/types';
+import type { PackageManifest } from '../../src/types/package';
+
+import { rejects } from 'node:assert/strict';
+import path from 'path';
+
 import { expect } from 'chai';
-import { cloneDeep } from 'lodash';
-import * as path from 'path';
 import * as sinon from 'sinon';
-import * as packageJson from '../../../package.json';
+
+import packageJson from '../../../package.json';
 import { ExtensionManager } from '../../src/app/extensionManager';
 import { ConfigManager } from '../../src/configuration/configManager';
 import { constants } from '../../src/constants';
 import { IconsGenerator } from '../../src/iconsManifest';
-import * as models from '../../src/models';
-import { IPackageManifest } from '../../src/models/packageManifest';
 import { NotificationManager } from '../../src/notification/notificationManager';
 import { ProjectAutoDetectionManager } from '../../src/pad/projectAutoDetectionManager';
 import { SettingsManager } from '../../src/settings/settingsManager';
+import * as enums from '../../src/types/enums';
 import { VSCodeManager } from '../../src/vscode/vscodeManager';
 import { vsicons } from '../fixtures/vsicons';
 
-describe('ExtensionManager: tests', function () {
+describe('ExtensionManagerContract: tests', function () {
   context('ensures that', function () {
     let sandbox: sinon.SinonSandbox;
-    let vscodeManagerStub: sinon.SinonStubbedInstance<models.IVSCodeManager>;
-    let configManagerStub: sinon.SinonStubbedInstance<models.IConfigManager>;
-    let settingsManagerStub: sinon.SinonStubbedInstance<models.ISettingsManager>;
-    let notifyManagerStub: sinon.SinonStubbedInstance<models.INotificationManager>;
-    let iconsGeneratorStub: sinon.SinonStubbedInstance<models.IIconsGenerator>;
-    let padMngStub: sinon.SinonStubbedInstance<models.IProjectAutoDetectionManager>;
+    let vscodeManagerStub: sinon.SinonStubbedInstance<types.VSCodeManagerContract>;
+    let configManagerStub: sinon.SinonStubbedInstance<types.ConfigManagerContract>;
+    let settingsManagerStub: sinon.SinonStubbedInstance<types.SettingsManagerContract>;
+    let notifyManagerStub: sinon.SinonStubbedInstance<types.NotificationManagerContract>;
+    let iconsGeneratorStub: sinon.SinonStubbedInstance<types.IconsGeneratorContract>;
+    let padMngStub: sinon.SinonStubbedInstance<types.ProjectAutoDetectionManagerContract>;
     let onDidChangeConfigurationStub: sinon.SinonStub;
-    let registerCommandStub: sinon.SinonStub;
-    let executeCommandStub: sinon.SinonStub;
-    let extensionManager: models.IExtensionManager;
-    let vsiconsClone: models.IVSIcons;
+    let extensionManager: types.ExtensionManagerContract;
+    let vsiconsClone: types.VSIcons;
 
     beforeEach(function () {
       sandbox = sinon.createSandbox();
 
       vscodeManagerStub =
-        sandbox.createStubInstance<models.IVSCodeManager>(VSCodeManager);
+        sandbox.createStubInstance<types.VSCodeManagerContract>(VSCodeManager);
 
       sandbox.stub(vscodeManagerStub, 'context').get(() => ({
         subscriptions: [],
+        globalState: { setKeysForSync: sandbox.stub() },
       }));
       onDidChangeConfigurationStub = sandbox.stub();
       sandbox.stub(vscodeManagerStub, 'workspace').get(() => ({
         onDidChangeConfiguration: onDidChangeConfigurationStub,
       }));
-      registerCommandStub = sandbox.stub();
-      executeCommandStub = sandbox.stub();
-      sandbox.stub(vscodeManagerStub, 'commands').get(() => ({
-        registerCommand: registerCommandStub,
-        executeCommand: executeCommandStub,
-      }));
-
       configManagerStub =
-        sandbox.createStubInstance<models.IConfigManager>(ConfigManager);
-      vsiconsClone = cloneDeep(vsicons);
+        sandbox.createStubInstance<types.ConfigManagerContract>(ConfigManager);
+      vsiconsClone = structuredClone(vsicons);
       sandbox.stub(configManagerStub, 'vsicons').get(() => vsiconsClone);
 
       settingsManagerStub =
-        sandbox.createStubInstance<models.ISettingsManager>(SettingsManager);
+        sandbox.createStubInstance<types.SettingsManagerContract>(
+          SettingsManager,
+        );
 
       notifyManagerStub =
-        sandbox.createStubInstance<models.INotificationManager>(
+        sandbox.createStubInstance<types.NotificationManagerContract>(
           NotificationManager,
         );
 
       iconsGeneratorStub =
-        sandbox.createStubInstance<models.IIconsGenerator>(IconsGenerator);
+        sandbox.createStubInstance<types.IconsGeneratorContract>(
+          IconsGenerator,
+        );
 
       padMngStub =
-        sandbox.createStubInstance<models.IProjectAutoDetectionManager>(
+        sandbox.createStubInstance<types.ProjectAutoDetectionManagerContract>(
           ProjectAutoDetectionManager,
         );
 
@@ -139,7 +137,14 @@ describe('ExtensionManager: tests', function () {
           'applyProjectDetection',
         );
 
-        padMngStub.detectProjects.resolves();
+        padMngStub.detectProjects = sandbox.stub<
+          [projectNames: enums.Projects[]],
+          Promise<types.ProjectDetectionResult[]>
+        >();
+        settingsManagerStub.updateStatus = sandbox.stub<
+          [status?: enums.ExtensionStatus],
+          Promise<types.State>
+        >();
       });
 
       it(`functions are called with the specific order`, async function () {
@@ -147,11 +152,6 @@ describe('ExtensionManager: tests', function () {
 
         await extensionManager.activate();
 
-        expect(
-          registerCommandsStub.calledImmediatelyAfter(
-            settingsManagerStub.moveStateFromLegacyPlace,
-          ),
-        ).to.be.true;
         expect(
           manageIntroMessageStub.calledImmediatelyAfter(registerCommandsStub),
         ).to.be.true;
@@ -179,9 +179,6 @@ describe('ExtensionManager: tests', function () {
         ).to.be.true;
 
         expect(vscodeManagerStub.isSupportedVersion).to.be.true;
-        expect(
-          settingsManagerStub.moveStateFromLegacyPlace.calledOnceWithExactly(),
-        ).to.be.true;
         expect(settingsManagerStub.isNewVersion).to.be.true;
         expect(notifyManagerStub.notifyError.called).to.be.false;
       });
@@ -226,8 +223,6 @@ describe('ExtensionManager: tests', function () {
 
           expect(vscodeManagerStub.isSupportedVersion).to.be.false;
           expect(notifyManagerStub.notifyError.called).to.be.true;
-          expect(settingsManagerStub.moveStateFromLegacyPlace.called).to.be
-            .false;
           expect(registerCommandsStub.called).to.be.false;
           expect(manageIntroMessageStub.called).to.be.false;
           expect(manageCustomizationsStub.called).to.be.false;
@@ -266,11 +261,11 @@ describe('ExtensionManager: tests', function () {
         });
 
         context(`production`, function () {
-          let manifest: IPackageManifest;
+          let manifest: PackageManifest;
           let manifestMainOriginalValue: string;
 
           beforeEach(function () {
-            manifest = packageJson as IPackageManifest;
+            manifest = packageJson as PackageManifest;
             manifestMainOriginalValue = manifest.main;
             manifest.main = constants.extension.distEntryFilename;
           });
@@ -296,91 +291,11 @@ describe('ExtensionManager: tests', function () {
       });
     });
 
-    context(`the execute and reload`, function () {
-      let supportsThemesReloadStub: sinon.SinonStub;
-      let executeAndReload: (...arg: unknown[]) => void;
-
-      beforeEach(function () {
-        supportsThemesReloadStub = sandbox.stub(
-          vscodeManagerStub,
-          'supportsThemesReload',
-        );
-        executeAndReload =
-          // @ts-ignore
-          extensionManager.executeAndReload as (...arg: unknown[]) => void;
-      });
-
-      context(`when editor theme reload is NOT supported`, function () {
-        beforeEach(function () {
-          supportsThemesReloadStub.value(false);
-        });
-
-        context(`reloads the editor`, function () {
-          it(`without executing the callback, when it's NOT provided`, function () {
-            executeAndReload.call(extensionManager);
-
-            expect(
-              executeCommandStub.calledOnceWithExactly(
-                constants.vscode.reloadWindowActionSetting,
-              ),
-            ).to.be.true;
-          });
-
-          it(`executing the callback first`, function () {
-            const cb = sinon.fake();
-
-            executeAndReload.call(extensionManager, cb);
-
-            expect(cb.calledOnceWithExactly()).to.be.true;
-            expect(
-              executeCommandStub.calledOnceWithExactly(
-                constants.vscode.reloadWindowActionSetting,
-              ),
-            ).to.be.true;
-          });
-
-          it(`executing the callback, with its arguments, first`, function () {
-            const cb = sinon.fake();
-            const cbArgs = ['arg1', 'arg2'];
-
-            executeAndReload.call(extensionManager, cb, cbArgs);
-
-            expect(cb.calledOnceWithExactly(...cbArgs)).to.be.true;
-            expect(
-              executeCommandStub.calledOnceWithExactly(
-                constants.vscode.reloadWindowActionSetting,
-              ),
-            ).to.be.true;
-          });
-        });
-      });
-
-      context(`when editor theme reload is supported`, function () {
-        beforeEach(function () {
-          supportsThemesReloadStub.value(true);
-        });
-
-        it(`does NOT reload the editor`, function () {
-          const cb = sinon.fake();
-
-          executeAndReload.call(extensionManager, cb);
-
-          expect(executeCommandStub.called).to.be.false;
-        });
-      });
-    });
-
     context(`the handle action`, function () {
-      let executeAndReloadStub: sinon.SinonStub;
       let handleUpdatePresetStub: sinon.SinonStub;
       let handleAction: (...arg: unknown[]) => Promise<void>;
 
       beforeEach(function () {
-        executeAndReloadStub = sandbox.stub(
-          extensionManager,
-          // @ts-ignore
-          'executeAndReload',
-        );
         handleUpdatePresetStub = sandbox.stub(
           extensionManager,
           // @ts-ignore
@@ -397,7 +312,6 @@ describe('ExtensionManager: tests', function () {
 
           // @ts-ignore
           expect(extensionManager.customMsgShown).to.be.false;
-          expect(executeAndReloadStub.called).to.be.false;
           expect(
             configManagerStub.updateDontShowConfigManuallyChangedMessage.called,
           ).to.be.false;
@@ -413,12 +327,11 @@ describe('ExtensionManager: tests', function () {
             it(`and does nothing`, async function () {
               await handleAction.call(
                 extensionManager,
-                models.LangResourceKeys.dontShowThis,
+                enums.LangResourceKeys.dontShowThis,
               );
 
               // @ts-ignore
               expect(extensionManager.customMsgShown).to.be.undefined;
-              expect(executeAndReloadStub.called).to.be.false;
               expect(configManagerStub.updateDisableDetection.called).to.be
                 .false;
               expect(configManagerStub.updateAutoReload.called).to.be.false;
@@ -437,13 +350,12 @@ describe('ExtensionManager: tests', function () {
               it(`does nothing`, async function () {
                 await handleAction.call(
                   extensionManager,
-                  models.LangResourceKeys.dontShowThis,
+                  enums.LangResourceKeys.dontShowThis,
                   sandbox.spy(),
                 );
 
                 // @ts-ignore
                 expect(extensionManager.customMsgShown).to.be.undefined;
-                expect(executeAndReloadStub.called).to.be.false;
                 expect(configManagerStub.updateDisableDetection.called).to.be
                   .false;
                 expect(configManagerStub.updateAutoReload.called).to.be.false;
@@ -466,13 +378,12 @@ describe('ExtensionManager: tests', function () {
 
                 await handleAction.call(
                   extensionManager,
-                  models.LangResourceKeys.dontShowThis,
+                  enums.LangResourceKeys.dontShowThis,
                   cb,
                 );
 
                 // @ts-ignore
                 expect(extensionManager.customMsgShown).to.be.false;
-                expect(executeAndReloadStub.called).to.be.false;
                 expect(configManagerStub.updateDisableDetection.called).to.be
                   .false;
                 expect(configManagerStub.updateAutoReload.called).to.be.false;
@@ -499,14 +410,13 @@ describe('ExtensionManager: tests', function () {
           it(`but updates the setting`, async function () {
             await handleAction.call(
               extensionManager,
-              models.LangResourceKeys.disableDetect,
+              enums.LangResourceKeys.disableDetect,
             );
 
             // @ts-ignore
             expect(extensionManager.doReload).to.be.false;
             // @ts-ignore
             expect(extensionManager.customMsgShown).to.be.undefined;
-            expect(executeAndReloadStub.called).to.be.false;
             expect(
               configManagerStub.updateDontShowConfigManuallyChangedMessage
                 .called,
@@ -534,7 +444,7 @@ describe('ExtensionManager: tests', function () {
 
             await handleAction.call(
               extensionManager,
-              models.LangResourceKeys.autoReload,
+              enums.LangResourceKeys.autoReload,
               cb,
               cbArgs,
             );
@@ -561,12 +471,21 @@ describe('ExtensionManager: tests', function () {
 
       context(`when the 'reload' action is requested`, function () {
         context(`executes the callback and reloads the editor`, function () {
+          it(`does nothing when no callback is provided`, async function () {
+            await handleAction.call(
+              extensionManager,
+              enums.LangResourceKeys.reload,
+            );
+
+            expect(handleUpdatePresetStub.called).to.be.false;
+          });
+
           it(`when no callback arguments are provided`, async function () {
             const cb = sinon.fake();
 
             await handleAction.call(
               extensionManager,
-              models.LangResourceKeys.reload,
+              enums.LangResourceKeys.reload,
               cb,
             );
 
@@ -583,8 +502,7 @@ describe('ExtensionManager: tests', function () {
             expect(configManagerStub.updateDisableDetection.called).to.be.false;
             expect(configManagerStub.updateAutoReload.called).to.be.false;
             expect(handleUpdatePresetStub.called).to.be.false;
-            expect(executeAndReloadStub.calledOnceWithExactly(cb, undefined)).to
-              .be.true;
+            expect(cb.calledOnceWithExactly()).to.be.true;
           });
 
           it(`when callback arguments length is NOT the expected`, async function () {
@@ -593,7 +511,7 @@ describe('ExtensionManager: tests', function () {
 
             await handleAction.call(
               extensionManager,
-              models.LangResourceKeys.reload,
+              enums.LangResourceKeys.reload,
               cb,
               cbArgs,
             );
@@ -611,8 +529,7 @@ describe('ExtensionManager: tests', function () {
             expect(configManagerStub.updateDisableDetection.called).to.be.false;
             expect(configManagerStub.updateAutoReload.called).to.be.false;
             expect(handleUpdatePresetStub.called).to.be.false;
-            expect(executeAndReloadStub.calledOnceWithExactly(cb, cbArgs)).to.be
-              .true;
+            expect(cb.calledOnceWithExactly(...cbArgs)).to.be.true;
           });
         });
 
@@ -623,7 +540,7 @@ describe('ExtensionManager: tests', function () {
 
             await handleAction.call(
               extensionManager,
-              models.LangResourceKeys.reload,
+              enums.LangResourceKeys.reload,
               cb,
               cbArgs,
             );
@@ -632,7 +549,6 @@ describe('ExtensionManager: tests', function () {
             expect(extensionManager.customMsgShown).to.be.undefined;
             // @ts-ignore
             expect(extensionManager.callback).to.equal(cb);
-            expect(executeAndReloadStub.called).to.be.false;
             expect(
               configManagerStub.updateDontShowConfigManuallyChangedMessage
                 .called,
@@ -649,7 +565,7 @@ describe('ExtensionManager: tests', function () {
         it(`does nothing`, async function () {
           await handleAction.call(
             extensionManager,
-            models.LangResourceKeys.activate,
+            enums.LangResourceKeys.activate,
           );
 
           // @ts-ignore
@@ -659,7 +575,6 @@ describe('ExtensionManager: tests', function () {
           // @ts-ignore
           expect(extensionManager.callback).to.be.undefined;
           // @ts-ignore
-          expect(executeAndReloadStub.called).to.be.false;
           expect(
             configManagerStub.updateDontShowConfigManuallyChangedMessage.called,
           ).to.be.false;
@@ -705,12 +620,12 @@ describe('ExtensionManager: tests', function () {
 
           expect(cbArgs[0][0])
             .to.haveOwnProperty('project')
-            .and.that.to.equal(models.Projects.angular);
+            .and.that.to.equal(enums.Projects.angular);
           expect(
             configManagerStub.updatePreset.calledOnceWithExactly(
-              models.PresetNames[models.PresetNames.angular],
+              enums.PresetNames[enums.PresetNames.angular],
               true,
-              models.ConfigurationTarget.Workspace,
+              enums.VSCodeConfigurationTarget.Workspace,
             ),
           ).to.be.true;
           expect(handleUpdatePresetStub.calledOnceWithExactly(cb, cbArgs)).to.be
@@ -725,12 +640,12 @@ describe('ExtensionManager: tests', function () {
 
           expect(cbArgs[0][0])
             .to.haveOwnProperty('project')
-            .and.that.to.equal(models.Projects.nestjs);
+            .and.that.to.equal(enums.Projects.nestjs);
           expect(
             configManagerStub.updatePreset.calledOnceWithExactly(
-              models.PresetNames[models.PresetNames.nestjs],
+              enums.PresetNames[enums.PresetNames.nestjs],
               true,
-              models.ConfigurationTarget.Workspace,
+              enums.VSCodeConfigurationTarget.Workspace,
             ),
           ).to.be.true;
           expect(handleUpdatePresetStub.calledOnceWithExactly(cb, cbArgs)).to.be
@@ -740,62 +655,55 @@ describe('ExtensionManager: tests', function () {
     });
 
     context(`the handle update preset`, function () {
-      let handleUpdatePreset: (...arg: unknown[]) => void;
+      let handleUpdatePreset: (...arg: unknown[]) => Promise<void>;
 
       beforeEach(function () {
         handleUpdatePreset =
           // @ts-ignore
-          extensionManager.handleUpdatePreset as (...arg: unknown[]) => void;
+          extensionManager.handleUpdatePreset as (
+            ...arg: unknown[]
+          ) => Promise<void>;
       });
 
       context(`throws an Error`, function () {
-        it(`when no callback is provided`, function () {
-          expect(
-            () => handleUpdatePreset.call(extensionManager) as void,
-          ).to.throw(Error, /Callback function missing/);
+        it(`when no callback is provided`, async function () {
+          await rejects(
+            handleUpdatePreset.call(extensionManager),
+            /Callback function missing/,
+          );
         });
 
-        it(`when no callback arguments are provided`, function () {
-          expect(
-            () =>
-              handleUpdatePreset.call(extensionManager, sinon.fake()) as void,
-          ).to.throw(Error, /Arguments missing/);
+        it(`when no callback arguments are provided`, async function () {
+          await rejects(
+            handleUpdatePreset.call(extensionManager, sinon.fake()),
+            /Arguments missing/,
+          );
         });
 
         context(`when provided callback arguments`, function () {
-          it(`are empty`, function () {
-            expect(
-              () =>
-                handleUpdatePreset.call(
-                  extensionManager,
-                  sinon.fake(),
-                  [],
-                ) as void,
-            ).to.throw(Error, /Arguments missing/);
+          it(`are empty`, async function () {
+            await rejects(
+              handleUpdatePreset.call(extensionManager, sinon.fake(), []),
+              /Arguments missing/,
+            );
           });
 
-          it(`are mismatching`, function () {
-            expect(
-              () =>
-                handleUpdatePreset.call(extensionManager, sinon.fake(), [
-                  'arg1',
-                  'arg2',
-                ]) as void,
-            ).to.throw(Error, /Arguments mismatch/);
+          it(`are mismatching`, async function () {
+            await rejects(
+              handleUpdatePreset.call(extensionManager, sinon.fake(), [
+                'arg1',
+                'arg2',
+              ]),
+              /Arguments mismatch/,
+            );
           });
         });
       });
 
       context(`when the preset is`, function () {
-        let executeAndReloadStub: sinon.SinonStub;
         let applyCustomizationStub: sinon.SinonStub;
 
         beforeEach(function () {
-          executeAndReloadStub = sandbox.stub(
-            extensionManager,
-            // @ts-ignore
-            'executeAndReload',
-          );
           applyCustomizationStub = sandbox.stub(
             extensionManager,
             // @ts-ignore
@@ -805,14 +713,14 @@ describe('ExtensionManager: tests', function () {
 
         context(`the same as the toggled value`, function () {
           context(`applies the customizations`, function () {
-            it(`and reloads the editor`, function () {
+            it(`and reloads the editor`, async function () {
               const cb = sinon.fake();
               const cbArgs = [
-                models.PresetNames[models.PresetNames.angular],
+                enums.PresetNames[enums.PresetNames.angular],
                 false,
               ];
 
-              handleUpdatePreset.call(extensionManager, cb, cbArgs);
+              await handleUpdatePreset.call(extensionManager, cb, cbArgs);
 
               // @ts-ignore
               expect(extensionManager.customMsgShown).to.be.undefined;
@@ -826,9 +734,7 @@ describe('ExtensionManager: tests', function () {
                 configManagerStub.updateDontShowConfigManuallyChangedMessage
                   .called,
               ).to.be.false;
-              expect(
-                executeAndReloadStub.calledOnceWith(applyCustomizationStub),
-              ).to.be.true;
+              expect(applyCustomizationStub.calledOnce).to.be.true;
             });
           });
         });
@@ -836,11 +742,11 @@ describe('ExtensionManager: tests', function () {
         context(`different than the toggled value`, function () {
           context(`gets set to reload the editor`, function () {
             context(`applying the customizations`, function () {
-              it(`and updates the settings`, function () {
+              it(`and updates the settings`, async function () {
                 const cb = sinon.fake();
                 const cbArgs = ['arg1', 'arg2', 'arg3'];
 
-                handleUpdatePreset.call(extensionManager, cb, cbArgs);
+                await handleUpdatePreset.call(extensionManager, cb, cbArgs);
 
                 // @ts-ignore
                 expect(extensionManager.customMsgShown).to.be.undefined;
