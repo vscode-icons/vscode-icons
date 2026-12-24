@@ -6629,6 +6629,7 @@ export const extensions: FileCollection = {
       filename: true,
       light: true,
     },
+    { icon: 'zenscript', languages: [languages.zenscript] },
     {
       icon: 'zensical',
       extensions: ['zensical.toml'],
