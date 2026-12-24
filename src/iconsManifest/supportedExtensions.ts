@@ -4900,6 +4900,13 @@ export const extensions: FileCollection = {
       icon: 'red',
       languages: [languages.red],
     },
+    {
+      icon: 'redis',
+      extensions: ['.redisclirc', '.rediscli_history'],
+      filenamesGlob: ['redis', 'redis-full'],
+      extensionsGlob: ['conf'],
+      filename: true,
+    },
     { icon: 'registry', extensions: ['reg'] },
     {
       icon: 'rego',
