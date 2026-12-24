@@ -45,6 +45,7 @@ export const extensions: FolderCollection = {
       extensions: ['assets', '.assets'],
     },
     { icon: 'astro', extensions: ['.astro'] },
+    { icon: 'atom', extensions: ['atoms'] },
     {
       icon: 'audio',
       extensions: [
@@ -592,6 +593,7 @@ export const extensions: FolderCollection = {
       icon: 'mojo',
       extensions: ['mojo'],
     },
+    { icon: 'molecule', extensions: ['molecules'] },
     {
       icon: 'mongodb',
       extensions: ['mongodb', 'mongo'],
@@ -641,6 +643,7 @@ export const extensions: FolderCollection = {
     { icon: 'ohpm', extensions: ['oh_modules'] },
     { icon: 'opencode', extensions: ['.opencode', 'opencode'], light: true },
     { icon: 'openid', extensions: ['openid', 'oidc'] },
+    { icon: 'organism', extensions: ['organisms'] },
     {
       icon: 'package',
       extensions: ['package', 'packages', '.package', '.packages', 'pkg'],
