@@ -5409,6 +5409,25 @@ export const extensions: FileCollection = {
       languages: [languages.solidity],
       light: true,
     },
+    {
+      icon: 'sonarqube',
+      extensions: [
+        'sonar-project.properties',
+        'SonarQube.Analysis.xml',
+        '.sonar-config.json',
+      ],
+      filename: true,
+    },
+    {
+      icon: 'sonarqubecloud',
+      extensions: ['.sonarcloud.properties'],
+      filename: true,
+    },
+    {
+      icon: 'sonarqubeide',
+      extensions: ['sonarlint.xml'],
+      filename: true,
+    },
     { icon: 'source', disabled: true },
     {
       icon: 'spacengine',
