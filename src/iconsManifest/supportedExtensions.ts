@@ -3343,6 +3343,7 @@ export const extensions: FileCollection = {
       icon: 'mson',
       languages: [languages.mson],
     },
+    { icon: 'mssql', extensions: ['mssql.conf'], filename: true },
     {
       icon: 'msw',
       extensions: ['mockServiceWorker.js'],
