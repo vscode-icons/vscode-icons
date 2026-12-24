@@ -2502,6 +2502,13 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'importsort',
+      extensions: ['.importsortrc', 'importsort.config.js'],
+      filenamesGlob: ['.importsortrc'],
+      extensionsGlob: ['json', 'yaml', 'yml', 'js'],
+      filename: true,
+    },
+    {
       icon: 'inc',
       extensions: ['inc', 'include'],
     },
