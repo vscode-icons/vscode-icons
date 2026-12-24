@@ -754,6 +754,14 @@ export const extensions: FolderCollection = {
       extensions: ['.snaplet'],
     },
     {
+      icon: 'sonarqube',
+      extensions: ['.sonarqube', 'sonarqube', '.scannerwork'],
+    },
+    {
+      icon: 'sonarqubeide',
+      extensions: ['.sonarlint'],
+    },
+    {
       icon: 'spin',
       extensions: ['.spin'],
     },
