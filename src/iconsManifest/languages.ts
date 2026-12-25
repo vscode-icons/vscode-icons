@@ -346,6 +346,7 @@ export const languages = {
   literatehaskell: { ids: ['literate haskell'], knownExtensions: ['lhs'] },
   log: { ids: 'log', knownExtensions: ['log'] },
   lolcode: { ids: 'lolcode', knownExtensions: ['lol'] },
+  lottie: { ids: 'lottie-json', knownExtensions: ['lottie.json'] },
   lsl: { ids: 'lsl', knownExtensions: ['lsl'] },
   lua: { ids: ['lua', 'glua'], knownExtensions: ['lua'] },
   m4: { ids: 'm4', knownExtensions: ['m4'] },
