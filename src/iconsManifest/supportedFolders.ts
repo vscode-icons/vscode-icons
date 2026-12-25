@@ -596,6 +596,7 @@ export const extensions: FolderCollection = {
       icon: 'mongodb',
       extensions: ['mongodb', 'mongo'],
     },
+    { icon: 'mssql', extensions: ['mssql', 'sqlserver', 'sql-server'] },
     {
       icon: 'mypy',
       extensions: ['.mypy_cache'],
