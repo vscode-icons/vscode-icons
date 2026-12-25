@@ -2127,6 +2127,12 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'gitleaks',
+      extensions: ['.gitleaks.toml', '.gitleaksignore'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'gitpod',
       filenamesGlob: ['.gitpod', 'gitpod'],
       extensionsGlob: ['yaml', 'yml'],
