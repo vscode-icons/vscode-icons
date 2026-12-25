@@ -262,6 +262,7 @@ export const languages = {
   io: { ids: 'io', knownExtensions: ['io'] },
   iodine: { ids: 'iodine', knownExtensions: ['id'] },
   janet: { ids: 'janet', knownExtensions: ['janet'] },
+  jass: { ids: ['jass', 'vjass'], knownExtensions: ['jass', 'j'] },
   java: { ids: 'java', knownExtensions: ['java'] },
   javascript: {
     ids: 'javascript',
@@ -754,5 +755,6 @@ export const languages = {
   yarnlock: { ids: 'yarnlock', knownFilenames: ['yarn.lock'] },
   zenscript: { ids: 'zenscript', knownExtensions: ['zs'] },
   zig: { ids: 'zig', knownExtensions: ['zig'] },
+  zinc: { ids: ['zinc', 'jass-zinc'], knownExtensions: ['zn'] },
   zip: { ids: 'zip', knownExtensions: ['zip'] },
 } satisfies Record<string, Language>;
