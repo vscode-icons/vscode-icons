@@ -100,6 +100,7 @@ export const extensions: FolderCollection = {
       extensions: ['certificates', '.certificates', 'certs', 'certs.'],
     },
     { icon: 'changesets', extensions: ['.changeset'] },
+    { icon: 'checkly', extensions: ['__checks__'] },
     { icon: 'chef', extensions: ['chef', '.chef'] },
     { icon: 'circleci', extensions: ['.circleci'] },
     { icon: 'claude', extensions: ['.claude'] },
