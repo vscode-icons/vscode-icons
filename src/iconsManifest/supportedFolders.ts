@@ -532,6 +532,7 @@ export const extensions: FolderCollection = {
       icon: 'log',
       extensions: ['log', 'logs', 'logging', 'logger', 'loggers'],
     },
+    { icon: 'lottie', extensions: ['lottie', 'lotties'] },
     { icon: 'lua', extensions: ['lua'] },
     { icon: 'macos', extensions: ['macos', 'darwin'] },
     {

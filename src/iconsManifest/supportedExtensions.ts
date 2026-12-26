@@ -3087,6 +3087,7 @@ export const extensions: FileCollection = {
       icon: 'lolcode',
       languages: [languages.lolcode],
     },
+    { icon: 'lottie', extensions: ['lottie'], languages: [languages.lottie] },
     {
       icon: 'lsl',
       languages: [languages.lsl],
