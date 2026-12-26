@@ -3014,8 +3014,8 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'lighthouse',
-      filenamesGlob: ['.lighthouserc'],
-      extensionsGlob: ['cjs', 'js', 'json', 'yaml', 'yml'],
+      filenamesGlob: ['.lighthouserc', 'lighthouserc'],
+      extensionsGlob: ['cjs', 'js', 'json', 'mjs', 'yaml', 'yml'],
       filename: true,
     },
     {
