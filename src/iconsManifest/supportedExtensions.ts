@@ -3349,6 +3349,13 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'moonrepo',
+      filenamesGlob: ['moon'],
+      extensionsGlob: ['yaml', 'yml'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'motif',
       extensions: ['motif.json'],
       filename: true,
