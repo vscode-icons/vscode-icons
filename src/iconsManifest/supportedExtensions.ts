@@ -1635,13 +1635,15 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'elm',
-      extensions: ['elm-package.json'],
+      filenamesGlob: ['elm', 'elm-package'],
+      extensionsGlob: ['json'],
       filename: true,
       languages: [languages.elm],
     },
     {
       icon: 'elm2',
-      extensions: ['elm-package.json'],
+      filenamesGlob: ['elm', 'elm-package'],
+      extensionsGlob: ['json'],
       filename: true,
       languages: [languages.elm],
       disabled: true,
