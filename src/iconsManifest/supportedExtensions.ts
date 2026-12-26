@@ -2818,6 +2818,7 @@ export const extensions: FileCollection = {
       extensions: ['.kodiak.toml'],
       filename: true,
     },
+    { icon: 'koka', extensions: ['kk', 'kki', 'kkc'], light: true },
     {
       icon: 'kos',
       languages: [languages.kos],
