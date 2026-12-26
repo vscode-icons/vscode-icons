@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "Αν οριστεί σε 'true', όλοι οι φάκελοι θα είναι κρυμμένοι.",
   "configuration.presets.foldersAllDefaultIcon.description": "Αν οριστεί σε 'true', όλοι οι φάκελοι θα έχουν το προκαθορισμένο εικονίδιο φακέλου.",
   "configuration.presets.hideExplorerArrows.description": "Αν οριστεί σε 'true', η επέκταση θα αποκρύψει τα βέλη των φακέλων στον 'Explorer'.",
-  "configuration.customIconFolderPath.description": "Η φυσική διαδρομή προς τον γονικό φάκελο όπου βρίσκεται ο φάκελος προσαρμοσμένων εικονιδίων στο τοπικό σας μηχάνημα.",
+  "configuration.customIconFolderPath.description": "Η φυσική διαδρομή προς τον γονικό φάκελο όπου βρίσκεται ο φάκελος προσαρμοσμένων εικονιδίων στο τοπικό σας μηχάνημα. Χρησιμοποιήστε μια συμβολοσειρά για μία διαδρομή ή ένα αντικείμενο ανά λειτουργικό σύστημα με τις διαδρομές linux, macos (ή osx) και windows.",
   "configuration.associations.files.description": "Αυτές οι προσαρμοσμένες συσχετίσεις θα αντικαταστήσουν τις προκαθορισμένες συσχετίσεις των εικονιδίων αρχείου.",
   "configuration.associations.folders.description": "Αυτές οι προσαρμοσμένες συσχετίσεις θα αντικαταστήσουν τις προκαθορισμένες συσχετίσεις των εικονιδίων φακέλου.",
   "configuration.associations.fileDefault.file.description": "Αυτή η ρύθμιση θα σας επιτρέψει να αλλάξετε το προεπιλεγμένο εικονίδιο αρχείου για σκουρόχρωμα θέματα.",

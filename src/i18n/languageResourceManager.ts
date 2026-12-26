@@ -28,11 +28,11 @@ export class LanguageResourceManager
         if (typeof resourceKey === 'number') {
           if (this.currentLangResource.length > resourceKey) {
             // If no message is found fallback to english message
-            let message: string | types.OSSpecific =
+            let message: string | types.ProcessPlatform<string> =
               this.currentLangResource[resourceKey] ||
               this.defaultLangResource[resourceKey];
 
-            // If not a string then it's of type OSSpecific
+            // If not a string then it's of type ProcessPlatform
             if (typeof message !== 'string') {
               if (Reflect.has(message, process.platform)) {
                 message = message[process.platform];

@@ -22,7 +22,7 @@ import type {
 
 export interface VSIcons {
   associations: Associations;
-  customIconFolderPath: string;
+  customIconFolderPath: string | OSMap<string>;
   dontShowNewVersionMessage: boolean;
   dontShowConfigManuallyChangedMessage: boolean;
   projectDetection: ProjectDetection;
@@ -34,6 +34,13 @@ export interface Associations {
   folders: FolderExtension[];
   fileDefault: FileDefault;
   folderDefault: FolderDefault;
+}
+
+export interface OSMap<T> {
+  linux: T;
+  macos?: T;
+  osx?: T;
+  windows: T;
 }
 
 export interface ProjectDetection {
@@ -264,6 +271,7 @@ export interface DefaultExtension {
    */
   useBundledIcon?: boolean;
 }
+
 export interface Language {
   ids: string | string[];
   /**
@@ -282,10 +290,11 @@ export interface LanguageResourceManagerContract {
   localize(...keys: LangResourceLike[]): string;
   getLangResourceKey(message?: string): LangResourceKeys | undefined;
 }
-export interface OSSpecific {
-  darwin: string;
-  linux: string;
-  win32: string;
+
+export interface ProcessPlatform<T> {
+  darwin: T;
+  linux: T;
+  win32: T;
 }
 
 export type LangResourceLike = string | number | LangResourceKeys;

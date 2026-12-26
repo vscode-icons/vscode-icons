@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "If set to 'true', all folders will be hidden.",
   "configuration.presets.foldersAllDefaultIcon.description": "If set to 'true', all folders will have the default folder icon.",
   "configuration.presets.hideExplorerArrows.description": "If set to 'true', the extension will hide the folder arrows in the 'Explorer'.",
-  "configuration.customIconFolderPath.description": "The physical path to the parent folder where the custom icons folder resides on your local machine.",
+  "configuration.customIconFolderPath.description": "The physical path to the parent folder where the custom icons folder resides on your local machine. Use a string for one path, or an OS-specific object with linux, macos (or osx), and windows paths.",
   "configuration.associations.files.description": "These custom associations will override the file icon associations defined by default.",
   "configuration.associations.folders.description": "These custom associations will override the folder icon associations defined by default.",
   "configuration.associations.fileDefault.file.description": "This setting will let you change the default file icon for dark themes.",

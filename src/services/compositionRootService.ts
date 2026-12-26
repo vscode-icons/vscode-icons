@@ -59,7 +59,11 @@ export class CompositionRootService implements CompositionRootServiceContract {
       [LanguageResourceManager, [types.SYMBOLS.Locale]],
       [
         IconsGenerator,
-        [types.SYMBOLS.VSCodeManager, types.SYMBOLS.ConfigManager],
+        [
+          types.SYMBOLS.VSCodeManager,
+          types.SYMBOLS.ConfigManager,
+          types.SYMBOLS.NotificationManager,
+        ],
       ],
       [
         NotificationManager,
