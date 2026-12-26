@@ -1223,6 +1223,11 @@ export const extensions: FileCollection = {
       languages: [languages.cython],
     },
     {
+      icon: 'dagger',
+      extensions: ['dagger.json'],
+      filename: true,
+    },
+    {
       icon: 'dal',
       languages: [languages.dal],
     },
