@@ -888,6 +888,12 @@ export const extensions: FileCollection = {
       light: true,
     },
     {
+      icon: 'codeception',
+      filenamesGlob: ['codeception', 'codeception.dist'],
+      extensionsGlob: ['yml'],
+      filename: true,
+    },
+    {
       icon: 'codeclimate',
       extensions: ['.codeclimate.yml'],
       filename: true,
