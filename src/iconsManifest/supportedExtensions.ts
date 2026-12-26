@@ -4172,7 +4172,7 @@ export const extensions: FileCollection = {
     {
       icon: 'pandacss',
       filenamesGlob: ['panda.config'],
-      extensionsGlob: ['js', 'mjs', 'ts'],
+      extensionsGlob: ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'],
       filename: true,
     },
     {
