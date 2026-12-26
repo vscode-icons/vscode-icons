@@ -4874,7 +4874,7 @@ export const extensions: FileCollection = {
     {
       icon: 'reactrouter',
       filenamesGlob: ['react-router.config'],
-      extensionsGlob: ['js', 'ts'],
+      extensionsGlob: ['js', 'mjs', 'ts', 'mts'],
       filename: true,
       light: true,
     },
