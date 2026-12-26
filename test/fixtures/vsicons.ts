@@ -15,14 +15,15 @@ export const vsicons = Object.freeze({
   presets: {
     angular: false,
     nestjs: false,
-    foldersAllDefaultIcon: false,
-    hideExplorerArrows: false,
-    hideFolders: false,
     jsOfficial: false,
     tsOfficial: false,
     reactjsOfficial: true,
     reacttsOfficial: true,
     jsonOfficial: false,
     yamlOfficial: false,
+    foldersAllDefaultIcon: false,
+    hideFolders: false,
+    rootFolderIcon: true,
+    hideExplorerArrows: false,
   },
 });

@@ -344,11 +344,11 @@ export class ExtensionManager implements types.ExtensionManagerContract {
   }
 
   // @ts-ignore: Called via reflection
-  private toggleHideFoldersPresetCommand(): Promise<void> {
+  private toggleRootFolderIconPresetCommand(): Promise<void> {
     return this.togglePreset(
-      enums.PresetNames.hideFolders,
-      enums.CommandNames.hideFoldersPreset,
-      true,
+      enums.PresetNames.rootFolderIcon,
+      enums.CommandNames.rootFolderIconPreset,
+      false,
       enums.VSCodeConfigurationTarget.Global,
     );
   }
@@ -358,6 +358,16 @@ export class ExtensionManager implements types.ExtensionManagerContract {
     return this.togglePreset(
       enums.PresetNames.foldersAllDefaultIcon,
       enums.CommandNames.foldersAllDefaultIconPreset,
+      true,
+      enums.VSCodeConfigurationTarget.Global,
+    );
+  }
+
+  // @ts-ignore: Called via reflection
+  private toggleHideFoldersPresetCommand(): Promise<void> {
+    return this.togglePreset(
+      enums.PresetNames.hideFolders,
+      enums.CommandNames.hideFoldersPreset,
       true,
       enums.VSCodeConfigurationTarget.Global,
     );
