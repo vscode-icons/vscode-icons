@@ -2893,7 +2893,7 @@ export const extensions: FileCollection = {
         '.lefthook',
         '.lefthook-local',
       ],
-      extensionsGlob: ['json', 'toml', 'yaml', 'yml'],
+      extensionsGlob: ['json', 'jsonc', 'toml', 'yaml', 'yml'],
       filename: true,
     },
     {
