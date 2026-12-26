@@ -1201,6 +1201,8 @@ export const extensions: FileCollection = {
         'cypress.config.ts',
         'cypress.config.cjs',
         'cypress.config.mjs',
+        'cypress.config.cts',
+        'cypress.config.mts',
       ],
       filename: true,
       light: true,
