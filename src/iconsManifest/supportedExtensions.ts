@@ -4031,6 +4031,7 @@ export const extensions: FileCollection = {
       extensionsGlob: ['toml', 'lock'],
       filename: true,
     },
+    { icon: 'odin', extensions: ['odin'] },
     {
       icon: 'ogone',
       languages: [languages.ogone],
