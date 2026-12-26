@@ -6355,6 +6355,7 @@ export const extensions: FileCollection = {
       extensionsGlob: ['toml', 'lock'],
       filename: true,
     },
+    { icon: 'warcraft3', languages: [languages.jass, languages.zinc] },
     {
       icon: 'warp',
       extensions: ['warp.md'],
