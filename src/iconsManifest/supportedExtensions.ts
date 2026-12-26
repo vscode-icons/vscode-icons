@@ -749,6 +749,7 @@ export const extensions: FileCollection = {
       languages: [languages.cfc],
       disabled: true,
     },
+    { icon: 'cff', extensions: ['cff'] },
     {
       icon: 'cfm',
       languages: [languages.cfm],
