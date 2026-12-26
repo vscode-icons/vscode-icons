@@ -4089,7 +4089,7 @@ export const extensions: FileCollection = {
     {
       icon: 'orval',
       filenamesGlob: ['orval.config'],
-      extensionsGlob: ['js', 'ts', 'mjs'],
+      extensionsGlob: ['js', 'ts', 'mjs', 'mts'],
       filename: true,
     },
     {
