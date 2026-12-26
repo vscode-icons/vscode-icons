@@ -348,6 +348,7 @@ export const languages = {
   lolcode: { ids: 'lolcode', knownExtensions: ['lol'] },
   lottie: { ids: 'lottie-json', knownExtensions: ['lottie.json'] },
   lsl: { ids: 'lsl', knownExtensions: ['lsl'] },
+  lte: { ids: ['lte'], knownExtensions: ['lte'] },
   lua: { ids: ['lua', 'glua'], knownExtensions: ['lua'] },
   m4: { ids: 'm4', knownExtensions: ['m4'] },
   makefile: {
