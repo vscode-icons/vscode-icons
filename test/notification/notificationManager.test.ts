@@ -41,6 +41,7 @@ describe('NotificationManagerContract: tests', function () {
         sandbox.createStubInstance<LanguageResourceManagerContract>(
           LanguageResourceManager,
         );
+      i18nManagerStub.localize.returns('');
       notificationManager = new NotificationManager(
         vscodeManagerStub,
         i18nManagerStub,
@@ -57,8 +58,8 @@ describe('NotificationManagerContract: tests', function () {
         it(`once`, async function () {
           await notificationManager.notifyInfo(undefined);
 
-          expect(showInformationMessageStub.calledOnceWithExactly(undefined)).to
-            .be.true;
+          expect(showInformationMessageStub.calledOnceWithExactly('')).to.be
+            .true;
         });
 
         it(`and then calls 'i18nManager.getLangResourceKey' once`, async function () {
@@ -137,12 +138,14 @@ describe('NotificationManagerContract: tests', function () {
             items = ['test1', 'test2', 'test3', 'test4'];
             i18nManagerStub.localize
               .onCall(0)
-              .returns(items[0])
+              .returns(message)
               .onCall(1)
-              .returns(items[1])
+              .returns(items[0])
               .onCall(2)
-              .returns(items[2])
+              .returns(items[1])
               .onCall(3)
+              .returns(items[2])
+              .onCall(4)
               .returns(items[3]);
           });
 
@@ -154,6 +157,18 @@ describe('NotificationManagerContract: tests', function () {
 
             expect(showInformationMessageStub.calledWith(msg, ...msgItems)).to
               .be.true;
+          });
+
+          it(`does not throw when format matches are unavailable`, async function () {
+            const malformedMessage = Object.assign('%s', {
+              includes: (): boolean => true,
+              match: (): RegExpMatchArray | null => null,
+            }) as unknown as string;
+            i18nManagerStub.localize.onCall(0).returns(malformedMessage);
+
+            await notificationManager.notifyInfo(malformedMessage);
+
+            expect(showInformationMessageStub.calledOnce).to.be.true;
           });
 
           it(`returns the 'message'`, async function () {
@@ -190,8 +205,7 @@ describe('NotificationManagerContract: tests', function () {
         it(`once`, async function () {
           await notificationManager.notifyWarning(undefined);
 
-          expect(showWarningMessageStub.calledOnceWithExactly(undefined)).to.be
-            .true;
+          expect(showWarningMessageStub.calledOnceWithExactly('')).to.be.true;
         });
 
         it(`and then calls 'i18nManager.getLangResourceKey' once`, async function () {
@@ -270,12 +284,14 @@ describe('NotificationManagerContract: tests', function () {
             items = ['test1', 'test2', 'test3', 'test4'];
             i18nManagerStub.localize
               .onCall(0)
-              .returns(items[0])
+              .returns(message)
               .onCall(1)
-              .returns(items[1])
+              .returns(items[0])
               .onCall(2)
-              .returns(items[2])
+              .returns(items[1])
               .onCall(3)
+              .returns(items[2])
+              .onCall(4)
               .returns(items[3]);
           });
 
@@ -323,8 +339,7 @@ describe('NotificationManagerContract: tests', function () {
         it(`once`, async function () {
           await notificationManager.notifyError(undefined);
 
-          expect(showErrorMessageStub.calledOnceWithExactly(undefined)).to.be
-            .true;
+          expect(showErrorMessageStub.calledOnceWithExactly('')).to.be.true;
         });
 
         it(`and then calls 'i18nManager.getLangResourceKey' once`, async function () {
@@ -402,12 +417,14 @@ describe('NotificationManagerContract: tests', function () {
             items = ['test1', 'test2', 'test3', 'test4'];
             i18nManagerStub.localize
               .onCall(0)
-              .returns(items[0])
+              .returns(message)
               .onCall(1)
-              .returns(items[1])
+              .returns(items[0])
               .onCall(2)
-              .returns(items[2])
+              .returns(items[1])
               .onCall(3)
+              .returns(items[2])
+              .onCall(4)
               .returns(items[3]);
           });
 

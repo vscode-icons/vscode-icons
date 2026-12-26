@@ -67,9 +67,10 @@ export class VSCodeManager implements types.VSCodeManagerContract {
     );
   }
 
-  // Hopefully at some point we will get
-  // an ExtensionContext#globalStoragePath
-  // through the API and replace this
+  /**
+   * deprecated
+   * NOTE: Remove after January 2028
+   */
   public getAppUserDirPath(): string {
     // Reduce determining code usage
     // as the path needs to be calculated only once

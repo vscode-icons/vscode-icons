@@ -1,6 +1,9 @@
 import type { VSCodeManifest } from '../../src/types/package';
 import type { VSCodeCommand } from '../../src/types/vscode';
-import type { LanguageResourceManagerContract } from '../../src/types/vsicons';
+import type {
+  LangResourceLike,
+  LanguageResourceManagerContract,
+} from '../../src/types/vsicons';
 
 import { expect } from 'chai';
 import proxyq from 'proxyquire';
@@ -10,6 +13,7 @@ import langResourcesJson from '../../../lang.nls.bundle.json';
 import nlsJson from '../../../locale/package/package.nls.json';
 import nlsTemplateJson from '../../../locale/package.nls.template.json';
 import packageJson from '../../../package.json';
+import { ErrorHandler } from '../../src/common';
 import * as enums from '../../src/types/enums';
 
 describe('LanguageResourceManager: tests', function () {
@@ -219,12 +223,19 @@ describe('LanguageResourceManager: tests', function () {
           });
         });
 
-        it('will throw an Error for NOT implemented platforms', function () {
+        it('logs unsupported platforms and returns no message', function () {
           platformStub.value('freebsd');
+          const logErrorStub = sandbox.stub(ErrorHandler, 'logError');
 
-          expect(() =>
-            i18nManager.localize(enums.LangResourceKeys.welcome),
-          ).to.throw(Error, /Not Implemented/);
+          const msg = i18nManager.localize(enums.LangResourceKeys.welcome);
+
+          expect(msg).to.equal('');
+          expect(logErrorStub.calledOnce).to.be.true;
+          expect(logErrorStub.firstCall.args[0]).to.be.instanceOf(Error);
+          expect((logErrorStub.firstCall.args[0] as Error).message).to.equal(
+            'Not supported platform: freebsd',
+          );
+          expect(logErrorStub.firstCall.args[1]).to.be.true;
         });
       });
 
@@ -273,6 +284,14 @@ describe('LanguageResourceManager: tests', function () {
           );
         });
 
+        it('a path resource', function () {
+          const path = '/tmp/example';
+
+          const msg = i18nManager.localize({ path });
+
+          expect(msg).to.equal(path);
+        });
+
         it(`an array of 'LangResourceKeys'`, function () {
           const msg = i18nManager.localize(
             enums.LangResourceKeys.newVersion,
@@ -288,7 +307,7 @@ describe('LanguageResourceManager: tests', function () {
         });
       });
 
-      context('will throw an Error for invalid', function () {
+      context('handles invalid', function () {
         beforeEach(function () {
           resourceCollection = { en: initResourceCollection };
           i18nManager = new (LanguageResourceManager(resourceCollection))(
@@ -297,19 +316,71 @@ describe('LanguageResourceManager: tests', function () {
         });
 
         it('resource keys', function () {
-          expect(() => i18nManager.localize(50)).to.throw(
-            Error,
-            /is not valid/,
+          const logErrorStub = sandbox.stub(ErrorHandler, 'logError');
+
+          const msg = i18nManager.localize(50);
+
+          expect(msg).to.equal('[invalid resource key]');
+          expect(logErrorStub.calledOnce).to.be.true;
+          expect(logErrorStub.firstCall.args[0]).to.be.instanceOf(Error);
+          expect((logErrorStub.firstCall.args[0] as Error).message).to.equal(
+            "Language resource key '50' is not valid",
           );
+          expect(logErrorStub.firstCall.args[1]).to.be.true;
+        });
+
+        it('resource objects', function () {
+          const logErrorStub = sandbox.stub(ErrorHandler, 'logError');
+          const invalidResource = {
+            value: 'test',
+          } as unknown as LangResourceLike;
+
+          const msg = i18nManager.localize(invalidResource);
+
+          expect(msg).to.equal('[invalid resource key]');
+          expect(logErrorStub.calledOnce).to.be.true;
+          expect(logErrorStub.firstCall.args[0]).to.be.instanceOf(Error);
+          expect((logErrorStub.firstCall.args[0] as Error).message).to.equal(
+            'Invalid resource key: {"value":"test"}',
+          );
+          expect(logErrorStub.firstCall.args[1]).to.be.true;
+        });
+
+        it('resource objects with a non-string path', function () {
+          const logErrorStub = sandbox.stub(ErrorHandler, 'logError');
+          const invalidResource = {
+            path: 123,
+          } as unknown as LangResourceLike;
+
+          const msg = i18nManager.localize(invalidResource);
+
+          expect(msg).to.equal('[invalid resource key]');
+          expect(logErrorStub.calledOnce).to.be.true;
+          expect(logErrorStub.firstCall.args[0]).to.be.instanceOf(Error);
+          expect((logErrorStub.firstCall.args[0] as Error).message).to.equal(
+            'Invalid resource key: {"path":123}',
+          );
+          expect(logErrorStub.firstCall.args[1]).to.be.true;
         });
 
         it('characters', function () {
-          const literalString = '#';
-
-          expect(() => i18nManager.localize(literalString)).to.throw(
-            Error,
-            /is not valid/,
-          );
+          for (const character of [
+            '#',
+            '^',
+            '*',
+            '|',
+            '\\',
+            '/',
+            '{',
+            '}',
+            '+',
+            '=',
+          ]) {
+            expect(() => i18nManager.localize(character)).to.throw(
+              Error,
+              /is not valid/,
+            );
+          }
         });
       });
     });
