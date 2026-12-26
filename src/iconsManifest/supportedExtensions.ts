@@ -5730,6 +5730,12 @@ export const extensions: FileCollection = {
       extensions: ['tfstate', 'tfvars', 'tf', 'tf.json'],
       languages: [languages.terraform],
     },
+    {
+      icon: 'terragrunt',
+      filenamesGlob: ['terragrunt', 'terragrunt.stack', 'terragrunt.values'],
+      extensionsGlob: ['hcl'],
+      filename: true,
+    },
     { icon: 'test', extensions: ['tst'] },
     {
       icon: 'testcafe',
