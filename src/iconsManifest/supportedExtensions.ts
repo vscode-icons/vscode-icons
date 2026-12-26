@@ -787,7 +787,7 @@ export const extensions: FileCollection = {
       icon: 'changelogen',
       extensions: ['.changelogrc', '.changelogenrc'],
       filenamesGlob: ['changelog.config'],
-      extensionsGlob: ['ts', 'js', 'mjs', 'cjs', 'json'],
+      extensionsGlob: ['ts', 'js', 'mjs', 'cjs', 'mts', 'cts', 'json'],
       filename: true,
     },
     {
