@@ -1360,6 +1360,11 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'devspace',
+      extensions: ['devspace.yaml'],
+      filename: true,
+    },
+    {
       icon: 'devvit',
       filenamesGlob: ['devvit', 'devvit.dev', 'devvit.prod', 'devvit.test'],
       extensionsGlob: ['json'],
