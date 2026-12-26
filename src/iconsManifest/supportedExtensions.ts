@@ -1952,6 +1952,7 @@ export const extensions: FileCollection = {
       extensions: ['ignore-glob'],
       filename: true,
     },
+    { icon: 'freefem', extensions: ['edp', 'idp'], light: true },
     {
       icon: 'freemarker',
       languages: [languages.freemarker],
