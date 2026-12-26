@@ -56,6 +56,7 @@ export const languages = {
   biomesyntaxtree: { ids: 'biome_syntax_tree', knownExtensions: ['rast'] },
   blade: { ids: ['blade', 'laravel-blade'], knownExtensions: ['blade.php'] },
   blitzbasic: { ids: ['blitzbasic'], knownExtensions: ['blitzbasic'] },
+  blyx: { ids: 'blyx', knownExtensions: ['blyx'] },
   bolt: { ids: 'bolt', knownExtensions: ['bolt'] },
   bosque: { ids: 'bosque', knownExtensions: ['bsq'] },
   browserslist: {
