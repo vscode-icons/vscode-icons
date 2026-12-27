@@ -1597,7 +1597,7 @@ export const extensions: FileCollection = {
     {
       icon: 'electron',
       filenamesGlob: ['forge.config'],
-      extensionsGlob: ['js', 'ts'],
+      extensionsGlob: ['js', 'mjs', 'cjs', 'ts', 'mts', 'cts'],
       filename: true,
     },
     {
