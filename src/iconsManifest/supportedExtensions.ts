@@ -431,6 +431,11 @@ export const extensions: FileCollection = {
       languages: [languages.ballerina],
     },
     {
+      icon: 'basilisco',
+      extensions: ['bsk'],
+      languages: [languages.basilisco],
+    },
+    {
       icon: 'bat',
       languages: [languages.bat],
     },

@@ -45,6 +45,7 @@ export const languages = {
   },
   azurestreamanalytics: { ids: 'asaql', knownExtensions: ['asaql'] },
   ballerina: { ids: 'ballerina', knownExtensions: ['bal'] },
+  basilisco: { ids: 'basilisco', knownExtensions: ['bsk'] },
   bat: { ids: 'bat', knownExtensions: ['bat'] },
   bats: { ids: 'bats', knownExtensions: ['bats'] },
   bazel: { ids: ['bazel', 'bazelrc'], knownExtensions: ['bzl'] },
