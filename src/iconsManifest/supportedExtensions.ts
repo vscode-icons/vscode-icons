@@ -1338,7 +1338,7 @@ export const extensions: FileCollection = {
     {
       icon: 'devbox',
       filenamesGlob: ['devbox'],
-      extensionsGlob: ['json', 'lock'],
+      extensionsGlob: ['json', 'jsonc', 'lock'],
       filename: true,
       light: true,
     },
