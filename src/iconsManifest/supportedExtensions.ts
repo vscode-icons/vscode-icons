@@ -624,7 +624,7 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'bundler',
-      extensions: ['gemfile', 'gemfile.next', 'gemfile_next.lock'],
+      extensions: ['gemfile', 'gemfile.next', 'gemfile.private'],
       filenamesGlob: [
         'gemfile',
         'gemfile.next',
