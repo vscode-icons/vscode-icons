@@ -1224,7 +1224,12 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'dagger',
-      extensions: ['dagger.json'],
+      extensions: [
+        'dagger.json',
+        'dagger.toml',
+        'dagger-module.toml',
+        'dagger.lock',
+      ],
       filename: true,
     },
     {
