@@ -1330,6 +1330,13 @@ export const extensions: FileCollection = {
       ],
     },
     {
+      icon: 'devbox',
+      filenamesGlob: ['devbox'],
+      extensionsGlob: ['json', 'jsonc', 'lock'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'devcontainer',
       filenamesGlob: [
         'devcontainer',
