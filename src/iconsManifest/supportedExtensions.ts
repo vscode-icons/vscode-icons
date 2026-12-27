@@ -2384,7 +2384,7 @@ export const extensions: FileCollection = {
       icon: 'htmlvalidate',
       extensions: ['.htmlvalidateignore'],
       filenamesGlob: ['.htmlvalidate'],
-      extensionsGlob: ['js', 'cjs', 'json'],
+      extensionsGlob: ['js', 'cjs', 'mjs', 'json'],
       filename: true,
     },
     {
