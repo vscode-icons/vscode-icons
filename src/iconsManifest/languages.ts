@@ -577,7 +577,6 @@ export const languages = {
   rnc: { ids: 'rnc', knownExtensions: ['rnc'] },
   robot: { ids: ['robot', 'robotframework'], knownExtensions: ['robot'] },
   robotstxt: { ids: 'robots-txt', knownFilenames: ['robots.txt'] },
-  roc: { ids: 'roc', knownExtensions: ['roc'] },
   ruby: {
     ids: 'ruby',
     knownExtensions: [

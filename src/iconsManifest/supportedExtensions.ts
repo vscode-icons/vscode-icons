@@ -5031,7 +5031,7 @@ export const extensions: FileCollection = {
       filename: true,
       languages: [languages.robotstxt],
     },
-    { icon: 'roc', languages: [languages.roc] },
+    { icon: 'roc', extensions: ['roc'] },
     {
       icon: 'rolldown',
       filenamesGlob: [
