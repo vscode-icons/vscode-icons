@@ -5732,7 +5732,13 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'terragrunt',
-      filenamesGlob: ['terragrunt', 'terragrunt.stack', 'terragrunt.values'],
+      extensions: ['.terragrunt-catalog-ignore', 'terragrunt.hcl.json'],
+      filenamesGlob: [
+        'terragrunt',
+        'terragrunt.stack',
+        'terragrunt.values',
+        'terragrunt.autoinclude',
+      ],
       extensionsGlob: ['hcl'],
       filename: true,
     },
