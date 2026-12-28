@@ -1638,6 +1638,8 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'elixir',
+      extensions: ['mix.lock'],
+      filename: true,
       languages: [languages.elixir],
     },
     {
