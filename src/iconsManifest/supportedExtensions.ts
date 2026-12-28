@@ -4922,6 +4922,8 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'rescript',
+      extensions: ['rescript.json'],
+      filename: true,
       languages: [languages.rescript],
     },
     {
