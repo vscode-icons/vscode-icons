@@ -131,7 +131,7 @@
   "dependencies": {
     "inversify": "^8.2.3",
     "reflect-metadata": "^0.2.2",
-    "semver": "^7.5.4"
+    "semver": "^7.8.6"
   },
   "allowScripts": {
     "@playwright/browser-chromium": false,
