@@ -4899,9 +4899,10 @@ export const extensions: FileCollection = {
       extensions: ['.replit', 'replit.nix'],
       filename: true,
     },
-    { icon: 'rescript', extensions: ['rescript.json'], filename: true },
     {
       icon: 'rescript',
+      extensions: ['rescript.json'],
+      filename: true,
       languages: [languages.rescript],
     },
     {
