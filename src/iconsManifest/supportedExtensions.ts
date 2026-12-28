@@ -1939,6 +1939,7 @@ export const extensions: FileCollection = {
       extensions: ['ignore-glob'],
       filename: true,
     },
+    { icon: 'freefem', extensions: ['edp', 'idp'] },
     {
       icon: 'freemarker',
       languages: [languages.freemarker],
