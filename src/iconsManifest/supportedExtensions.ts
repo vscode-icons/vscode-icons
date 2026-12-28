@@ -5595,7 +5595,9 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'swift',
-      extensions: ['package.pins', '.swift-version'],
+      extensions: ['.swift-version'],
+      filenamesGlob: ['package'],
+      extensionsGlob: ['pins', 'resolved'],
       filename: true,
       languages: [languages.swift],
     },
