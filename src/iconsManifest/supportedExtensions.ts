@@ -2103,6 +2103,14 @@ export const extensions: FileCollection = {
       disabled: true,
     },
     {
+      icon: 'gitguardian',
+      extensions: ['.gitguardian'],
+      filenamesGlob: ['.gitguardian'],
+      extensionsGlob: ['yml', 'yaml'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'githubactions',
       filenamesGlob: ['action'],
       extensionsGlob: ['yml', 'yaml'],
