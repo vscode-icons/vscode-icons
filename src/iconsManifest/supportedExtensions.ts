@@ -2524,6 +2524,16 @@ export const extensions: FileCollection = {
       languages: [languages.informix],
     },
     {
+      icon: 'infracost',
+      extensions: [
+        'infracost.yml',
+        'infracost.yml.tmpl',
+        'infracost-usage.yml',
+      ],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'ini',
       languages: [languages.ini],
       light: true,
