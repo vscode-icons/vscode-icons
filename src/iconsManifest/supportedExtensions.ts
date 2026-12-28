@@ -5696,6 +5696,18 @@ export const extensions: FileCollection = {
       extensions: ['tfstate', 'tfvars', 'tf', 'tf.json'],
       languages: [languages.terraform],
     },
+    {
+      icon: 'terragrunt',
+      extensions: ['.terragrunt-catalog-ignore', 'terragrunt.hcl.json'],
+      filenamesGlob: [
+        'terragrunt',
+        'terragrunt.stack',
+        'terragrunt.values',
+        'terragrunt.autoinclude',
+      ],
+      extensionsGlob: ['hcl'],
+      filename: true,
+    },
     { icon: 'test', extensions: ['tst'] },
     {
       icon: 'testcafe',
