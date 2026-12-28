@@ -1198,7 +1198,7 @@ export const extensions: FileCollection = {
       icon: 'cypress',
       extensions: ['cypress.json', 'cypress.env.json'],
       filenamesGlob: ['cypress.config'],
-      extensionsGlob: ['js', 'ts', 'cjs', 'mjs'],
+      extensionsGlob: ['js', 'ts', 'cjs', 'mjs', 'cts', 'mts'],
       filename: true,
       light: true,
     },
