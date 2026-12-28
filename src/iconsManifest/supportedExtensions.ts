@@ -659,6 +659,10 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'cabal',
+      extensions: ['cabal.project'],
+      filenamesGlob: ['cabal.project'],
+      extensionsGlob: ['local', 'freeze'],
+      filename: true,
       languages: [languages.cabal],
       light: true,
     },
