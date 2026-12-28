@@ -1319,6 +1319,13 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'depot',
+      filenamesGlob: ['depot'],
+      extensionsGlob: ['json', 'yaml', 'yml'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'design_tokens',
       extensions: [
         'resolver.json',
