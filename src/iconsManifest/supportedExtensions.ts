@@ -1220,6 +1220,13 @@ export const extensions: FileCollection = {
       languages: [languages.cython],
     },
     {
+      icon: 'dagger',
+      extensions: ['dagger-module.toml'],
+      filenamesGlob: ['dagger'],
+      extensionsGlob: ['json', 'toml', 'lock'],
+      filename: true,
+    },
+    {
       icon: 'dal',
       languages: [languages.dal],
     },

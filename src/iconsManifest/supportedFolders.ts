@@ -206,6 +206,7 @@ export const extensions: FolderCollection = {
       extensions: ['cypress'],
       light: true,
     },
+    { icon: 'dagger', extensions: ['.dagger'] },
     {
       icon: 'dapr',
       extensions: ['.dapr', 'dapr'],
