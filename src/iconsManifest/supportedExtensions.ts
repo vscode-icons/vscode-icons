@@ -2276,6 +2276,11 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'grype',
+      extensions: ['.grype.yaml'],
+      filename: true,
+    },
+    {
       icon: 'gulp',
       filenamesGlob: ['gulpfile', 'gulpfile.esm', 'gulpfile.babel'],
       extensionsGlob: ['js', 'coffee', 'ts', 'mjs'],
