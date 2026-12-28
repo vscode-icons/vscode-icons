@@ -879,6 +879,8 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'cmake',
+      extensions: ['CMakePresets.json', 'CMakeUserPresets.json'],
+      filename: true,
       languages: [languages.cmake, languages.cmakecache],
     },
     {
