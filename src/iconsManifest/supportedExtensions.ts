@@ -1237,6 +1237,8 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'dartlang',
+      extensions: ['analysis_options.yaml'],
+      filename: true,
       languages: [languages.dart],
     },
     {
