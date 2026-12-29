@@ -2346,6 +2346,7 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'helm',
+      extensions: ['.helmignore'],
       filenamesGlob: ['chart'],
       extensionsGlob: ['lock', 'yaml'],
       filename: true,
