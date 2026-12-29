@@ -5319,6 +5319,13 @@ export const extensions: FileCollection = {
       icon: 'siyuan',
       extensions: ['sy'],
     },
+    {
+      icon: 'skaffold',
+      extensions: ['skaffold.env'],
+      filenamesGlob: ['skaffold'],
+      extensionsGlob: ['yaml', 'yml'],
+      filename: true,
+    },
     { icon: 'sketch', extensions: ['sketch'] },
     {
       icon: 'skill',
