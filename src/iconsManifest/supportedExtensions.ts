@@ -4404,7 +4404,7 @@ export const extensions: FileCollection = {
     {
       icon: 'poetry',
       filenamesGlob: ['poetry'],
-      extensionsGlob: ['lock'],
+      extensionsGlob: ['lock', 'toml'],
       filename: true,
     },
     {
