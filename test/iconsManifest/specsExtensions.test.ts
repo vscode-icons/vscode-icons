@@ -37,6 +37,14 @@ describe('Specifications of supported extensions: tests', function () {
         );
     });
 
+    it('the Yarn constraints file has the Yarn icon', function () {
+      const yarnIcon = testFiles.find(
+        (file: FileExtension) => file.icon === 'yarn',
+      );
+
+      expect(yarnIcon.extensions).to.include('yarn.config.cjs');
+    });
+
     it('all Angular icons are disabled by default', function () {
       const ngIcons = testFiles.filter((file: FileExtension) =>
         file.icon.startsWith('ng_'),

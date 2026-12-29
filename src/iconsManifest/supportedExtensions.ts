@@ -6620,6 +6620,7 @@ export const extensions: FileCollection = {
       icon: 'yarn',
       extensions: [
         'yarn.lock',
+        'yarn.config.cjs',
         '.yarnrc',
         '.yarnrc.yml',
         '.yarnclean',
