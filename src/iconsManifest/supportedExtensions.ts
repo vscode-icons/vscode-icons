@@ -447,7 +447,15 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'bazel',
-      extensions: ['BUILD.bazel', '.bazelrc'],
+      extensions: [
+        'BUILD.bazel',
+        '.bazelrc',
+        'MODULE.bazel',
+        'MODULE.bazel.lock',
+        'WORKSPACE.bazel',
+        'REPO.bazel',
+        'VENDOR.bazel',
+      ],
       filenamesGlob: ['bazel'],
       extensionsGlob: ['rc', 'bazelrc'],
       filename: true,
