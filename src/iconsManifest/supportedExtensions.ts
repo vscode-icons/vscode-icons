@@ -1522,7 +1522,11 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'drizzle_orm',
-      filenamesGlob: ['drizzle.config'],
+      filenamesGlob: [
+        'drizzle.config',
+        'drizzle-dev.config',
+        'drizzle-prod.config',
+      ],
       extensionsGlob: ['json', 'js', 'ts'],
       filename: true,
       light: true,
