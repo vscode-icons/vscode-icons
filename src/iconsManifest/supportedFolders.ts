@@ -466,12 +466,13 @@ export const extensions: FolderCollection = {
       icon: 'interfaces',
       extensions: ['interface', 'interfaces'],
     },
-    { icon: 'ios', extensions: ['ios'] },
+    { icon: 'ios', extensions: ['ios'], light: true },
     { icon: 'js', extensions: ['js'] },
     { icon: 'json', extensions: ['json'] },
     {
       icon: 'json_official',
       extensions: ['json'],
+      light: true,
       disabled: true,
     },
     { icon: 'junie', extensions: ['.junie'] },
@@ -721,6 +722,7 @@ export const extensions: FolderCollection = {
     {
       icon: 'script',
       extensions: ['script', 'scripts'],
+      light: true,
     },
     {
       icon: 'seedkit',
@@ -767,6 +769,7 @@ export const extensions: FolderCollection = {
     {
       icon: 'spin',
       extensions: ['.spin'],
+      light: true,
     },
     {
       icon: 'src',

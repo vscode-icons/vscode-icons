@@ -836,6 +836,7 @@ export const extensions: FileCollection = {
     {
       icon: 'circom',
       languages: [languages.circom],
+      light: true,
     },
     {
       icon: 'clangd',
@@ -4671,11 +4672,13 @@ export const extensions: FileCollection = {
       icon: 'purgecss',
       extensions: ['purgecss.config.js'],
       filename: true,
+      light: true,
     },
     {
       icon: 'pyenv',
       extensions: ['.python-version'],
       filename: true,
+      light: true,
     },
     {
       icon: 'pyinstaller',
@@ -5696,6 +5699,7 @@ export const extensions: FileCollection = {
       icon: 'tasks_json',
       extensions: ['tasks.json'],
       filename: true,
+      light: true,
     },
     {
       icon: 'tauri',
