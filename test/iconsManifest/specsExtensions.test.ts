@@ -42,7 +42,8 @@ describe('Specifications of supported extensions: tests', function () {
         (file: FileExtension) => file.icon === 'yarn',
       );
 
-      expect(yarnIcon.extensions).to.include('yarn.config.cjs');
+      expect(yarnIcon.filenamesGlob).to.include('yarn.config');
+      expect(yarnIcon.extensionsGlob).to.include.members(['cjs', 'mjs', 'ts']);
     });
 
     it('all Angular icons are disabled by default', function () {
