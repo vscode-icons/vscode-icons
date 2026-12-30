@@ -1229,6 +1229,7 @@ export const extensions: FileCollection = {
     {
       icon: 'dal',
       languages: [languages.dal],
+      light: true,
     },
     {
       icon: 'darcs',
@@ -1872,6 +1873,7 @@ export const extensions: FileCollection = {
       icon: 'floobits',
       extensions: ['.flooignore'],
       filename: true,
+      light: true,
     },
     {
       icon: 'flow',
@@ -1945,6 +1947,7 @@ export const extensions: FileCollection = {
       icon: 'fossil',
       extensions: ['ignore-glob'],
       filename: true,
+      light: true,
     },
     { icon: 'freefem', extensions: ['edp', 'idp'] },
     {
@@ -2460,6 +2463,7 @@ export const extensions: FileCollection = {
       filenamesGlob: ['.huskyrc'],
       extensionsGlob: ['js', 'json', 'yaml', 'yml'],
       filename: true,
+      light: true,
     },
     {
       icon: 'hy',
@@ -3155,7 +3159,7 @@ export const extensions: FileCollection = {
       icon: 'marko',
       languages: [languages.marko],
     },
-    { icon: 'markojs', extensions: ['marko.js'] },
+    { icon: 'markojs', extensions: ['marko.js'], light: true },
     {
       icon: 'markuplint',
       extensions: ['.markuplintrc'],
@@ -4012,10 +4016,12 @@ export const extensions: FileCollection = {
     {
       icon: 'objectivec',
       languages: [languages.objectivec],
+      light: true,
     },
     {
       icon: 'objectivecpp',
       languages: [languages.objectivecpp],
+      light: true,
     },
     {
       icon: 'objidconfig',
@@ -4734,6 +4740,7 @@ export const extensions: FileCollection = {
       icon: 'pytyped',
       extensions: ['py.typed'],
       filename: true,
+      light: true,
     },
     {
       icon: 'pyup',
@@ -6066,6 +6073,7 @@ export const extensions: FileCollection = {
       ],
       extensionsGlob: ['md', 'rst', 'txt'],
       filename: true,
+      light: true,
     },
     {
       icon: 'unocss',
@@ -6235,6 +6243,7 @@ export const extensions: FileCollection = {
     {
       icon: 'volt',
       languages: [languages.volt],
+      light: true,
     },
     {
       icon: 'vroom',
