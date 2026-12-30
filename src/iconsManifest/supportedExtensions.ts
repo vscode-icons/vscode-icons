@@ -1823,6 +1823,12 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'firebasedatabase',
+      extensions: ['database.rules.json'],
+      filename: true,
+      light: true,
+    },
+    {
       icon: 'firebasehosting',
       extensions: ['firebase.json'],
       filename: true,
