@@ -551,6 +551,10 @@ export const extensions: FileCollection = {
       languages: [languages.blitzbasic],
     },
     {
+      icon: 'blood',
+      extensions: ['blood'],
+    },
+    {
       icon: 'bolt',
       languages: [languages.bolt],
     },
