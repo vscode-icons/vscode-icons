@@ -4343,6 +4343,8 @@ export const extensions: FileCollection = {
       extensionsGlob: ['lock', 'toml'],
       filename: true,
     },
+    { icon: 'pkl', extensions: ['PklProject'], filename: true },
+    { icon: 'pkl', extensions: ['pkl'] },
     {
       icon: 'plantuml',
       extensions: ['pu', 'plantuml', 'iuml', 'puml'],
