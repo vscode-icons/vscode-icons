@@ -5706,7 +5706,7 @@ export const extensions: FileCollection = {
       extensions: ['tauri.conf.json', '.taurignore'],
       filename: true,
     },
-    { icon: 'tcl', extensions: ['tcl', 'exp'] },
+    { icon: 'tcl', extensions: ['tcl', 'exp', 'xdc'] },
     {
       icon: 'teal',
       languages: [languages.teal],
