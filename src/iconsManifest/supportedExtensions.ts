@@ -718,6 +718,7 @@ export const extensions: FileCollection = {
       icon: 'cdp',
       extensions: ['cdp', 'codrop', 'cdp1'],
     },
+    { icon: 'cedar', extensions: ['cedar', 'cedarschema'] },
     {
       icon: 'cert',
       extensions: [
