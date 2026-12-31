@@ -755,6 +755,6 @@ export const languages = {
   yang: { ids: 'yang', knownExtensions: ['yang'] },
   yarnlock: { ids: 'yarnlock', knownFilenames: ['yarn.lock'] },
   zenscript: { ids: 'zenscript', knownExtensions: ['zs'] },
-  zig: { ids: 'zig', knownExtensions: ['zig'] },
+  zig: { ids: 'zig', knownExtensions: ['zig', 'zon'] },
   zip: { ids: 'zip', knownExtensions: ['zip'] },
 } satisfies Record<string, Language>;

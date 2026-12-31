@@ -6639,6 +6639,8 @@ export const extensions: FileCollection = {
         '.yarn-state.yml',
         '.yarnignore',
       ],
+      filenamesGlob: ['yarn.config'],
+      extensionsGlob: ['cjs', 'mjs', 'ts'],
       filename: true,
       languages: [languages.yarnlock],
     },
