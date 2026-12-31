@@ -5483,6 +5483,16 @@ export const extensions: FileCollection = {
       icon: 'squirrel',
       languages: [languages.squirrel],
     },
+    {
+      icon: 'ssms',
+      extensions: [
+        'ssmssln',
+        'sqlsuo',
+        'ssmssqlproj',
+        'ssmsasproj',
+        'ssmsmobileproj',
+      ],
+    },
     { icon: 'sss', extensions: ['sss'] },
     {
       icon: 'sst',
