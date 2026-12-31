@@ -3152,7 +3152,7 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'markdownlint',
-      extensions: ['.markdownlintrc', '.markdownlintignore'],
+      extensions: ['.markdownlintrc'],
       filenamesGlob: ['.markdownlint', '.markdownlint-cli2'],
       extensionsGlob: ['json', 'jsonc', 'yml', 'yaml', 'js', 'cjs', 'mjs'],
       filename: true,
