@@ -3301,9 +3301,27 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'mise',
-      filenamesGlob: ['mise', '.mise', 'mise.local', '.mise.local'],
+      filenamesGlob: [
+        'mise',
+        '.mise',
+        'mise.local',
+        '.mise.local',
+        'mise.plugin',
+        'miserc',
+        'miserc.local',
+        '.miserc',
+        '.miserc.local',
+      ],
       extensionsGlob: ['toml'],
       filename: true,
+      light: true,
+    },
+    {
+      icon: 'mise',
+      filenamesGlob: ['mise', 'mise.local'],
+      extensionsGlob: ['lock'],
+      filename: true,
+      light: true,
     },
     {
       icon: 'mivascript',
