@@ -1419,7 +1419,7 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'docker',
-      extensions: ['.dockerignore'],
+      extensions: ['.dockerignore', 'sbxenv.yaml'],
       filenamesGlob: [
         'compose',
         'docker-compose',
@@ -1437,10 +1437,33 @@ export const extensions: FileCollection = {
         languages.dockercompose,
         languages.dockerfile,
       ],
+      light: true,
     },
     {
       icon: 'docker2',
-      extensions: ['.dockerignore'],
+      extensions: ['.dockerignore', 'sbxenv.yaml'],
+      filenamesGlob: [
+        'compose',
+        'docker-compose',
+        'docker-compose.debug',
+        'docker-compose.ci-build',
+        'docker-compose.override',
+        'docker-compose.vs.debug',
+        'docker-compose.vs.release',
+        'docker-cloud',
+      ],
+      extensionsGlob: ['yaml', 'yml'],
+      filename: true,
+      languages: [
+        languages.dockerbake,
+        languages.dockercompose,
+        languages.dockerfile,
+      ],
+      disabled: true,
+    },
+    {
+      icon: 'docker3',
+      extensions: ['.dockerignore', 'sbxenv.yaml'],
       filenamesGlob: [
         'compose',
         'docker-compose',
