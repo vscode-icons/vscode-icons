@@ -1101,6 +1101,9 @@ export const extensions: FileCollection = {
     },
     {
       icon: 'crystal',
+      filenamesGlob: ['shard'],
+      extensionsGlob: ['yml', 'lock'],
+      filename: true,
       languages: [languages.crystal],
       light: true,
     },
