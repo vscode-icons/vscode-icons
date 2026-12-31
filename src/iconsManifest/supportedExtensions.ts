@@ -553,6 +553,7 @@ export const extensions: FileCollection = {
     {
       icon: 'blood',
       extensions: ['blood'],
+      languages: [languages.blood],
     },
     {
       icon: 'bolt',
