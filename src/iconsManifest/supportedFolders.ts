@@ -421,6 +421,7 @@ export const extensions: FolderCollection = {
     {
       icon: 'husky',
       extensions: ['.husky'],
+      light: true,
     },
     { icon: 'idea', extensions: ['.idea'] },
     {
