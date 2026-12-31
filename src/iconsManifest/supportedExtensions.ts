@@ -4897,6 +4897,13 @@ export const extensions: FileCollection = {
       languages: [languages.reason],
     },
     {
+      icon: 'rebar3',
+      extensions: ['rebar.config.script'],
+      filenamesGlob: ['rebar'],
+      extensionsGlob: ['config', 'lock'],
+      filename: true,
+    },
+    {
       icon: 'rector',
       extensions: ['rector.php'],
       filename: true,
