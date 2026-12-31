@@ -2517,6 +2517,11 @@ export const extensions: FileCollection = {
       filename: true,
     },
     {
+      icon: 'importlinter',
+      extensions: ['.importlinter', 'importlinter.toml'],
+      filename: true,
+    },
+    {
       icon: 'importsort',
       extensions: ['.importsortrc', 'importsort.config.js'],
       filenamesGlob: ['.importsortrc'],
