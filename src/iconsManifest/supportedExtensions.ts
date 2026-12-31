@@ -3108,6 +3108,12 @@ export const extensions: FileCollection = {
       languages: [languages.lua],
     },
     {
+      icon: 'luals',
+      filenamesGlob: ['.luarc'],
+      extensionsGlob: ['json', 'jsonc'],
+      filename: true,
+    },
+    {
       icon: 'luau',
       extensions: ['luau'],
     },
