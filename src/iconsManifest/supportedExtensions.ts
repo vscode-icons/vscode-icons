@@ -2489,6 +2489,7 @@ export const extensions: FileCollection = {
       icon: 'hypr',
       languages: [languages.hypr],
     },
+    { icon: 'icalendar', extensions: ['ics'] },
     {
       icon: 'icl',
       languages: [languages.icl],
