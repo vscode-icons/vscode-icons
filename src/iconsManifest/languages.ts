@@ -712,7 +712,7 @@ export const languages = {
   unison: { ids: 'unison', knownExtensions: ['u'] },
   uvue: { ids: 'uvue', knownExtensions: ['uvue'] },
   vb: { ids: 'vb', knownExtensions: ['vb'] },
-  vba: { ids: 'vba', knownExtensions: ['cls'] },
+  vba: { ids: 'vba', knownExtensions: ['bas', 'cls', 'frm'] },
   vbscript: { ids: 'vbscript', knownExtensions: ['wsf'] },
   velocity: { ids: 'velocity', knownExtensions: ['vm'] },
   vento: { ids: 'vento', knownExtensions: ['vto'] },
