@@ -592,8 +592,14 @@ describe('CustomsMerger: toggle presets tests', function () {
 
         // Disable icons
         let defs = await toggle(true);
-        expect(defs.default.folder.disabled).to.be.false;
-        expect(defs.default.root_folder.disabled).to.be.false;
+        expect(
+          defs.default.folder.disabled,
+          'Default folder should not be disabled',
+        ).to.be.false;
+        expect(
+          defs.default.root_folder.disabled,
+          'Root folder should not be disabled',
+        ).to.be.false;
         defs.supported.forEach(
           (def: FileExtension) => expect(def.disabled).to.be.true,
         );
@@ -617,9 +623,11 @@ describe('CustomsMerger: toggle presets tests', function () {
           defaultDisabled: boolean,
           foldersAllDefaultIcon: boolean,
           hideFolders: boolean,
+          rootFolderIcon: boolean,
         ): Promise<FolderCollection> => {
           vsicons.presets.foldersAllDefaultIcon = foldersAllDefaultIcon;
           vsicons.presets.hideFolders = hideFolders;
+          vsicons.presets.rootFolderIcon = rootFolderIcon;
           const foldersWithLightDefaults: FolderCollection = {
             default: {
               folder: { icon: 'folder', disabled: defaultDisabled },
@@ -649,16 +657,28 @@ describe('CustomsMerger: toggle presets tests', function () {
           folders: FolderCollection,
           disabled: boolean,
         ): void => {
-          expect(folders.default.folder.disabled).to.equal(disabled);
-          expect(folders.default.folder_light.disabled).to.equal(disabled);
-          expect(folders.default.root_folder.disabled).to.equal(disabled);
-          expect(folders.default.root_folder_light.disabled).to.equal(disabled);
+          expect(
+            folders.default.folder.disabled,
+            'Folder should have correct disabled state',
+          ).to.equal(disabled);
+          expect(
+            folders.default.folder_light.disabled,
+            'Folder light should have correct disabled state',
+          ).to.equal(disabled);
+          expect(
+            folders.default.root_folder.disabled,
+            'Root folder should have correct disabled state',
+          ).to.equal(disabled);
+          expect(
+            folders.default.root_folder_light.disabled,
+            'Root folder light should have correct disabled state',
+          ).to.equal(disabled);
         };
 
-        expectDefaultDisabled(await toggle(true, false, false), true);
-        expectDefaultDisabled(await toggle(false, true, false), false);
-        expectDefaultDisabled(await toggle(false, false, true), true);
-        expectDefaultDisabled(await toggle(false, true, true), true);
+        expectDefaultDisabled(await toggle(true, false, false, true), true);
+        expectDefaultDisabled(await toggle(false, true, false, true), false);
+        expectDefaultDisabled(await toggle(false, false, true, true), true);
+        expectDefaultDisabled(await toggle(false, true, true, true), true);
       });
 
       it(`custom folder associations are merged after presets`, async function () {

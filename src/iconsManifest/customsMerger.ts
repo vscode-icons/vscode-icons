@@ -71,11 +71,14 @@ export class CustomsMerger {
       [enums.IconNames.yaml],
     );
 
-    let folders: types.FolderCollection =
-      this.toggleFoldersAllDefaultIconPreset(
-        presets.foldersAllDefaultIcon,
-        extFolders,
-      );
+    let folders: types.FolderCollection = this.toggleRootFolderIconPreset(
+      presets.rootFolderIcon,
+      extFolders,
+    );
+    folders = this.toggleFoldersAllDefaultIconPreset(
+      presets.foldersAllDefaultIcon,
+      folders,
+    );
     folders = this.toggleHideFoldersPreset(presets.hideFolders, folders);
 
     return this.mergeCustoms(
@@ -162,6 +165,20 @@ export class CustomsMerger {
   ): types.FileCollection {
     const temp = this.togglePreset(disable, officialIcons, customFiles);
     return this.togglePreset(!disable, defaultIcons, temp);
+  }
+
+  private static toggleRootFolderIconPreset(
+    disable: boolean,
+    folders: types.FolderCollection,
+  ): types.FolderCollection {
+    const updatedFolders = structuredClone(folders);
+    updatedFolders.default.root_folder.disabled =
+      updatedFolders.default.root_folder.disabled || !disable;
+    if (updatedFolders.default.root_folder_light) {
+      updatedFolders.default.root_folder_light.disabled =
+        updatedFolders.default.root_folder_light.disabled || !disable;
+    }
+    return updatedFolders;
   }
 
   private static toggleFoldersAllDefaultIconPreset(

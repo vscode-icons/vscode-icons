@@ -18,10 +18,11 @@ export enum CommandNames {
   reactjsPreset,
   reacttsPreset,
   jsonPreset,
-  hideFoldersPreset,
-  foldersAllDefaultIconPreset,
-  hideExplorerArrowsPreset,
   yamlPreset,
+  rootFolderIconPreset,
+  foldersAllDefaultIconPreset,
+  hideFoldersPreset,
+  hideExplorerArrowsPreset,
 }
 
 export enum ExtensionStatus {
@@ -86,10 +87,12 @@ export enum LangResourceKeys {
   jsonPresetDisabled,
   yamlPresetEnabled,
   yamlPresetDisabled,
-  hideFoldersPresetEnabled,
-  hideFoldersPresetDisabled,
   foldersAllDefaultIconPresetEnabled,
   foldersAllDefaultIconPresetDisabled,
+  hideFoldersPresetEnabled,
+  hideFoldersPresetDisabled,
+  rootFolderIconPresetEnabled,
+  rootFolderIconPresetDisabled,
   hideExplorerArrowsPresetEnabled,
   hideExplorerArrowsPresetDisabled,
   restart,
@@ -114,10 +117,11 @@ export enum PresetNames {
   reactjsOfficial,
   reacttsOfficial,
   jsonOfficial,
-  hideFolders,
-  foldersAllDefaultIcon,
-  hideExplorerArrows,
   yamlOfficial,
+  foldersAllDefaultIcon,
+  hideFolders,
+  rootFolderIcon,
+  hideExplorerArrows,
 }
 
 export enum ProjectNames {

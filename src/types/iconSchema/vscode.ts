@@ -19,6 +19,8 @@ export const vscodeSchema: VSCodeIconSchema = {
   folderExpanded: '_folder_open',
   rootFolder: '_root_folder',
   rootFolderExpanded: '_root_folder_open',
+  rootFolderNames: {},
+  rootFolderNamesExpanded: {},
   folderNames: {},
   folderNamesExpanded: {},
   fileExtensions: {},
@@ -30,6 +32,8 @@ export const vscodeSchema: VSCodeIconSchema = {
     folderExpanded: '_folder_light_open',
     rootFolder: '_root_folder_light',
     rootFolderExpanded: '_root_folder_light_open',
+    rootFolderNames: {},
+    rootFolderNamesExpanded: {},
     folderNames: {},
     folderNamesExpanded: {},
     fileExtensions: {},
@@ -48,11 +52,13 @@ export interface VSCodeIconSchema extends VSCodeIconMapping {
 }
 
 export interface VSCodeIconMapping {
-  rootFolder: string;
-  rootFolderExpanded: string;
   file: string;
   folder: string;
   folderExpanded: string;
+  rootFolder: string;
+  rootFolderExpanded: string;
+  rootFolderNames: IconAssociation;
+  rootFolderNamesExpanded: IconAssociation;
   folderNames: IconAssociation;
   folderNamesExpanded: IconAssociation;
   fileExtensions: IconAssociation;

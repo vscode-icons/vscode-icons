@@ -387,6 +387,25 @@ describe('ExtensionManagerContract: commands tests', function () {
       });
     });
 
+    context(`the toggle root folder icon preset command`, function () {
+      it(`toggles the root folder icon preset`, function () {
+        const toggleRootFolderIconPresetCommand =
+          // @ts-ignore
+          extensionManager.toggleRootFolderIconPresetCommand as () => void;
+
+        toggleRootFolderIconPresetCommand.call(extensionManager);
+
+        expect(
+          togglePresetStub.calledOnceWithExactly(
+            enums.PresetNames.rootFolderIcon,
+            enums.CommandNames.rootFolderIconPreset,
+            false,
+            enums.VSCodeConfigurationTarget.Global,
+          ),
+        ).to.be.true;
+      });
+    });
+
     context(`the toggle hide folders preset command`, function () {
       it(`toggles the hide folders preset`, function () {
         const toggleHideFoldersPresetCommand =

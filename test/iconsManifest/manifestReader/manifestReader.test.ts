@@ -40,10 +40,11 @@ describe('ManifestReader: tests', function () {
           reactjsOfficial: false,
           reacttsOfficial: false,
           jsonOfficial: false,
+          yamlOfficial: false,
           foldersAllDefaultIcon: false,
           hideFolders: false,
+          rootFolderIcon: false,
           hideExplorerArrows: false,
-          yamlOfficial: false,
         };
       });
 
