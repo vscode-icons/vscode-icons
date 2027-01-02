@@ -37,6 +37,19 @@ describe('Specifications of supported extensions: tests', function () {
         );
     });
 
+    it('uses the Git LFS icon for .lfsconfig by default', function () {
+      const icons = testFiles
+        .filter(
+          file =>
+            !file.disabled &&
+            file.filename &&
+            file.extensions?.includes('.lfsconfig'),
+        )
+        .map(file => file.icon);
+
+      expect(icons).to.deep.equal(['gitlfs']);
+    });
+
     it('all Angular icons are disabled by default', function () {
       const ngIcons = testFiles.filter((file: FileExtension) =>
         file.icon.startsWith('ng_'),
