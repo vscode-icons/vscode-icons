@@ -56,6 +56,7 @@ export const languages = {
   biomesyntaxtree: { ids: 'biome_syntax_tree', knownExtensions: ['rast'] },
   blade: { ids: ['blade', 'laravel-blade'], knownExtensions: ['blade.php'] },
   blitzbasic: { ids: ['blitzbasic'], knownExtensions: ['blitzbasic'] },
+  blood: { ids: 'blood', knownExtensions: ['blood'] },
   bolt: { ids: 'bolt', knownExtensions: ['bolt'] },
   bosque: { ids: 'bosque', knownExtensions: ['bsq'] },
   browserslist: {
@@ -346,6 +347,7 @@ export const languages = {
   literatehaskell: { ids: ['literate haskell'], knownExtensions: ['lhs'] },
   log: { ids: 'log', knownExtensions: ['log'] },
   lolcode: { ids: 'lolcode', knownExtensions: ['lol'] },
+  lottie: { ids: 'lottie-json', knownExtensions: ['lottie.json'] },
   lsl: { ids: 'lsl', knownExtensions: ['lsl'] },
   lua: { ids: ['lua', 'glua'], knownExtensions: ['lua'] },
   m4: { ids: 'm4', knownExtensions: ['m4'] },
@@ -354,6 +356,7 @@ export const languages = {
     knownExtensions: ['mk', 'mak'],
     knownFilenames: ['Makefile', 'makefile', 'GNUmakefile', 'OCamlMakefile'],
   },
+  mako: { ids: 'mako', knownExtensions: ['mako'] },
   markdown: {
     ids: ['chatagent', 'markdown'],
     knownExtensions: ['md', 'markdown', 'mdown', 'mkd'],
@@ -662,6 +665,7 @@ export const languages = {
   svelte: { ids: 'svelte', knownExtensions: ['svelte'] },
   svg: { ids: 'svg', knownExtensions: ['svg'] },
   swagger: { ids: ['Swagger', 'swagger'], knownExtensions: ['swagger'] },
+  swan: { ids: ['swan'], knownExtensions: ['swan'] },
   swift: { ids: 'swift', knownExtensions: ['swift'] },
   swig: { ids: 'swig', knownExtensions: ['swig'] },
   systemd: {
@@ -750,6 +754,7 @@ export const languages = {
   },
   yang: { ids: 'yang', knownExtensions: ['yang'] },
   yarnlock: { ids: 'yarnlock', knownFilenames: ['yarn.lock'] },
-  zig: { ids: 'zig', knownExtensions: ['zig'] },
+  zenscript: { ids: 'zenscript', knownExtensions: ['zs'] },
+  zig: { ids: 'zig', knownExtensions: ['zig', 'zon'] },
   zip: { ids: 'zip', knownExtensions: ['zip'] },
 } satisfies Record<string, Language>;

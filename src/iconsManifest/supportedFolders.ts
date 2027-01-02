@@ -8,10 +8,16 @@ export const extensions: FolderCollection = {
   supported: [
     { icon: 'adonisjs', extensions: ['.adonisjs'] },
     {
+      icon: 'agents',
+      extensions: ['agents', '.agents'],
+      light: true,
+    },
+    {
       icon: 'alpine',
       extensions: ['alpine'],
       light: true,
     },
+    { icon: 'amplify', extensions: ['amplify', '.amplify'] },
     { icon: 'android', extensions: ['android'] },
     { icon: 'angular', extensions: ['.angular'] },
     {
@@ -122,6 +128,8 @@ export const extensions: FolderCollection = {
       extensions: ['.cloudflare', 'cloudflare'],
     },
     { icon: 'cmake', extensions: ['.cmake', 'cmake'] },
+    { icon: 'cnab', extensions: ['cnab'] },
+    { icon: 'coderabbit', extensions: ['.coderabbit'] },
     {
       icon: 'common',
       extensions: ['common'],
@@ -198,6 +206,7 @@ export const extensions: FolderCollection = {
       extensions: ['cypress'],
       light: true,
     },
+    { icon: 'dagger', extensions: ['.dagger'] },
     {
       icon: 'dapr',
       extensions: ['.dapr', 'dapr'],
@@ -412,6 +421,7 @@ export const extensions: FolderCollection = {
     {
       icon: 'husky',
       extensions: ['.husky'],
+      light: true,
     },
     { icon: 'idea', extensions: ['.idea'] },
     {
@@ -457,12 +467,13 @@ export const extensions: FolderCollection = {
       icon: 'interfaces',
       extensions: ['interface', 'interfaces'],
     },
-    { icon: 'ios', extensions: ['ios'] },
+    { icon: 'ios', extensions: ['ios'], light: true },
     { icon: 'js', extensions: ['js'] },
     { icon: 'json', extensions: ['json'] },
     {
       icon: 'json_official',
       extensions: ['json'],
+      light: true,
       disabled: true,
     },
     { icon: 'junie', extensions: ['.junie'] },
@@ -524,6 +535,7 @@ export const extensions: FolderCollection = {
       icon: 'log',
       extensions: ['log', 'logs', 'logging', 'logger', 'loggers'],
     },
+    { icon: 'lottie', extensions: ['lottie', 'lotties'] },
     { icon: 'lua', extensions: ['lua'] },
     { icon: 'macos', extensions: ['macos', 'darwin'] },
     {
@@ -588,6 +600,7 @@ export const extensions: FolderCollection = {
       icon: 'mongodb',
       extensions: ['mongodb', 'mongo'],
     },
+    { icon: 'mssql', extensions: ['mssql', 'sqlserver', 'sql-server'] },
     {
       icon: 'mypy',
       extensions: ['.mypy_cache'],
@@ -632,6 +645,7 @@ export const extensions: FolderCollection = {
     { icon: 'ocx', extensions: ['.ocx'] },
     { icon: 'ohpm', extensions: ['oh_modules'] },
     { icon: 'opencode', extensions: ['.opencode', 'opencode'], light: true },
+    { icon: 'openid', extensions: ['openid', 'oidc'] },
     {
       icon: 'package',
       extensions: ['package', 'packages', '.package', '.packages', 'pkg'],
@@ -678,6 +692,7 @@ export const extensions: FolderCollection = {
       extensions: ['.venv', '.virtualenv', '__pycache__'],
     },
     { icon: 'ravendb', extensions: ['ravendb'] },
+    { icon: 'recoil', extensions: ['recoil'] },
     {
       icon: 'redhat',
       extensions: ['redhat', 'rhel'],
@@ -708,6 +723,7 @@ export const extensions: FolderCollection = {
     {
       icon: 'script',
       extensions: ['script', 'scripts'],
+      light: true,
     },
     {
       icon: 'seedkit',
@@ -744,8 +760,17 @@ export const extensions: FolderCollection = {
       extensions: ['.snaplet'],
     },
     {
+      icon: 'sonarqube',
+      extensions: ['.sonarqube', 'sonarqube', '.scannerwork'],
+    },
+    {
+      icon: 'sonarqubeide',
+      extensions: ['.sonarlint'],
+    },
+    {
       icon: 'spin',
       extensions: ['.spin'],
+      light: true,
     },
     {
       icon: 'src',
@@ -845,6 +870,10 @@ export const extensions: FolderCollection = {
     {
       icon: 'vagrant',
       extensions: ['vagrant', '.vagrant'],
+    },
+    {
+      icon: 'vcpkg',
+      extensions: ['vcpkg_installed'],
     },
     {
       icon: 'vercel',

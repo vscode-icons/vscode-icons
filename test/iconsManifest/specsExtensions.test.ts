@@ -135,67 +135,126 @@ describe('Specifications of supported extensions: tests', function () {
                     file.extensions.length > 1,
                 )
                 .forEach((file: FileExtension) => {
-                  const parts = file.extensions.map((extension: string) => {
+                  const groups = new Map<string, Set<string>>();
+
+                  file.extensions.forEach((extension: string) => {
                     const separatorIndex = extension.lastIndexOf('.');
 
-                    return separatorIndex > 0 &&
-                      separatorIndex < extension.length - 1
-                      ? [
-                          extension.slice(0, separatorIndex),
-                          extension.slice(separatorIndex + 1),
-                        ]
-                      : undefined;
+                    if (
+                      separatorIndex <= 0 ||
+                      separatorIndex === extension.length - 1
+                    ) {
+                      return;
+                    }
+
+                    const filename = extension.slice(0, separatorIndex);
+                    if (!groups.has(filename)) {
+                      groups.set(filename, new Set());
+                    }
+                    groups.get(filename).add(extension);
                   });
 
-                  if (parts.some(part => part === undefined)) {
-                    return;
-                  }
+                  groups.forEach((group, filename) => {
+                    if (group.size <= 1) {
+                      return;
+                    }
 
-                  const filenamesGlob = [
-                    ...new Set(parts.map(part => part[0])),
-                  ];
-                  const extensionsGlob = [
-                    ...new Set(parts.map(part => part[1])),
-                  ];
-                  const combinations = Utils.combine(
-                    filenamesGlob,
-                    extensionsGlob,
-                  );
-                  const declaredExtensions = new Set(file.extensions);
-                  const isMatrix =
-                    combinations.length === declaredExtensions.size &&
-                    combinations.every((extension: string) =>
-                      declaredExtensions.has(extension),
-                    );
+                    if (
+                      file.filenamesGlob?.length &&
+                      file.extensionsGlob?.length
+                    ) {
+                      const declared = new Set([
+                        ...file.extensions,
+                        ...Utils.combine(
+                          file.filenamesGlob,
+                          file.extensionsGlob,
+                        ),
+                      ]);
+                      const suffixes = [...group].map(extension =>
+                        extension.slice(filename.length + 1),
+                      );
+                      const combined = Utils.combine(
+                        [...file.filenamesGlob, filename],
+                        [...file.extensionsGlob, ...suffixes],
+                      );
+                      if (
+                        combined.some(extension => !declared.has(extension))
+                      ) {
+                        return;
+                      }
+                    }
 
-                  if (isMatrix) {
-                    offenders.push(
-                      `${file.icon}: ${file.extensions.join(', ')}`,
-                    );
-                  }
+                    offenders.push(`${file.icon}: ${[...group].join(', ')}`);
+                  });
                 });
 
               return offenders;
             }
 
-            const offenders = getGlobExpressibleFilenameExtensions(testFiles);
-
-            const matrixOffenders = getGlobExpressibleFilenameExtensions([
+            const exampleOffenders = getGlobExpressibleFilenameExtensions([
               {
                 icon: 'matrix',
                 filename: true,
                 extensions: ['babel.js', 'babel.cjs'],
               },
+              {
+                icon: 'partial',
+                filename: true,
+                extensions: [
+                  '.env',
+                  'cypress.json',
+                  'cypress.env.json',
+                  'cypress.config.js',
+                  'cypress.config.ts',
+                ],
+              },
+              {
+                icon: 'unrelated',
+                filename: true,
+                extensions: ['alpha.js', 'beta.js', '.env', 'alpha.js'],
+              },
+              {
+                icon: 'extra-suffixes',
+                filename: true,
+                extensions: ['bundlemon.config.js', 'bundlemon.config.mjs'],
+                filenamesGlob: ['.bundlemonrc'],
+                extensionsGlob: ['js', 'mjs', 'json'],
+              },
+              {
+                icon: 'extra-stems',
+                filename: true,
+                extensions: ['config.js', 'config.ts'],
+                filenamesGlob: ['.rc'],
+                extensionsGlob: ['js'],
+              },
+              {
+                icon: 'missing-extensions-glob',
+                filename: true,
+                extensions: ['config.js', 'config.ts'],
+                filenamesGlob: ['.rc'],
+              },
+              {
+                icon: 'safe-merge',
+                filename: true,
+                extensions: ['config.js', 'config.ts', '.rc.ts'],
+                filenamesGlob: ['.rc'],
+                extensionsGlob: ['js'],
+              },
             ]);
+
+            expect(exampleOffenders).to.deep.equal([
+              'matrix: babel.js, babel.cjs',
+              'partial: cypress.config.js, cypress.config.ts',
+              'missing-extensions-glob: config.js, config.ts',
+              'safe-merge: config.js, config.ts',
+            ]);
+
+            const offenders = getGlobExpressibleFilenameExtensions(testFiles);
 
             expect(
               offenders,
               `Filename extensions can be expressed with glob declarations: ${offenders.join('; ')}`,
             ).to.be.empty;
-
-            expect(matrixOffenders).to.deep.equal([
-              'matrix: babel.js, babel.cjs',
-            ]);
           });
 
           it(`same declaration with different 'extensions'`, function () {
