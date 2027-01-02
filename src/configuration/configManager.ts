@@ -3,6 +3,7 @@ import type {
   ConfigurationTarget,
   FileExtension,
   FolderExtension,
+  ProcessPlatform,
   VSCodeManagerContract,
   VSCodePreset,
   VSCodeWorkspaceConfiguration,
@@ -145,15 +146,15 @@ export class ConfigManager implements ConfigManagerContract {
           'code-insiders-portable-data',
         ),
       );
-      let dataDir: string;
-      switch (process.platform) {
-        case 'darwin':
-          dataDir = `code-${isInsiders ? 'insiders-' : ''}portable-data`;
-          break;
-        default:
-          dataDir = 'data';
-          break;
-      }
+      const dataDirs: ProcessPlatform<string> = {
+        darwin: `code-${isInsiders ? 'insiders-' : ''}portable-data`,
+        linux: 'data',
+        win32: 'data',
+      };
+      const platform = process.platform;
+      const dataDir = Object.hasOwn(dataDirs, platform)
+        ? dataDirs[platform as keyof ProcessPlatform<string>]
+        : 'data';
       return Utils.pathUnixJoin(process.env.VSCODE_CWD, dataDir);
     };
     const appPath =

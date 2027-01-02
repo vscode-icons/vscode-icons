@@ -4,6 +4,8 @@ import type {
   FolderCollection,
   IconManifest,
   IconsGeneratorContract,
+  NotificationManagerContract,
+  OSMap,
   Presets,
   VSCodeManagerContract,
   VSIcons,
@@ -27,6 +29,7 @@ import {
 } from '../../../src/iconsManifest';
 import { extensions as extFiles } from '../../../src/iconsManifest/supportedExtensions';
 import { extensions as extFolders } from '../../../src/iconsManifest/supportedFolders';
+import { NotificationManager } from '../../../src/notification/notificationManager';
 import {
   apiSchema as defaultApiSchema,
   vscodeSchema as defaultVSCodeSchema,
@@ -46,6 +49,7 @@ describe('IconsGeneratorContract: tests', function () {
     ) => sinon.SinonStub;
     let vscodeManagerStub: sinon.SinonStubbedInstance<VSCodeManagerContract>;
     let configManagerStub: sinon.SinonStubbedInstance<ConfigManagerContract>;
+    let notificationManagerStub: sinon.SinonStubbedInstance<NotificationManagerContract>;
     let onDidChangeConfigurationStub: sinon.SinonStub;
     let mergeStub: sinon.SinonStub;
     let buildManifestStaticStub: sinon.SinonStub;
@@ -83,6 +87,10 @@ describe('IconsGeneratorContract: tests', function () {
 
       configManagerStub =
         sandbox.createStubInstance<ConfigManagerContract>(ConfigManager);
+      notificationManagerStub =
+        sandbox.createStubInstance<NotificationManagerContract>(
+          NotificationManager,
+        );
       vsiconsClone = structuredClone(vsicons);
       sandbox.stub(configManagerStub, 'vsicons').get(() => vsiconsClone);
 
@@ -103,7 +111,11 @@ describe('IconsGeneratorContract: tests', function () {
 
       buildManifestStaticStub = sandbox.stub(ManifestBuilder, 'buildManifest');
 
-      iconsGenerator = new IconsGenerator(vscodeManagerStub, configManagerStub);
+      iconsGenerator = new IconsGenerator(
+        vscodeManagerStub,
+        configManagerStub,
+        notificationManagerStub,
+      );
 
       filesCollection = {
         default: { file: { icon: 'file', format: 'svg' } },
@@ -211,6 +223,155 @@ describe('IconsGeneratorContract: tests', function () {
                 filesCollection,
                 foldersCollection,
                 vsiconsClone.customIconFolderPath,
+              ),
+            ).to.be.true;
+          });
+
+          context(
+            `using an OS map for the custom icons folder path`,
+            function () {
+              const customIconFolderPaths = {
+                linux: '/custom/linux',
+                macos: '/custom/macos',
+                windows: '/custom/windows',
+              };
+
+              const checkPath = async (
+                paths: OSMap<string>,
+                expectedPath: string,
+              ): Promise<void> => {
+                vsiconsClone.customIconFolderPath = paths;
+                configManagerStub.getCustomIconsDirPath.resolves(expectedPath);
+
+                await iconsGenerator.generateIconsManifest(
+                  fixtFiles,
+                  fixtFolders,
+                );
+
+                expect(
+                  configManagerStub.getCustomIconsDirPath.calledOnceWithExactly(
+                    expectedPath,
+                  ),
+                ).to.be.true;
+                expect(
+                  buildManifestStaticStub.calledOnceWithExactly(
+                    filesCollection,
+                    foldersCollection,
+                    expectedPath,
+                  ),
+                ).to.be.true;
+              };
+
+              it(`uses the linux path`, async function () {
+                sandbox.stub(process, 'platform').value('linux');
+                await checkPath(customIconFolderPaths, '/custom/linux');
+              });
+
+              it(`uses the macos path or falls back to osx`, async function () {
+                sandbox.stub(process, 'platform').value('darwin');
+                await checkPath(
+                  {
+                    linux: customIconFolderPaths.linux,
+                    osx: '/custom/osx',
+                    windows: customIconFolderPaths.windows,
+                  },
+                  '/custom/osx',
+                );
+                configManagerStub.getCustomIconsDirPath.resetHistory();
+                buildManifestStaticStub.resetHistory();
+                await checkPath(
+                  { ...customIconFolderPaths, osx: '/custom/osx' },
+                  '/custom/macos',
+                );
+              });
+
+              it(`uses the windows path`, async function () {
+                sandbox.stub(process, 'platform').value('win32');
+                await checkPath(customIconFolderPaths, '/custom/windows');
+              });
+            },
+          );
+
+          it(`warns and uses the default location when no path is configured for the current OS`, async function () {
+            sandbox.stub(process, 'platform').value('darwin');
+            vsiconsClone.customIconFolderPath = {
+              linux: '/custom/linux',
+              windows: '/custom/windows',
+            };
+            configManagerStub.getCustomIconsDirPath.resolves(
+              '/default/custom/icons',
+            );
+
+            await iconsGenerator.generateIconsManifest(fixtFiles, fixtFolders);
+
+            expect(
+              notificationManagerStub.notifyError.calledOnceWithExactly(
+                `Platform 'darwin' is not supported.`,
+              ),
+            ).to.be.true;
+            expect(
+              configManagerStub.getCustomIconsDirPath.calledOnceWithExactly(''),
+            ).to.be.true;
+            expect(
+              buildManifestStaticStub.calledOnceWithExactly(
+                filesCollection,
+                foldersCollection,
+                '/default/custom/icons',
+              ),
+            ).to.be.true;
+          });
+
+          it(`warns and uses the default location for unsupported platforms`, async function () {
+            sandbox.stub(process, 'platform').value('freebsd');
+            vsiconsClone.customIconFolderPath = {
+              linux: '/custom/linux',
+              macos: '/custom/macos',
+              windows: '/custom/windows',
+            };
+            configManagerStub.getCustomIconsDirPath.resolves(
+              '/default/custom/icons',
+            );
+
+            await iconsGenerator.generateIconsManifest(fixtFiles, fixtFolders);
+
+            expect(
+              notificationManagerStub.notifyError.calledOnceWithExactly(
+                `Platform 'freebsd' is not supported.`,
+              ),
+            ).to.be.true;
+            expect(
+              configManagerStub.getCustomIconsDirPath.calledOnceWithExactly(''),
+            ).to.be.true;
+            expect(
+              buildManifestStaticStub.calledOnceWithExactly(
+                filesCollection,
+                foldersCollection,
+                '/default/custom/icons',
+              ),
+            ).to.be.true;
+          });
+
+          it(`uses the default location without a vscode manager`, async function () {
+            sandbox.stub(process, 'platform').value('darwin');
+            vsiconsClone.customIconFolderPath = {
+              linux: '/custom/linux',
+              windows: '/custom/windows',
+            };
+            configManagerStub.getCustomIconsDirPath.resolves(
+              '/default/custom/icons',
+            );
+            const generator = new IconsGenerator(undefined, configManagerStub);
+
+            await generator.generateIconsManifest(fixtFiles, fixtFolders);
+
+            expect(
+              configManagerStub.getCustomIconsDirPath.calledOnceWithExactly(''),
+            ).to.be.true;
+            expect(
+              buildManifestStaticStub.calledOnceWithExactly(
+                filesCollection,
+                foldersCollection,
+                '/default/custom/icons',
               ),
             ).to.be.true;
           });

@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "'true' olarak ayarlanırsa, bütün dosyalar gizlenir.",
   "configuration.presets.foldersAllDefaultIcon.description": "'true' olarak ayarlanırsa, tüm klasörler varsayılan klasör simgesine sahip olacaktır.",
   "configuration.presets.hideExplorerArrows.description": "'true' olarak ayarlanırsa, uzantı 'Explorer' içindeki klasör oklarını gizler.",
-  "configuration.customIconFolderPath.description": "Özel simgeler klasörünün yerel makinenizde bulunduğu üst klasörün fiziksel yolu.",
+  "configuration.customIconFolderPath.description": "Özel simgeler klasörünün yerel makinenizde bulunduğu üst klasörün fiziksel yolu. Tek bir yol için bir dize veya linux, macos (veya osx) ve windows yollarına sahip işletim sistemine özgü bir nesne kullanın.",
   "configuration.associations.files.description": "Bu özel ilişkilendirmeler, varsayılan olarak tanımlanan dosya simgesi ilişkilendirmelerini geçersiz kılar.",
   "configuration.associations.folders.description": "Bu özel ilişkilendirmeler, varsayılan olarak tanımlanan klasör simgesi ilişkilendirmelerini geçersiz kılar.",
   "configuration.associations.fileDefault.file.description": "Bu ayar, koyu renk temalar için varsayılan dosya simgesini değiştirmenize izin verecektir.",

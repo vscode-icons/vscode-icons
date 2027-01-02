@@ -31,7 +31,9 @@ export interface VSCodeConfiguration {
   properties: Record<string, VSCodeProperties>;
 }
 export interface VSCodeProperties {
-  type: string;
+  type: string | string[];
   default: boolean | string | unknown[] | null;
   description: string;
+  properties?: Record<string, { type: string }>;
+  additionalProperties?: boolean;
 }

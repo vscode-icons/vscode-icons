@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "Wenn auf 'true' gesetzt, werden keine Ordner-Icons angezeigt.",
   "configuration.presets.foldersAllDefaultIcon.description": "Wenn auf 'true' gesetzt, werden keine speziellen Ordner-Icons angezeigt.",
   "configuration.presets.hideExplorerArrows.description": "Wenn auf 'true' gesetzt, zeigt die Erweiterungen keine Ordner Pfeile im 'Explorer' an.",
-  "configuration.customIconFolderPath.description": "Der absolute Pfad zu dem Oberverzeichnis wo die benutzerdefinierten Icons in einem Unterordner liegen.",
+  "configuration.customIconFolderPath.description": "Der physische Pfad zu dem übergeordneten Ordner, in dem sich der Ordner für benutzerdefinierte Symbole auf Ihrem lokalen Rechner befindet. Verwenden Sie eine Zeichenfolge für einen Pfad oder ein betriebssystemspezifisches Objekt mit den Pfaden linux, macos (oder osx) und windows.",
   "configuration.associations.files.description": "Diese benutzerdefinierten Datei-Icon-Zuweisungen werden die standardmäßigen Zuweisungen überschreiben.",
   "configuration.associations.folders.description": "Diese benutzerdefinierten Ordner-Icon-Zuweisungen werden die standardmäßigen Zuweisungen überschreiben.",
   "configuration.associations.fileDefault.file.description": "Diese Einstellung macht es dir möglich, ein benutzerdefiniertes Datei-Icon für dunkle Themes zu verwenden.",

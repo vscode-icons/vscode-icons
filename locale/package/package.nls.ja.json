@@ -30,7 +30,7 @@
   "configuration.presets.hideFolders.description": "'true'に設定すると、フォルダのアイコンを非表示にします。",
   "configuration.presets.foldersAllDefaultIcon.description": "'true'に設定すると、すべてのフォルダを通常のフォルダアイコンで表示します。",
   "configuration.presets.hideExplorerArrows.description": "'true'に設定すると、エクスプローラーでフォルダの横に矢印を表示しません。",
-  "configuration.customIconFolderPath.description": "カスタムアイコンが格納されたフォルダのパスを指定します。",
+  "configuration.customIconFolderPath.description": "ローカルマシン上でカスタムアイコンフォルダーが格納されている親フォルダーへの物理パスです。パスを1つ指定する場合は文字列を、OS別に指定する場合は linux、macos (または osx)、windows のパスを含むオブジェクトを使用します。",
   "configuration.associations.files.description": "ファイルのアイコンで、デフォルトの関連付けを上書きするものを列挙します。",
   "configuration.associations.folders.description": "フォルダのアイコンで、デフォルトの関連付けを上書きするものを列挙します。",
   "configuration.associations.fileDefault.file.description": "Darkテーマ向けのデフォルトのファイルアイコンを指定します。",
