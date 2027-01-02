@@ -2142,6 +2142,7 @@ export const extensions: FileCollection = {
       filename: true,
       light: true,
     },
+    { icon: 'gitlfs', extensions: ['.lfsconfig'], filename: true },
     {
       icon: 'gitpod',
       filenamesGlob: ['.gitpod', 'gitpod'],
