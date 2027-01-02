@@ -138,7 +138,7 @@ describe('Specifications of supported folders: tests', function () {
                 .map(async (folder: FolderExtension) => {
                   folder.format = Utils.fileFormatToString(folder.format);
                   const filename =
-                    `${constants.iconsManifest.folderTypePrefix}${folder.icon}` +
+                    `${constants.iconsManifest.folderTypeLightPrefix}${folder.icon}` +
                     `${constants.iconsManifest.iconSuffix}${folder.format}`;
                   const iconFilePath = join(iconsDirPath, filename);
                   const pathExists = await existsAsync(iconFilePath);
@@ -156,7 +156,7 @@ describe('Specifications of supported folders: tests', function () {
                 .map(async (folder: FolderExtension) => {
                   folder.format = Utils.fileFormatToString(folder.format);
                   const filename =
-                    `${constants.iconsManifest.folderTypePrefix}${folder.icon}_opened` +
+                    `${constants.iconsManifest.folderTypeLightPrefix}${folder.icon}_opened` +
                     `${constants.iconsManifest.iconSuffix}${folder.format}`;
                   const iconFilePath = join(iconsDirPath, filename);
                   const pathExists = await existsAsync(iconFilePath);
